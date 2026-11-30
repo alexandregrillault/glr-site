@@ -563,7 +563,7 @@ const LIBS = `<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/bu
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>`;
 const ARRONDI = x => Math.round(x * 1000) / 1000;
-const logementsPublics = p => (p.logements || []).map(l => ({ i: l.id == null ? '' : String(l.id), t: l.typo, s: l.surface, e: l.etage == null ? null : l.etage, x: l.exterieur || '' }));
+const logementsPublics = p => (p.logements || []).map(l => ({ i: l.id == null ? '' : String(l.id), t: l.typo, s: l.surface, e: l.etage == null ? null : l.etage, x: l.exterieur || '', n: l.numero ? String(l.numero) : '' }));
 // Données de la carte d'une ville ; avecMaquette = on embarque les logements (sans prix) pour la maquette 3D
 function donneesVille(d, avecMaquette) {
   return {
@@ -706,7 +706,7 @@ ${acces ? `<section class="contact-bas" id="compte" data-p="${esc(p.pige_id || '
   <p class="note">Disponibilités et prix relevés le ${dateFr(d.maj)} ; ils changent chaque semaine et sont confirmés par votre conseiller.</p>
 </main>
 ${pied}
-${typos.length ? `${`<script type="application/json" id="logements-data">${JSON.stringify((p.logements || []).map(l => ({ i: l.id == null ? '' : String(l.id), t: l.typo, s: l.surface, e: l.etage == null ? null : l.etage, x: l.exterieur || '' }))).replace(/</g, '\\u003c')}</script>`}
+${typos.length ? `${`<script type="application/json" id="logements-data">${JSON.stringify((p.logements || []).map(l => ({ i: l.id == null ? '' : String(l.id), t: l.typo, s: l.surface, e: l.etage == null ? null : l.etage, x: l.exterieur || '', n: l.numero ? String(l.numero) : '' }))).replace(/</g, '\\u003c')}</script>`}
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 ${p.visite_3d ? '' : '<script src="/neuf/programme.js?v=' + VERSION_JS + '" defer></script>'}
 ${acces ? '<script src="/neuf/visite3d.js?v=' + VERSION_JS + '" defer></script>' : ''}

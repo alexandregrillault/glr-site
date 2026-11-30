@@ -326,10 +326,10 @@
   // Survol (ou toucher sur téléphone) d'une ligne de la liste → l'immeuble repère le logement ; et dans l'autre sens, l'immeuble → la ligne.
   // On ne parle au cadre que lorsqu'il montre l'immeuble, et seulement pour un logement qui a sa visite (clé publique connue de la page).
   // Pastille du logement signalé par l'immeuble (survol) ou choisi (clic) : type, surface, étage, les deux prix, et le numéro de lot
-  // SEULEMENT quand le fichier du logement a été reçu (donc après le formulaire) : le numéro n'existe nulle part ailleurs dans la page.
+  // visible par tous depuis le 30/11/2026 (Alex) : il vient des données de la page (champ n) ; à défaut, du titre du fichier du logement.
   var numeros = {}, survolLot = null, choisiLot = null, lignes = null;
   function donneesLot(cle) {
-    if (!lignes) { lignes = {}; try { JSON.parse(document.getElementById('logements-data').textContent).forEach(function (l) { lignes[l.i] = l; }); } catch (e) {} }
+    if (!lignes) { lignes = {}; try { JSON.parse(document.getElementById('logements-data').textContent).forEach(function (l) { lignes[l.i] = l; if (l.n) numeros[l.i] = l.n; }); } catch (e) {} }
     return lignes[cle] || null;
   }
   function euros(n) { return Math.round(n).toLocaleString('fr-FR').replace(/ /g, ' ') + ' €'; }
@@ -351,7 +351,7 @@
   }
   // Ce que l'immeuble reçoit pour ses étiquettes : prix absents si « sur demande », numéro seulement avec accès.
   function infosLots() {
-    var o = {};
+    var o = {}; donneesLot('');
     clesOk.forEach(function (k) {
       var i = {}, p = window.GLR_PRIX && window.GLR_PRIX[k], r = window.GLR_PRIX_R && window.GLR_PRIX_R[k];
       if (p) i.prix = p; if (r) i.prix_tva_reduite = r; if (numeros[k]) i.numero = numeros[k];
