@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -399,7 +419,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"la-garenne-colombes","villes":[{"v":"La Garenne-Colombes","s":"la-garenne-colombes","cp":"92250","i":"92035","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2291,48.906],[2.2324,48.9069],[2.2349,48.9076],[2.2372,48.9086],[2.2374,48.9087],[2.2395,48.9094],[2.2402,48.9096],[2.2419,48.9101],[2.2419,48.9102],[2.2442,48.9109],[2.2443,48.9109],[2.2455,48.9114],[2.2468,48.9118],[2.2474,48.912],[2.2499,48.9127],[2.2514,48.913],[2.2523,48.9132],[2.2531,48.9133],[2.2555,48.9136],[2.2561,48.9136],[2.2565,48.9136],[2.2574,48.9136],[2.2579,48.9135],[2.2578,48.9129],[2.2579,48.9129],[2.2577,48.9115],[2.2577,48.9109],[2.257,48.9109],[2.2578,48.9081],[2.2582,48.9061],[2.258,48.906],[2.2571,48.9058],[2.2563,48.9055],[2.2558,48.9054],[2.2559,48.9045],[2.2551,48.9043],[2.2532,48.9037],[2.2523,48.9034],[2.2512,48.9032],[2.2497,48.9028],[2.2493,48.9027],[2.2483,48.9024],[2.2469,48.9021],[2.2465,48.902],[2.2462,48.9022],[2.2459,48.9026],[2.2457,48.903],[2.2445,48.9027],[2.2434,48.9024],[2.2432,48.9024],[2.243,48.9023],[2.2426,48.9028],[2.2413,48.9025],[2.2395,48.9022],[2.2393,48.9022],[2.2387,48.9021],[2.2374,48.9018],[2.2347,48.9013],[2.2316,48.9007],[2.2319,48.9009],[2.2306,48.9033],[2.2304,48.9038],[2.2291,48.906]]]}},"r":"1 programme · 7 logements disponibles","p":[{"n":"Signature","s":"signature","k":false,"a":48.905,"o":2.235,"z":false,"u":"la-garenne-colombes/signature/","l":"2e trimestre 2028","d":"7 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

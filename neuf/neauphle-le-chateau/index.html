@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -399,7 +419,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"neauphle-le-chateau","villes":[{"v":"Neauphle-le-Château","s":"neauphle-le-chateau","cp":"78640","i":"78442","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[1.9147,48.8026],[1.9145,48.8027],[1.9139,48.8033],[1.9135,48.8038],[1.9132,48.8038],[1.9124,48.804],[1.9115,48.8043],[1.9114,48.8043],[1.911,48.8043],[1.9105,48.8044],[1.9099,48.8044],[1.9096,48.8044],[1.9095,48.8044],[1.9089,48.8043],[1.9084,48.8043],[1.9081,48.8041],[1.9077,48.8041],[1.9072,48.8041],[1.907,48.8042],[1.9064,48.8045],[1.9058,48.8048],[1.905,48.8052],[1.9049,48.8052],[1.9049,48.8053],[1.9041,48.8058],[1.9036,48.8062],[1.9031,48.8064],[1.903,48.8065],[1.9027,48.8069],[1.9024,48.807],[1.9022,48.8073],[1.9018,48.8077],[1.901,48.8084],[1.9008,48.8086],[1.9007,48.8088],[1.9007,48.8092],[1.9006,48.8094],[1.9003,48.8095],[1.9001,48.8096],[1.8996,48.8097],[1.899,48.8097],[1.8988,48.8096],[1.8982,48.8096],[1.8979,48.8095],[1.8965,48.8091],[1.8963,48.8091],[1.8957,48.8088],[1.8953,48.8087],[1.895,48.8086],[1.8947,48.8087],[1.8939,48.8088],[1.8938,48.8088],[1.8915,48.8089],[1.8906,48.8089],[1.8898,48.809],[1.8892,48.809],[1.8887,48.809],[1.8877,48.8092],[1.8876,48.8094],[1.8875,48.8094],[1.8875,48.81],[1.8874,48.8104],[1.8874,48.8106],[1.8885,48.8106],[1.8891,48.8106],[1.8897,48.8106],[1.8901,48.8106],[1.8908,48.8107],[1.892,48.8109],[1.8919,48.8117],[1.892,48.8117],[1.8919,48.8126],[1.8923,48.8125],[1.8923,48.8126],[1.8927,48.813],[1.8932,48.8133],[1.8933,48.8133],[1.894,48.8136],[1.8945,48.8137],[1.895,48.814],[1.8953,48.8142],[1.8958,48.8145],[1.896,48.8146],[1.8967,48.8147],[1.8972,48.8149],[1.8978,48.8151],[1.8978,48.8151],[1.898,48.815],[1.8982,48.8147],[1.8983,48.8148],[1.8981,48.8157],[1.898,48.8162],[1.898,48.8164],[1.8981,48.8167],[1.8982,48.8169],[1.8989,48.8179],[1.8995,48.8188],[1.8997,48.8192],[1.9005,48.8205],[1.9014,48.8218],[1.9015,48.8219],[1.9021,48.8219],[1.9025,48.8219],[1.903,48.8218],[1.9032,48.8217],[1.9043,48.8216],[1.9049,48.8214],[1.9058,48.8212],[1.9062,48.821],[1.9081,48.8207],[1.9123,48.8201],[1.9125,48.8198],[1.9141,48.8178],[1.9147,48.8171],[1.9149,48.8168],[1.9104,48.8161],[1.91,48.8161],[1.9105,48.8154],[1.9108,48.8151],[1.9109,48.8149],[1.9109,48.8147],[1.9109,48.8145],[1.9109,48.8143],[1.9108,48.8138],[1.9108,48.8136],[1.911,48.8132],[1.9113,48.8127],[1.9116,48.8124],[1.9118,48.8123],[1.9127,48.8119],[1.9133,48.8115],[1.9138,48.811],[1.9136,48.8105],[1.9136,48.8094],[1.9135,48.8091],[1.9134,48.8089],[1.914,48.808],[1.9145,48.8071],[1.9142,48.807],[1.914,48.8069],[1.9146,48.8065],[1.9148,48.8065],[1.915,48.8063],[1.9159,48.8057],[1.9166,48.8051],[1.9182,48.8039],[1.9188,48.8034],[1.9163,48.8029],[1.9147,48.8026]]]}},"r":"1 programme · 28 logements disponibles","p":[{"n":"Villa Louis-Alexandre - Appartements","s":"villa-louis-alexandre-appartements","k":false,"a":48.815,"o":1.898,"z":false,"u":"neauphle-le-chateau/villa-louis-alexandre-appartements/","l":"2e trimestre 2028","d":"28 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

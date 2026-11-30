@@ -227,13 +227,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -357,10 +377,9 @@ footer a{color:var(--discret)}
       <h1>Les Terrasses Du Fort</h1>
       <hr class="filet">
       <p class="chapo">Un programme neuf, livré au 4e trimestre 2028.</p>
-      <p class="cles">58 logements · T1 au T5+ · 30 à 100 m² · livraison 4e trim. 2028 · 6 min à pied de Mairie d&#39;Aubervilliers (M12)</p>
-      
     </div>
   </header>
+  <section class="atouts" aria-label="Les avantages du programme"><div class="atout"><h3>Transports</h3><p class="transport"><span class="ligne metro" style="background:#007852;color:#fff" role="img" aria-label="Métro 12">12</span><span><b>Mairie d&#39;Aubervilliers</b><small>Métro 12</small></span><em>6 min à pied</em></p></div><div class="atout"><h3>Livraison</h3><p class="gros">4e trimestre 2028</p></div><div class="atout"><h3>Les logements</h3><ul class="liste-atouts"><li><b>58 logements disponibles</b><small>T1 au T5+ · 30 à 100 m²</small></li><li><b>Tous avec extérieur</b></li></ul></div></section>
   <section class="immeuble" id="immeuble">
    <div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">Maquette</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
    <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Les Terrasses Du Fort" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>
@@ -382,6 +401,7 @@ footer a{color:var(--discret)}
    </div>
    </div>
    <div class="listes">
+    <div class="pastille-lot" id="pastille" hidden aria-live="polite"></div>
     <h2 class="titre-listes">Les logements disponibles</h2>
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
     <section class="typo"><h3>T1 · 9 logements</h3>
@@ -482,14 +502,14 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"86d60494729e","t":"T1","s":29.5,"e":2,"x":"Extérieur"},{"i":"0a6cec7a2249","t":"T1","s":30.5,"e":0,"x":"Extérieur"},{"i":"ce1f9bb1cd95","t":"T1","s":34.5,"e":0,"x":"Extérieur"},{"i":"3b067a901a07","t":"T1","s":37,"e":6,"x":"Extérieur"},{"i":"3e482caa461e","t":"T1","s":37,"e":2,"x":"Extérieur"},{"i":"8374bcba1298","t":"T1","s":37,"e":1,"x":"Extérieur"},{"i":"88deb8b66fd1","t":"T1","s":37,"e":3,"x":"Extérieur"},{"i":"c85d22c7fcb1","t":"T1","s":37,"e":4,"x":"Extérieur"},{"i":"ddfd0e6ab1a8","t":"T1","s":37,"e":5,"x":"Extérieur"},{"i":"f1b765e37381","t":"T2","s":41,"e":0,"x":"Extérieur"},{"i":"c5e160fe0dd6","t":"T2","s":42,"e":1,"x":"Extérieur"},{"i":"687903f676ce","t":"T2","s":45,"e":1,"x":"Extérieur"},{"i":"910ee7f6c975","t":"T2","s":45,"e":2,"x":"Extérieur"},{"i":"b8a503687cd2","t":"T2","s":45,"e":3,"x":"Extérieur"},{"i":"8aec5f84095b","t":"T2","s":47,"e":1,"x":"Extérieur"},{"i":"a733ab4ff077","t":"T2","s":47,"e":2,"x":"Extérieur"},{"i":"3d9d6f8b5224","t":"T2","s":48,"e":6,"x":"Extérieur"},{"i":"6aa9bbd33db6","t":"T2","s":48,"e":0,"x":"Extérieur"},{"i":"f6dffb2b273e","t":"T2","s":48,"e":4,"x":"Extérieur"},{"i":"d46120aa8515","t":"T2","s":49,"e":6,"x":"Extérieur"},{"i":"e5399aba5627","t":"T2","s":49,"e":5,"x":"Extérieur"},{"i":"15fbccbfcb46","t":"T2","s":57,"e":5,"x":"Extérieur"},{"i":"fe3881c7eacd","t":"T3","s":61,"e":4,"x":"Extérieur"},{"i":"34cdcf884a44","t":"T3","s":62.5,"e":5,"x":"Extérieur"},{"i":"5659e6652b79","t":"T3","s":62.5,"e":4,"x":"Extérieur"},{"i":"c1072304f70b","t":"T3","s":63,"e":6,"x":"Extérieur"},{"i":"7d043655fc62","t":"T3","s":64.5,"e":5,"x":"Extérieur"},{"i":"7e0a84ffaa37","t":"T3","s":64.5,"e":6,"x":"Extérieur"},{"i":"acc65fb9c199","t":"T3","s":64.5,"e":1,"x":"Extérieur"},{"i":"ba7c0723f77c","t":"T3","s":64.5,"e":4,"x":"Extérieur"},{"i":"d63cb8052943","t":"T3","s":64.5,"e":3,"x":"Extérieur"},{"i":"d9c3dc1a9371","t":"T3","s":64.5,"e":2,"x":"Extérieur"},{"i":"e1036aa4d0a1","t":"T3","s":64.5,"e":7,"x":"Extérieur"},{"i":"7262534e9321","t":"T3","s":65.5,"e":2,"x":"Extérieur"},{"i":"857e740e11c8","t":"T3","s":65.5,"e":4,"x":"Extérieur"},{"i":"9186b54244fd","t":"T3","s":65.5,"e":5,"x":"Extérieur"},{"i":"b156d1297354","t":"T3","s":65.5,"e":6,"x":"Extérieur"},{"i":"bc7b4255ea1e","t":"T3","s":65.5,"e":3,"x":"Extérieur"},{"i":"d8b501584836","t":"T3","s":65.5,"e":7,"x":"Extérieur"},{"i":"e53176c1face","t":"T3","s":65.5,"e":1,"x":"Extérieur"},{"i":"fb83cf930fba","t":"T3","s":66,"e":5,"x":"Extérieur"},{"i":"0e6165fb0fb5","t":"T3","s":66.5,"e":6,"x":"Extérieur"},{"i":"664e62dd2386","t":"T3","s":66.5,"e":1,"x":"Extérieur"},{"i":"7413f9156764","t":"T3","s":66.5,"e":1,"x":"Extérieur"},{"i":"963bfc75013b","t":"T3","s":66.5,"e":2,"x":"Extérieur"},{"i":"a3d518edca4b","t":"T3","s":66.5,"e":7,"x":"Extérieur"},{"i":"ae2cb02458d4","t":"T3","s":66.5,"e":3,"x":"Extérieur"},{"i":"b7f915be594b","t":"T3","s":66.5,"e":4,"x":"Extérieur"},{"i":"b87e2758d8b9","t":"T3","s":66.5,"e":2,"x":"Extérieur"},{"i":"f60dd199b29c","t":"T4","s":81.5,"e":7,"x":"Extérieur"},{"i":"05d61422cef7","t":"T4","s":83.5,"e":6,"x":"Extérieur"},{"i":"198b45f57f6d","t":"T4","s":83.5,"e":7,"x":"Extérieur"},{"i":"613d718b1d49","t":"T4","s":83.5,"e":3,"x":"Extérieur"},{"i":"b78637a01499","t":"T4","s":83.5,"e":4,"x":"Extérieur"},{"i":"c34e93e4c97f","t":"T4","s":83.5,"e":2,"x":"Extérieur"},{"i":"c7b6fef68fc3","t":"T4","s":83.5,"e":5,"x":"Extérieur"},{"i":"fb417f7d0002","t":"T4","s":83.5,"e":1,"x":"Extérieur"},{"i":"fe1b19e22fc7","t":"T5+","s":100,"e":1,"x":"Extérieur"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=3b96cc9d04" defer></script>
-<script src="/neuf/visite3d.js?v=3b96cc9d04" defer></script>
+<script src="/neuf/programme.js?v=a6a0556f40" defer></script>
+<script src="/neuf/visite3d.js?v=a6a0556f40" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;
 cs.forEach(function(c){var k=c.getAttribute('data-lot'),v=a[k],w=b[k];if(w)deux=true;
 c.innerHTML=v||w?(v?eu(v):'')+(w?(v?'<br>':'')+'<span class="tva">'+eu(w)+' <small>TVA 5,5 %*</small></span>':''):'sur demande'});
-var n=document.getElementById('mention-tva');if(n)n.hidden=!deux;};
+var n=document.getElementById('mention-tva');if(n)n.hidden=!deux;try{window.dispatchEvent(new Event('glr-prix'))}catch(e){}};
 fetch("https://hydqfbxdtpmbuooexekp.supabase.co/functions/v1/neuf-prix"+'?p='+encodeURIComponent("384e01ef9e0a"),{headers:{accept:'application/json'}})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){poser(j)}).catch(function(){poser(null)});
 })();

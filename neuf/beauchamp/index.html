@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -414,7 +434,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"beauchamp","villes":[{"v":"Beauchamp","s":"beauchamp","cp":"95250","i":"95051","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2132,49.0017],[2.2124,49.002],[2.2119,49.0022],[2.2107,49.0027],[2.2095,49.0031],[2.2086,49.0034],[2.2081,49.0036],[2.2039,49.0052],[2.2029,49.0055],[2.2004,49.0065],[2.1992,49.0069],[2.1986,49.0072],[2.1971,49.0077],[2.197,49.0077],[2.1967,49.0078],[2.1957,49.0081],[2.1936,49.0086],[2.1935,49.0086],[2.1921,49.009],[2.1879,49.0101],[2.1872,49.0103],[2.1847,49.011],[2.1818,49.0118],[2.1806,49.0121],[2.1767,49.0131],[2.173,49.0142],[2.1733,49.0145],[2.1734,49.0148],[2.1745,49.0164],[2.1746,49.0165],[2.1748,49.0168],[2.175,49.0167],[2.1759,49.0177],[2.1768,49.0188],[2.1775,49.0197],[2.1775,49.0199],[2.1781,49.0205],[2.1785,49.0211],[2.1788,49.0214],[2.1791,49.0216],[2.1796,49.0223],[2.18,49.0228],[2.1808,49.0237],[2.1812,49.0242],[2.1822,49.025],[2.1828,49.0254],[2.1831,49.0253],[2.1839,49.0248],[2.1844,49.0245],[2.1847,49.0243],[2.1854,49.024],[2.186,49.0237],[2.1867,49.0232],[2.1874,49.0229],[2.1896,49.0218],[2.1921,49.0217],[2.1931,49.0216],[2.1942,49.0214],[2.195,49.0213],[2.1952,49.0213],[2.196,49.0212],[2.1979,49.0209],[2.1998,49.0205],[2.2025,49.02],[2.2029,49.0199],[2.2037,49.0198],[2.2049,49.0197],[2.2058,49.0196],[2.2054,49.0189],[2.2051,49.0183],[2.2048,49.0179],[2.2042,49.0167],[2.2035,49.0156],[2.2035,49.0154],[2.2034,49.0147],[2.2031,49.0138],[2.2055,49.013],[2.2038,49.0109],[2.2033,49.0103],[2.2031,49.0101],[2.2023,49.0091],[2.2016,49.0081],[2.2015,49.008],[2.2036,49.0073],[2.2061,49.0064],[2.2088,49.0055],[2.2095,49.0053],[2.2101,49.0051],[2.2125,49.0043],[2.215,49.0035],[2.2149,49.0034],[2.2145,49.0029],[2.2139,49.0024],[2.2132,49.0017]]]}},"r":"3 programmes · 116 logements disponibles","p":[{"n":"Villa Mansart","s":"villa-mansart","k":false,"a":49.01,"o":2.198,"z":false,"u":"beauchamp/villa-mansart/","l":"4e trimestre 2027","d":"9 logements disponibles"},{"n":"Clos Des Bleuets","s":"clos-des-bleuets","k":false,"a":49.009,"o":2.197,"z":false,"u":"beauchamp/clos-des-bleuets/","l":"2e trimestre 2029","d":"66 logements disponibles"},{"n":"Clos Des Bleuets BRS","s":"clos-des-bleuets-brs","k":false,"a":49.009,"o":2.197,"z":false,"u":"beauchamp/clos-des-bleuets-brs/","l":"2e trimestre 2029","d":"41 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

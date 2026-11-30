@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -414,7 +434,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"montrouge","villes":[{"v":"Montrouge","s":"montrouge","cp":"92120","i":"92049","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3027,48.8111],[2.3001,48.8113],[2.3004,48.8117],[2.3008,48.812],[2.3017,48.813],[2.3025,48.8137],[2.303,48.8141],[2.3044,48.8152],[2.3047,48.8154],[2.3058,48.8162],[2.3071,48.8171],[2.3076,48.8175],[2.3087,48.8183],[2.3097,48.819],[2.3108,48.8199],[2.3111,48.8201],[2.3115,48.8204],[2.3123,48.821],[2.3138,48.8221],[2.3141,48.8223],[2.3206,48.8209],[2.3217,48.8206],[2.3256,48.8198],[2.3304,48.8187],[2.3325,48.8182],[2.3319,48.817],[2.3291,48.8138],[2.3287,48.8134],[2.3285,48.8131],[2.3282,48.8128],[2.3265,48.8107],[2.3256,48.8096],[2.3252,48.8096],[2.3236,48.8097],[2.3219,48.8097],[2.3194,48.81],[2.3191,48.81],[2.318,48.8099],[2.3175,48.8099],[2.3144,48.8101],[2.3132,48.8102],[2.3124,48.8103],[2.3104,48.8105],[2.3081,48.8106],[2.3071,48.8108],[2.307,48.8108],[2.3061,48.8109],[2.3045,48.811],[2.303,48.8111],[2.3027,48.8111]]]}},"r":"4 programmes · 126 logements disponibles","p":[{"n":"Le 11","s":"le-11","k":false,"a":48.812,"o":2.308,"z":false,"u":"montrouge/le-11/","l":"4e trimestre 2028","d":"17 logements disponibles"},{"n":"8 Clos","s":"8-clos","k":false,"a":48.813,"o":2.309,"z":false,"u":"montrouge/8-clos/","l":"4e trimestre 2028","d":"13 logements disponibles"},{"n":"Gravure","s":"gravure","k":false,"a":48.814,"o":2.304,"z":false,"u":"montrouge/gravure/","l":"2e trimestre 2029","d":"51 logements disponibles"},{"n":"Métronome","s":"metronome","k":false,"a":48.815,"o":2.308,"z":false,"u":"montrouge/metronome/","l":"2e trimestre 2029","d":"45 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

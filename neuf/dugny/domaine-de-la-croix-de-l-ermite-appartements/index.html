@@ -227,13 +227,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -357,10 +377,9 @@ footer a{color:var(--discret)}
       <h1>Domaine de la Croix de l&#39;Ermite - Appartements</h1>
       <hr class="filet">
       <p class="chapo">Un programme neuf, livré au 1er trimestre 2029.</p>
-      <p class="cles">97 logements · T2 au T4 · 34 à 80 m² · livraison 1er trim. 2029 · 12 min à pied de Dugny - La Courneuve (T11)</p>
-      <div class="puces"><span class="puce laiton">TVA 5,5 %</span></div>
     </div>
   </header>
+  <section class="atouts" aria-label="Les avantages du programme"><div class="atout"><h3>Transports</h3><p class="transport"><span class="ligne tram"  role="img" aria-label="Tramway T11">T11</span><span><b>Dugny - La Courneuve</b><small>Tramway T11</small></span><em>12 min à pied</em></p></div><div class="atout"><h3>Livraison</h3><p class="gros">1er trimestre 2029</p></div><div class="atout"><h3>Avantages financiers</h3><ul class="liste-atouts"><li><b>TVA réduite à 5,5 %</b><small>sous conditions de ressources</small></li></ul></div><div class="atout"><h3>Les logements</h3><ul class="liste-atouts"><li><b>97 logements disponibles</b><small>T2 au T4 · 34 à 80 m²</small></li><li><b>Tous avec extérieur</b></li></ul></div></section>
   <section class="immeuble" id="immeuble">
    <div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">Maquette</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
    <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Domaine de la Croix de l&#39;Ermite - Appartements" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>
@@ -382,6 +401,7 @@ footer a{color:var(--discret)}
    </div>
    </div>
    <div class="listes">
+    <div class="pastille-lot" id="pastille" hidden aria-live="polite"></div>
     <h2 class="titre-listes">Les logements disponibles</h2>
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
     <section class="typo"><h3>T2 · 61 logements</h3>
@@ -515,14 +535,14 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"4be715f455c8","t":"T2","s":34.07,"e":3,"x":"Extérieur"},{"i":"c42fa2e9e36c","t":"T2","s":39.84,"e":0,"x":"Extérieur"},{"i":"81a73c9ccf27","t":"T2","s":39.98,"e":0,"x":"Extérieur"},{"i":"8161c399b7de","t":"T2","s":40.07,"e":2,"x":"Extérieur"},{"i":"0e28e29463ad","t":"T2","s":40.17,"e":3,"x":"Extérieur"},{"i":"78e37e9d34c0","t":"T2","s":40.38,"e":2,"x":"Extérieur"},{"i":"c9ad367527a4","t":"T2","s":40.48,"e":0,"x":"Extérieur"},{"i":"5b060533459a","t":"T2","s":40.51,"e":3,"x":"Extérieur"},{"i":"6df4c624afdb","t":"T2","s":40.51,"e":2,"x":"Extérieur"},{"i":"bc73be9a8cd7","t":"T2","s":40.51,"e":1,"x":"Extérieur"},{"i":"009039e05bec","t":"T2","s":40.66,"e":1,"x":"Extérieur"},{"i":"999ba62f6df0","t":"T2","s":40.66,"e":2,"x":"Extérieur"},{"i":"f1bdc7e3af8d","t":"T2","s":40.66,"e":3,"x":"Extérieur"},{"i":"16c1cb851f53","t":"T2","s":40.86,"e":3,"x":"Extérieur"},{"i":"a963b17e71c7","t":"T2","s":40.86,"e":1,"x":"Extérieur"},{"i":"b3d001fa618b","t":"T2","s":40.86,"e":2,"x":"Extérieur"},{"i":"18519cc106d2","t":"T2","s":40.89,"e":3,"x":"Extérieur"},{"i":"206fa6849709","t":"T2","s":40.89,"e":1,"x":"Extérieur"},{"i":"239c99b5b18c","t":"T2","s":40.89,"e":1,"x":"Extérieur"},{"i":"666b0cb7598a","t":"T2","s":40.89,"e":1,"x":"Extérieur"},{"i":"96c59b297527","t":"T2","s":40.89,"e":2,"x":"Extérieur"},{"i":"b14a779118a9","t":"T2","s":40.89,"e":3,"x":"Extérieur"},{"i":"09615baee81c","t":"T2","s":40.94,"e":1,"x":"Extérieur"},{"i":"0970c20d36ac","t":"T2","s":40.94,"e":1,"x":"Extérieur"},{"i":"0b420a44cdbb","t":"T2","s":40.94,"e":2,"x":"Extérieur"},{"i":"0b70f5e32216","t":"T2","s":40.94,"e":3,"x":"Extérieur"},{"i":"37da81e28534","t":"T2","s":40.94,"e":1,"x":"Extérieur"},{"i":"3996141f1bc8","t":"T2","s":40.94,"e":2,"x":"Extérieur"},{"i":"6f605539790f","t":"T2","s":40.94,"e":1,"x":"Extérieur"},{"i":"744227c16d7c","t":"T2","s":40.94,"e":1,"x":"Extérieur"},{"i":"a67934f76ba6","t":"T2","s":40.94,"e":3,"x":"Extérieur"},{"i":"c65a829f1439","t":"T2","s":40.94,"e":1,"x":"Extérieur"},{"i":"d6d1d52dcdf4","t":"T2","s":40.94,"e":3,"x":"Extérieur"},{"i":"df6a33908b76","t":"T2","s":40.94,"e":3,"x":"Extérieur"},{"i":"e7227b0d5991","t":"T2","s":40.94,"e":2,"x":"Extérieur"},{"i":"e83d889636a8","t":"T2","s":40.94,"e":2,"x":"Extérieur"},{"i":"2f30107a22dc","t":"T2","s":40.99,"e":2,"x":"Extérieur"},{"i":"f73cae1f92fb","t":"T2","s":40.99,"e":2,"x":"Extérieur"},{"i":"47aa9e048ee3","t":"T2","s":41.15,"e":1,"x":"Extérieur"},{"i":"5e159892b7b5","t":"T2","s":41.15,"e":1,"x":"Extérieur"},{"i":"cb02911bfcb8","t":"T2","s":41.15,"e":3,"x":"Extérieur"},{"i":"baa6f994e029","t":"T2","s":41.17,"e":2,"x":"Extérieur"},{"i":"f375a980e567","t":"T2","s":41.17,"e":2,"x":"Extérieur"},{"i":"1da83bf32105","t":"T2","s":41.22,"e":2,"x":"Extérieur"},{"i":"1e4d10601e10","t":"T2","s":41.22,"e":3,"x":"Extérieur"},{"i":"5955b03ae585","t":"T2","s":41.22,"e":2,"x":"Extérieur"},{"i":"0a30af67b1d1","t":"T2","s":42.08,"e":1,"x":"Extérieur"},{"i":"0b2d8dd0cda9","t":"T2","s":42.08,"e":2,"x":"Extérieur"},{"i":"9656fe86f3bc","t":"T2","s":42.08,"e":2,"x":"Extérieur"},{"i":"2e554db17676","t":"T2","s":43.23,"e":1,"x":"Extérieur"},{"i":"69c7b6d1efaa","t":"T2","s":43.23,"e":3,"x":"Extérieur"},{"i":"b2dbfcdaa80a","t":"T2","s":43.23,"e":3,"x":"Extérieur"},{"i":"1a0af14bd30e","t":"T2","s":43.57,"e":3,"x":"Extérieur"},{"i":"30ccd70780d8","t":"T2","s":43.57,"e":2,"x":"Extérieur"},{"i":"690a9c98132c","t":"T2","s":43.57,"e":1,"x":"Extérieur"},{"i":"4c93bb3fc9c1","t":"T2","s":44.15,"e":3,"x":"Extérieur"},{"i":"af6de0b14277","t":"T2","s":44.15,"e":1,"x":"Extérieur"},{"i":"e8b62e7addd5","t":"T2","s":44.15,"e":1,"x":"Extérieur"},{"i":"52aa565197ed","t":"T2","s":44.4,"e":1,"x":"Extérieur"},{"i":"dc2fcbfe04f5","t":"T2","s":44.4,"e":3,"x":"Extérieur"},{"i":"33669d909296","t":"T2","s":44.44,"e":2,"x":"Extérieur"},{"i":"d130eb2b0679","t":"T3","s":59.75,"e":0,"x":"Extérieur"},{"i":"097d235b57cc","t":"T3","s":60.09,"e":2,"x":"Extérieur"},{"i":"4810770ff53f","t":"T3","s":60.43,"e":0,"x":"Extérieur"},{"i":"45d95c701d07","t":"T3","s":60.68,"e":3,"x":"Extérieur"},{"i":"355bf3c581c3","t":"T3","s":60.76,"e":2,"x":"Extérieur"},{"i":"a6a67c455e31","t":"T3","s":60.76,"e":1,"x":"Extérieur"},{"i":"aa6d5cce8acf","t":"T3","s":60.88,"e":1,"x":"Extérieur"},{"i":"c87c9ab569b3","t":"T3","s":60.88,"e":2,"x":"Extérieur"},{"i":"fcca43805dd1","t":"T3","s":60.88,"e":3,"x":"Extérieur"},{"i":"00a34c9192ac","t":"T3","s":60.92,"e":3,"x":"Extérieur"},{"i":"6dfcf6bcc991","t":"T3","s":60.92,"e":1,"x":"Extérieur"},{"i":"4346b33c4a73","t":"T3","s":61.44,"e":2,"x":"Extérieur"},{"i":"cb7a823c54b4","t":"T3","s":61.44,"e":1,"x":"Extérieur"},{"i":"1edb0ca9eab7","t":"T3","s":61.52,"e":1,"x":"Extérieur"},{"i":"8a975ef1b6de","t":"T3","s":61.52,"e":1,"x":"Extérieur"},{"i":"c70d86083e7c","t":"T3","s":61.52,"e":1,"x":"Extérieur"},{"i":"1aae10bf9e89","t":"T3","s":61.55,"e":3,"x":"Extérieur"},{"i":"3cb50d11e785","t":"T3","s":61.63,"e":3,"x":"Extérieur"},{"i":"683a4aeccfdd","t":"T3","s":61.63,"e":1,"x":"Extérieur"},{"i":"f3ab7d3b7306","t":"T3","s":61.63,"e":2,"x":"Extérieur"},{"i":"fe3f556bd45b","t":"T3","s":61.63,"e":1,"x":"Extérieur"},{"i":"24386bbd126f","t":"T3","s":61.95,"e":2,"x":"Extérieur"},{"i":"d7b84da85971","t":"T3","s":61.95,"e":3,"x":"Extérieur"},{"i":"00cee76d9cb1","t":"T3","s":62.81,"e":2,"x":"Extérieur"},{"i":"293477db775d","t":"T3","s":62.81,"e":2,"x":"Extérieur"},{"i":"865a76361095","t":"T3","s":62.81,"e":3,"x":"Extérieur"},{"i":"422b17da4fc2","t":"T3","s":63.01,"e":2,"x":"Extérieur"},{"i":"6cb0b227c787","t":"T3","s":64.03,"e":1,"x":"Extérieur"},{"i":"ad8fbe570d28","t":"T3","s":64.03,"e":3,"x":"Extérieur"},{"i":"b581d472be7a","t":"T3","s":64.03,"e":1,"x":"Extérieur"},{"i":"81fbac0e727a","t":"T3","s":65.21,"e":3,"x":"Extérieur"},{"i":"e3c7dbd03c1e","t":"T3","s":65.21,"e":2,"x":"Extérieur"},{"i":"e71db3cfb36f","t":"T3","s":65.21,"e":1,"x":"Extérieur"},{"i":"4e2f3e402db4","t":"T4","s":80.45,"e":2,"x":"Extérieur"},{"i":"a701e30f7e6e","t":"T4","s":80.45,"e":1,"x":"Extérieur"},{"i":"bceb39469fc9","t":"T4","s":80.45,"e":3,"x":"Extérieur"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=3b96cc9d04" defer></script>
-<script src="/neuf/visite3d.js?v=3b96cc9d04" defer></script>
+<script src="/neuf/programme.js?v=a6a0556f40" defer></script>
+<script src="/neuf/visite3d.js?v=a6a0556f40" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;
 cs.forEach(function(c){var k=c.getAttribute('data-lot'),v=a[k],w=b[k];if(w)deux=true;
 c.innerHTML=v||w?(v?eu(v):'')+(w?(v?'<br>':'')+'<span class="tva">'+eu(w)+' <small>TVA 5,5 %*</small></span>':''):'sur demande'});
-var n=document.getElementById('mention-tva');if(n)n.hidden=!deux;};
+var n=document.getElementById('mention-tva');if(n)n.hidden=!deux;try{window.dispatchEvent(new Event('glr-prix'))}catch(e){}};
 fetch("https://hydqfbxdtpmbuooexekp.supabase.co/functions/v1/neuf-prix"+'?p='+encodeURIComponent("758ffa0e5102"),{headers:{accept:'application/json'}})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){poser(j)}).catch(function(){poser(null)});
 })();

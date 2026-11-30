@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -409,7 +429,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"ermont","villes":[{"v":"Ermont","s":"ermont","cp":"95120","i":"95219","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2738,48.9768],[2.2737,48.9766],[2.2734,48.9767],[2.2731,48.9768],[2.2726,48.9769],[2.272,48.977],[2.2718,48.9771],[2.2713,48.9771],[2.2706,48.9769],[2.2703,48.9772],[2.2676,48.9767],[2.2676,48.9767],[2.2675,48.9765],[2.2669,48.9763],[2.2665,48.9763],[2.2654,48.9764],[2.264,48.9766],[2.2633,48.9767],[2.2631,48.9767],[2.2624,48.977],[2.2618,48.9771],[2.2615,48.9772],[2.2609,48.9775],[2.26,48.9779],[2.2599,48.9779],[2.2582,48.9787],[2.2578,48.9788],[2.2565,48.9789],[2.2562,48.9789],[2.2562,48.9783],[2.2546,48.9785],[2.2527,48.9788],[2.2508,48.9792],[2.2502,48.9792],[2.2491,48.9794],[2.2483,48.9796],[2.2479,48.9796],[2.2468,48.9799],[2.2468,48.9797],[2.2454,48.98],[2.2457,48.9803],[2.2462,48.9809],[2.2463,48.9812],[2.2433,48.9817],[2.2428,48.9823],[2.2429,48.983],[2.2431,48.9833],[2.2432,48.9837],[2.2428,48.9836],[2.2441,48.9863],[2.2438,48.9883],[2.2437,48.9887],[2.2436,48.9898],[2.2436,48.99],[2.2436,48.9905],[2.2432,48.9905],[2.2435,48.9912],[2.2433,48.9913],[2.2425,48.9915],[2.243,48.9921],[2.2421,48.9924],[2.2437,48.9942],[2.2485,48.9991],[2.2491,48.9997],[2.2494,49],[2.2504,49.0007],[2.2506,49.0008],[2.2509,49.0009],[2.2513,49.0011],[2.2522,49.0019],[2.2525,49.0018],[2.2533,49.0016],[2.2547,49.001],[2.2555,49.0006],[2.2561,49.0003],[2.2564,48.9999],[2.2569,48.9999],[2.2572,48.9998],[2.2582,48.9996],[2.2585,48.9995],[2.2587,48.9995],[2.2608,48.9989],[2.2615,48.9987],[2.2625,48.9984],[2.2634,48.9981],[2.2652,48.9976],[2.2646,48.9969],[2.2641,48.9963],[2.2652,48.9959],[2.2648,48.9953],[2.2651,48.9952],[2.2649,48.9948],[2.265,48.9948],[2.2649,48.9945],[2.2654,48.9944],[2.2652,48.994],[2.2656,48.9939],[2.2653,48.9932],[2.2666,48.9928],[2.2668,48.9926],[2.2666,48.9923],[2.2657,48.9911],[2.267,48.9906],[2.2663,48.9894],[2.2663,48.9894],[2.2661,48.9891],[2.266,48.9892],[2.2654,48.9883],[2.2652,48.9883],[2.2645,48.9874],[2.2645,48.9874],[2.265,48.9872],[2.2657,48.987],[2.2688,48.9858],[2.2716,48.9849],[2.2724,48.9846],[2.2721,48.9838],[2.2718,48.9829],[2.2715,48.9824],[2.2711,48.9817],[2.2717,48.9811],[2.2717,48.981],[2.2721,48.9804],[2.2729,48.9789],[2.2735,48.9782],[2.2737,48.978],[2.2733,48.9777],[2.2731,48.9775],[2.2728,48.9771],[2.2733,48.977],[2.2738,48.9768]]]}},"r":"2 programmes · 50 logements disponibles","p":[{"n":"Les Terrasses d'Adria","s":"les-terrasses-d-adria","k":false,"a":48.992,"o":2.25,"z":false,"u":"ermont/les-terrasses-d-adria/","l":"1er trimestre 2028","d":"8 logements disponibles"},{"n":"Les Terrasses d'Adria II","s":"les-terrasses-d-adria-ii","k":false,"a":48.992,"o":2.25,"z":false,"u":"ermont/les-terrasses-d-adria-ii/","l":"1er trimestre 2029","d":"42 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -404,7 +424,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"arnouville","villes":[{"v":"Arnouville","s":"arnouville","cp":"95400","i":"95019","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4324,48.9801],[2.4324,48.9799],[2.4322,48.9798],[2.4317,48.9795],[2.4309,48.9789],[2.4305,48.9788],[2.4291,48.9783],[2.4272,48.9776],[2.4268,48.9774],[2.4259,48.9771],[2.4252,48.9768],[2.4252,48.976],[2.425,48.9755],[2.4248,48.9752],[2.4248,48.9749],[2.4245,48.9749],[2.4242,48.9749],[2.4239,48.9752],[2.4235,48.9753],[2.4233,48.9755],[2.423,48.9758],[2.4226,48.9761],[2.4224,48.9763],[2.4223,48.9764],[2.4212,48.9766],[2.4212,48.9768],[2.4211,48.9769],[2.4211,48.9771],[2.4205,48.9773],[2.4197,48.9775],[2.4194,48.9776],[2.419,48.9778],[2.4187,48.9778],[2.4182,48.978],[2.4182,48.9778],[2.4178,48.9778],[2.4176,48.978],[2.4177,48.9781],[2.4166,48.9785],[2.4175,48.9799],[2.4174,48.9799],[2.4175,48.9801],[2.4172,48.9802],[2.4168,48.9805],[2.4162,48.9807],[2.4156,48.9809],[2.4152,48.9809],[2.4145,48.981],[2.414,48.981],[2.4131,48.981],[2.4123,48.9809],[2.41,48.9813],[2.4099,48.9814],[2.4088,48.9819],[2.4082,48.9822],[2.4076,48.9823],[2.4074,48.9826],[2.4072,48.9828],[2.4044,48.9829],[2.4041,48.983],[2.4039,48.9822],[2.4014,48.9827],[2.4018,48.9848],[2.4011,48.9848],[2.4017,48.9857],[2.4019,48.9861],[2.4023,48.9866],[2.4033,48.988],[2.4035,48.988],[2.4046,48.989],[2.4048,48.9889],[2.4057,48.9898],[2.4063,48.9895],[2.4071,48.9905],[2.4077,48.9913],[2.4082,48.9919],[2.4082,48.9919],[2.4093,48.9937],[2.4099,48.9935],[2.4101,48.9938],[2.411,48.9937],[2.4119,48.9936],[2.412,48.9938],[2.4127,48.9938],[2.4138,48.9938],[2.414,48.995],[2.414,48.9952],[2.415,48.9952],[2.4156,48.9952],[2.415,48.9965],[2.4145,48.998],[2.4146,48.9981],[2.4164,48.9982],[2.4165,48.9986],[2.417,48.9984],[2.4204,48.9963],[2.4222,48.9945],[2.4212,48.9943],[2.4218,48.9931],[2.4226,48.9932],[2.4231,48.9925],[2.4233,48.9921],[2.4241,48.9898],[2.4245,48.9887],[2.4249,48.9882],[2.4253,48.9876],[2.4255,48.9874],[2.426,48.9868],[2.4266,48.986],[2.4269,48.9854],[2.4273,48.9854],[2.4296,48.9837],[2.4302,48.9832],[2.4306,48.9829],[2.4308,48.9826],[2.4311,48.9822],[2.4312,48.982],[2.4319,48.9809],[2.4323,48.9803],[2.4324,48.9801]]]}},"r":"1 programme · 25 logements disponibles","p":[{"n":"Villa Camilla","s":"villa-camilla","k":false,"a":48.996,"o":2.416,"z":false,"u":"arnouville/villa-camilla/","l":"4e trimestre 2028","d":"25 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

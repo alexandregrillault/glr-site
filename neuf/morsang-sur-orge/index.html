@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -404,7 +424,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"morsang-sur-orge","villes":[{"v":"Morsang-sur-Orge","s":"morsang-sur-orge","cp":"91390","i":"91434","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3623,48.6481],[2.3608,48.6469],[2.3604,48.6467],[2.3593,48.6463],[2.3591,48.6462],[2.3587,48.6456],[2.3586,48.6453],[2.3587,48.645],[2.3586,48.6447],[2.358,48.6437],[2.3579,48.6435],[2.3578,48.6433],[2.3574,48.643],[2.3571,48.6428],[2.3557,48.6418],[2.3553,48.6414],[2.3538,48.6422],[2.3515,48.6433],[2.3502,48.644],[2.3501,48.644],[2.3471,48.6454],[2.3469,48.6454],[2.3467,48.6456],[2.3442,48.6468],[2.3439,48.647],[2.3409,48.6484],[2.3387,48.6495],[2.3374,48.6501],[2.3368,48.6505],[2.3371,48.6513],[2.3373,48.6518],[2.3377,48.6529],[2.3383,48.6545],[2.3387,48.6557],[2.3389,48.6562],[2.3391,48.6567],[2.3392,48.6572],[2.3395,48.658],[2.3397,48.6586],[2.3401,48.6596],[2.3405,48.6607],[2.3408,48.6615],[2.3409,48.6619],[2.341,48.6618],[2.3413,48.6636],[2.3414,48.6644],[2.3417,48.6658],[2.3421,48.6677],[2.3436,48.6679],[2.3441,48.668],[2.3447,48.6681],[2.3455,48.6684],[2.3488,48.6699],[2.3495,48.6703],[2.3501,48.6705],[2.3516,48.6708],[2.3521,48.671],[2.3528,48.6713],[2.3531,48.6713],[2.3536,48.6714],[2.3539,48.6713],[2.3544,48.671],[2.3547,48.6709],[2.3552,48.6708],[2.3554,48.6709],[2.3554,48.6708],[2.3554,48.6705],[2.3561,48.67],[2.3562,48.6694],[2.3564,48.6681],[2.3564,48.6678],[2.3568,48.6677],[2.3585,48.6675],[2.3591,48.6673],[2.3609,48.6666],[2.3619,48.6662],[2.3626,48.6658],[2.3618,48.6652],[2.3611,48.6647],[2.3597,48.6637],[2.3585,48.663],[2.3608,48.6623],[2.3616,48.6621],[2.3629,48.6618],[2.3627,48.6615],[2.3626,48.6613],[2.3624,48.6605],[2.3623,48.6603],[2.3617,48.6594],[2.363,48.6589],[2.3635,48.6587],[2.3641,48.6585],[2.3654,48.6579],[2.3656,48.6577],[2.3659,48.6573],[2.3659,48.6572],[2.3645,48.6551],[2.3642,48.6545],[2.3641,48.6542],[2.3638,48.654],[2.3636,48.6538],[2.3633,48.6537],[2.3615,48.6532],[2.361,48.6518],[2.3598,48.6509],[2.3583,48.6496],[2.3596,48.6495],[2.361,48.6494],[2.3619,48.6493],[2.3635,48.6492],[2.3629,48.6486],[2.3628,48.6485],[2.3623,48.6481]]]}},"r":"1 programme · 4 logements disponibles","p":[{"n":"Le Clos D'harnoncourt","s":"le-clos-d-harnoncourt","k":false,"a":48.661,"o":2.342,"z":false,"u":"morsang-sur-orge/le-clos-d-harnoncourt/","l":"2e trimestre 2027","d":"4 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -419,7 +439,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"bezons","villes":[{"v":"Bezons","s":"bezons","cp":"95870","i":"95063","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2311,48.9277],[2.2303,48.9271],[2.2278,48.9255],[2.2267,48.9247],[2.2246,48.9233],[2.2241,48.9229],[2.223,48.9222],[2.2204,48.9206],[2.2191,48.9198],[2.2167,48.9182],[2.2155,48.9174],[2.2142,48.9166],[2.2139,48.9163],[2.2132,48.9157],[2.2126,48.9151],[2.2121,48.9147],[2.2112,48.914],[2.211,48.9139],[2.2097,48.913],[2.2083,48.9121],[2.2077,48.9117],[2.2068,48.9112],[2.206,48.9108],[2.2054,48.9106],[2.2045,48.9102],[2.2036,48.9099],[2.2022,48.9093],[2.2012,48.909],[2.2005,48.9086],[2.1982,48.912],[2.1994,48.9126],[2.2002,48.913],[2.2006,48.9133],[2.2011,48.9134],[2.2023,48.9139],[2.2039,48.9145],[2.2022,48.9164],[2.2015,48.9173],[2.2011,48.9177],[2.2008,48.918],[2.2004,48.9183],[2.1998,48.9187],[2.1992,48.919],[2.1996,48.9192],[2.201,48.9201],[2.2021,48.9208],[2.2024,48.921],[2.2036,48.9214],[2.2047,48.9218],[2.2052,48.922],[2.205,48.9222],[2.2051,48.9222],[2.2048,48.9227],[2.2049,48.9228],[2.2044,48.9236],[2.2046,48.9237],[2.2041,48.9245],[2.2043,48.9245],[2.204,48.9251],[2.2046,48.9252],[2.2037,48.9266],[2.2036,48.9266],[2.2031,48.9274],[2.2032,48.9274],[2.2038,48.9276],[2.203,48.9287],[2.2026,48.9292],[2.2028,48.9293],[2.2022,48.9302],[2.2025,48.9303],[2.2018,48.9313],[2.2019,48.9314],[2.2018,48.9316],[2.2013,48.9321],[2.2001,48.9339],[2.1993,48.9353],[2.201,48.9361],[2.2016,48.9359],[2.2018,48.9358],[2.2021,48.9357],[2.2021,48.9359],[2.2018,48.9372],[2.2016,48.9377],[2.2021,48.9376],[2.2021,48.9377],[2.203,48.9378],[2.2028,48.94],[2.2048,48.9401],[2.2051,48.9401],[2.2054,48.9401],[2.2056,48.9402],[2.2059,48.9405],[2.2061,48.9407],[2.2066,48.9413],[2.2068,48.9414],[2.2069,48.9404],[2.2069,48.9394],[2.2073,48.9395],[2.2083,48.9396],[2.2083,48.939],[2.2104,48.9389],[2.2103,48.938],[2.211,48.938],[2.2123,48.9378],[2.2132,48.9377],[2.2135,48.9378],[2.2135,48.9377],[2.2141,48.9371],[2.215,48.9374],[2.2152,48.9372],[2.2155,48.9374],[2.2159,48.9374],[2.2159,48.9372],[2.2161,48.9372],[2.2163,48.9369],[2.2173,48.9372],[2.2174,48.9365],[2.2174,48.9364],[2.2172,48.936],[2.2197,48.9348],[2.22,48.9348],[2.2211,48.9348],[2.2217,48.9347],[2.222,48.9346],[2.2223,48.9342],[2.2233,48.933],[2.2232,48.9329],[2.2246,48.9308],[2.2244,48.9308],[2.2257,48.9292],[2.2263,48.9295],[2.2279,48.9304],[2.2293,48.9292],[2.2303,48.9284],[2.2311,48.9277]]]}},"r":"4 programmes · 81 logements disponibles","p":[{"n":"Square Art Déco","s":"square-art-deco","k":false,"a":48.933,"o":2.211,"z":false,"u":"bezons/square-art-deco/","l":"4e trimestre 2026","d":"1 logement disponible"},{"n":"Beauparc","s":"beauparc","k":false,"a":48.923,"o":2.212,"z":false,"u":"bezons/beauparc/","l":"4e trimestre 2028","d":"19 logements disponibles"},{"n":"Les Balcons de Zola","s":"les-balcons-de-zola","k":false,"a":48.923,"o":2.21,"z":false,"u":"bezons/les-balcons-de-zola/","l":"1er trimestre 2029","d":"39 logements disponibles"},{"n":"Bezons Rouget De L'isle","s":"bezons-rouget-de-l-isle","k":false,"a":48.934,"o":2.209,"z":false,"u":"bezons/bezons-rouget-de-l-isle/","l":"1er trimestre 2029","d":"22 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

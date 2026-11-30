@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -404,7 +424,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"lognes","villes":[{"v":"Lognes","s":"lognes","cp":"77185","i":"77258","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.6579,48.8324],[2.6554,48.8323],[2.6542,48.8323],[2.6523,48.8321],[2.6509,48.832],[2.6499,48.832],[2.6489,48.8319],[2.6477,48.8318],[2.6445,48.8315],[2.643,48.8314],[2.6391,48.8311],[2.6378,48.831],[2.6371,48.8304],[2.6369,48.8302],[2.6341,48.8287],[2.6338,48.8285],[2.6338,48.8287],[2.6335,48.8285],[2.6334,48.8284],[2.6332,48.8281],[2.6326,48.8275],[2.6327,48.8273],[2.6325,48.8271],[2.6314,48.8263],[2.6308,48.8257],[2.6298,48.8245],[2.629,48.8228],[2.6286,48.8218],[2.6284,48.8211],[2.6278,48.8201],[2.6274,48.8196],[2.6271,48.8198],[2.6267,48.82],[2.6181,48.8224],[2.6152,48.8233],[2.6153,48.8237],[2.6155,48.8242],[2.6157,48.8248],[2.616,48.8252],[2.6165,48.826],[2.6171,48.826],[2.6189,48.8264],[2.6193,48.8265],[2.622,48.8273],[2.6236,48.8278],[2.6232,48.8283],[2.6224,48.829],[2.6222,48.8293],[2.6221,48.8296],[2.6221,48.8299],[2.622,48.83],[2.6218,48.8302],[2.6212,48.8305],[2.6189,48.832],[2.6189,48.8323],[2.619,48.8329],[2.6193,48.8338],[2.6195,48.8347],[2.6197,48.835],[2.62,48.8353],[2.6202,48.8357],[2.6202,48.8363],[2.6203,48.8368],[2.6195,48.8385],[2.6194,48.8386],[2.6193,48.8388],[2.6229,48.8397],[2.6273,48.8407],[2.6313,48.8425],[2.6344,48.8439],[2.638,48.8454],[2.6382,48.8451],[2.6394,48.8434],[2.6399,48.8432],[2.6411,48.8431],[2.6454,48.8428],[2.6457,48.8426],[2.6481,48.8422],[2.6485,48.842],[2.6486,48.8419],[2.6486,48.8416],[2.6491,48.8388],[2.65,48.8389],[2.6501,48.8381],[2.6512,48.8382],[2.6516,48.8381],[2.6521,48.8377],[2.6523,48.8373],[2.6527,48.8373],[2.6527,48.8372],[2.6529,48.8372],[2.653,48.8373],[2.6532,48.8374],[2.6533,48.8373],[2.6533,48.8371],[2.6536,48.8372],[2.6538,48.8371],[2.6541,48.8368],[2.6547,48.8364],[2.6548,48.8364],[2.6552,48.8362],[2.6556,48.8359],[2.6555,48.8357],[2.6556,48.8356],[2.6557,48.8354],[2.6558,48.8353],[2.6567,48.8342],[2.6569,48.8341],[2.6579,48.8329],[2.6579,48.8324]]]}},"r":"1 programme · 33 logements disponibles","p":[{"n":"Coeur Néa","s":"coeur-nea","k":false,"a":48.84,"o":2.64,"z":false,"u":"lognes/coeur-nea/","l":"4e trimestre 2028","d":"33 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

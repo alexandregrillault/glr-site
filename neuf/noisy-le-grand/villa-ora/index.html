@@ -227,13 +227,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -357,10 +377,9 @@ footer a{color:var(--discret)}
       <h1>Villa Ora</h1>
       <hr class="filet">
       <p class="chapo">Un programme neuf, livré au 3e trimestre 2028.</p>
-      <p class="cles">16 logements · T2 au T4 · 43 à 122 m² · livraison 3e trim. 2028 · 13 min à pied de Noisy-le-Grand - Mont d&#39;Est (RER A)</p>
-      <div class="puces"><span class="puce laiton">PTZ</span></div>
     </div>
   </header>
+  <section class="atouts" aria-label="Les avantages du programme"><div class="atout"><h3>Transports</h3><p class="transport"><span class="ligne rer" style="background:#E2231A;color:#fff" role="img" aria-label="RER A">A</span><span><b>Noisy-le-Grand - Mont d&#39;Est</b><small>RER A</small></span><em>13 min à pied</em></p></div><div class="atout"><h3>Livraison</h3><p class="gros">3e trimestre 2028</p></div><div class="atout"><h3>Avantages financiers</h3><ul class="liste-atouts"><li><b>Prêt à taux zéro</b><small>PTZ, sous conditions</small></li></ul></div><div class="atout"><h3>Les logements</h3><ul class="liste-atouts"><li><b>16 logements disponibles</b><small>T2 au T4 · 43 à 122 m²</small></li><li><b>14 logements avec extérieur</b></li></ul></div></section>
   <section class="immeuble" id="immeuble">
    <div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">Maquette</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
    <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Villa Ora" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>
@@ -382,6 +401,7 @@ footer a{color:var(--discret)}
    </div>
    </div>
    <div class="listes">
+    <div class="pastille-lot" id="pastille" hidden aria-live="polite"></div>
     <h2 class="titre-listes">Les logements disponibles</h2>
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
     <section class="typo"><h3>T2 · 6 logements</h3>
@@ -434,14 +454,14 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"5931ca36bf89","t":"T2","s":43.3,"e":2,"x":"Balcon"},{"i":"a0aa098e631f","t":"T2","s":43.3,"e":3,"x":"Balcon"},{"i":"8c21eeea7404","t":"T2","s":46.7,"e":1,"x":"Terrasse"},{"i":"4acf88edb0e8","t":"T2","s":48.5,"e":3,"x":""},{"i":"6ae73ce7ac18","t":"T2","s":48.5,"e":2,"x":""},{"i":"defcce8193fe","t":"T2","s":48.55,"e":1,"x":"Balcon"},{"i":"200b68f2af6f","t":"T3","s":52.3,"e":3,"x":"Terrasse"},{"i":"0d6c21f31aa7","t":"T3","s":65.3,"e":0,"x":"Jardin"},{"i":"641ec64cca64","t":"T3","s":65.3,"e":2,"x":"Balcon"},{"i":"3626d3063c0b","t":"T3","s":68,"e":3,"x":"Balcon"},{"i":"4f2941154abc","t":"T3","s":68,"e":1,"x":"Balcon"},{"i":"67caa7299032","t":"T3","s":68,"e":1,"x":"Terrasse"},{"i":"6be53ed4adaf","t":"T3","s":68,"e":2,"x":"Balcon"},{"i":"1a8aad5ab5c3","t":"T4","s":79,"e":1,"x":"Balcon"},{"i":"f049db7c4343","t":"T4","s":79,"e":0,"x":"Jardin"},{"i":"26cadb7ea5da","t":"T4","s":122,"e":4,"x":"Terrasse"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=3b96cc9d04" defer></script>
-<script src="/neuf/visite3d.js?v=3b96cc9d04" defer></script>
+<script src="/neuf/programme.js?v=a6a0556f40" defer></script>
+<script src="/neuf/visite3d.js?v=a6a0556f40" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;
 cs.forEach(function(c){var k=c.getAttribute('data-lot'),v=a[k],w=b[k];if(w)deux=true;
 c.innerHTML=v||w?(v?eu(v):'')+(w?(v?'<br>':'')+'<span class="tva">'+eu(w)+' <small>TVA 5,5 %*</small></span>':''):'sur demande'});
-var n=document.getElementById('mention-tva');if(n)n.hidden=!deux;};
+var n=document.getElementById('mention-tva');if(n)n.hidden=!deux;try{window.dispatchEvent(new Event('glr-prix'))}catch(e){}};
 fetch("https://hydqfbxdtpmbuooexekp.supabase.co/functions/v1/neuf-prix"+'?p='+encodeURIComponent("82e9e646b5c5"),{headers:{accept:'application/json'}})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){poser(j)}).catch(function(){poser(null)});
 })();

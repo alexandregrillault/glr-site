@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -409,7 +429,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"le-kremlin-bicetre","villes":[{"v":"Le Kremlin-Bicêtre","s":"le-kremlin-bicetre","cp":"94270","i":"94043","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3478,48.8015],[2.3475,48.8016],[2.3475,48.8017],[2.3462,48.8021],[2.3464,48.8023],[2.3441,48.8032],[2.3439,48.8033],[2.3441,48.8039],[2.3442,48.8042],[2.3445,48.8047],[2.345,48.8054],[2.3467,48.8073],[2.349,48.8096],[2.3498,48.8105],[2.3503,48.811],[2.3507,48.8113],[2.3513,48.8117],[2.3523,48.8122],[2.3536,48.8129],[2.354,48.8131],[2.3544,48.8134],[2.3546,48.8137],[2.3553,48.8144],[2.3556,48.8147],[2.3562,48.8156],[2.3561,48.8158],[2.3562,48.8159],[2.3569,48.816],[2.3602,48.8161],[2.3633,48.8161],[2.3642,48.8164],[2.3645,48.8159],[2.3648,48.8156],[2.3646,48.8155],[2.3646,48.8153],[2.3647,48.8151],[2.3645,48.8151],[2.3647,48.8147],[2.3651,48.8141],[2.365,48.814],[2.3662,48.8119],[2.3651,48.8116],[2.3646,48.8114],[2.3642,48.8112],[2.3643,48.8111],[2.3655,48.8092],[2.3654,48.8092],[2.3679,48.8089],[2.3682,48.8085],[2.3672,48.8081],[2.3672,48.8081],[2.3655,48.8076],[2.365,48.8075],[2.3645,48.8074],[2.3632,48.8071],[2.3631,48.8072],[2.3628,48.8071],[2.3621,48.8068],[2.3614,48.8074],[2.3601,48.8069],[2.359,48.8065],[2.3581,48.806],[2.3583,48.8056],[2.3584,48.8055],[2.3585,48.8049],[2.3587,48.8042],[2.3587,48.804],[2.3588,48.804],[2.3596,48.8031],[2.3596,48.803],[2.3582,48.8032],[2.3568,48.8035],[2.3564,48.803],[2.3555,48.8032],[2.3549,48.8029],[2.3541,48.8024],[2.353,48.8032],[2.3526,48.803],[2.3508,48.8023],[2.3511,48.802],[2.3507,48.8018],[2.3493,48.8013],[2.3485,48.8011],[2.3478,48.8015]]]}},"r":"2 programmes · 7 logements disponibles","p":[{"n":"Coeur Jaures","s":"coeur-jaures","k":false,"a":48.812,"o":2.356,"z":false,"u":"le-kremlin-bicetre/coeur-jaures/","l":"Livré","d":"1 logement disponible"},{"n":"Karactere","s":"karactere","k":false,"a":48.814,"o":2.361,"z":false,"u":"le-kremlin-bicetre/karactere/","l":"2e trimestre 2027","d":"6 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

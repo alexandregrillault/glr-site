@@ -228,13 +228,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -414,7 +434,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"villeneuve-la-garenne","villes":[{"v":"Villeneuve-la-Garenne","s":"villeneuve-la-garenne","cp":"92390","i":"92078","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3285,48.9228],[2.3278,48.9232],[2.3275,48.9234],[2.3265,48.9241],[2.3255,48.9248],[2.3254,48.9249],[2.3226,48.926],[2.3218,48.9263],[2.3191,48.9273],[2.3186,48.9275],[2.3184,48.9275],[2.3207,48.931],[2.3209,48.9312],[2.3211,48.9313],[2.3222,48.9328],[2.321,48.9344],[2.3203,48.9352],[2.3196,48.9358],[2.3194,48.936],[2.319,48.9364],[2.3187,48.9366],[2.3181,48.937],[2.3174,48.9373],[2.3166,48.9375],[2.3154,48.9379],[2.3146,48.9381],[2.3143,48.9383],[2.3139,48.9385],[2.3126,48.9392],[2.3109,48.9397],[2.3092,48.9403],[2.31,48.9413],[2.3093,48.9415],[2.31,48.9436],[2.3105,48.9448],[2.3117,48.9479],[2.3137,48.9476],[2.3156,48.9473],[2.3171,48.9471],[2.319,48.9468],[2.3204,48.9465],[2.3223,48.9463],[2.3242,48.946],[2.3259,48.9456],[2.328,48.9451],[2.3295,48.9446],[2.3309,48.9441],[2.3321,48.9436],[2.3332,48.9429],[2.334,48.9423],[2.3349,48.9416],[2.3354,48.9409],[2.3359,48.94],[2.3364,48.9384],[2.3366,48.9369],[2.3367,48.9364],[2.337,48.9354],[2.3369,48.9347],[2.3369,48.9338],[2.3368,48.9334],[2.3364,48.9323],[2.336,48.9316],[2.3353,48.9301],[2.3345,48.9287],[2.3336,48.9275],[2.3328,48.9267],[2.3319,48.926],[2.3309,48.925],[2.3299,48.924],[2.3288,48.923],[2.3285,48.9228]]]}},"r":"3 programmes · 148 logements disponibles","p":[{"n":"Central Quai 2","s":"central-quai-2","k":false,"a":48.932,"o":2.332,"z":false,"u":"villeneuve-la-garenne/central-quai-2/","l":"4e trimestre 2028","d":"41 logements disponibles"},{"n":"Central Quai","s":"central-quai","k":false,"a":48.932,"o":2.332,"z":false,"u":"villeneuve-la-garenne/central-quai/","l":"4e trimestre 2028","d":"40 logements disponibles"},{"n":"Evidence","s":"evidence","k":false,"a":48.932,"o":2.332,"z":false,"u":"villeneuve-la-garenne/evidence/","l":"2e trimestre 2029","d":"67 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=3b96cc9d04"></script>
+<script type="module" src="/neuf/carte.js?v=a6a0556f40"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;
