@@ -25,6 +25,22 @@ const euros = n => n == null ? '' : nb(Math.round(n)) + ' €';
 const dejaLivre = p => /^livr/i.test(String(p.livraison || ''));
 // « à pied de Le Stade » → « à pied du Stade », « des Agnettes », « de l'Hôtel de Ville », « de Quatre Routes »
 const deGare = g => String(g).replace(/^Le\s+/, 'du ').replace(/^Les\s+/, 'des ').replace(/^L['’]/, "de l'").replace(/^(?!du |des |de l')/, 'de ');
+// Lignes de transport : la base écrit « Station (M13) », « Station (RER A) », « Station (ligne J) », « Station (T2) ».
+// Couleurs officielles pour le métro et le RER ; Transilien et tram restent en bleu GLR (pas de couleur devinée).
+const COUL_METRO = { '1': ['#FFCD00', '#161A1E'], '2': ['#003CA6'], '3': ['#837902'], '3bis': ['#6EC4E8', '#161A1E'], '4': ['#CF009E'], '5': ['#FF7E2E', '#161A1E'], '6': ['#6ECA97', '#161A1E'], '7': ['#FA9ABA', '#161A1E'], '8': ['#E19BDF', '#161A1E'], '9': ['#B6BD00', '#161A1E'], '10': ['#C9910D'], '11': ['#704B1C'], '12': ['#007852'], '13': ['#6EC4E8', '#161A1E'], '14': ['#62259D'] };
+const COUL_RER = { A: ['#E2231A'], B: ['#5291CE'], C: ['#FFCE00', '#161A1E'], D: ['#00814F'], E: ['#C04191'] };
+function transportDe(gare) {
+  if (!gare) return null;
+  const m = String(gare).match(/^(.*?)\s*\((M(\d+(?:bis)?)|T(\d+[ab]?)|RER ([A-E])|ligne ([A-Z]))\)\s*$/);
+  if (!m) return { station: String(gare), ligne: null };
+  let ligne, type, code, coul;
+  if (m[3]) { type = 'Métro'; code = m[3]; coul = COUL_METRO[m[3]]; ligne = 'metro'; }
+  else if (m[4]) { type = 'Tramway'; code = 'T' + m[4]; ligne = 'tram'; }
+  else if (m[5]) { type = 'RER'; code = m[5]; coul = COUL_RER[m[5]]; ligne = 'rer'; }
+  else { type = 'Train'; code = m[6]; ligne = 'train'; }
+  return { station: m[1], ligne, type, code, coul };
+}
+const pastilleLigne = t => t && t.ligne ? `<span class="ligne ${t.ligne}" ${t.coul ? `style="background:${t.coul[0]};color:${t.coul[1] || '#fff'}"` : ''} role="img" aria-label="${esc(t.type + ' ' + t.code)}">${esc(t.code)}</span>` : '';
 const pluriel = (n, un, plus) => n + ' ' + (n > 1 ? plus : un);
 const dateFr = iso => { const [a, m, j] = iso.split('-').map(Number); return new Date(Date.UTC(a, m - 1, j)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
 
@@ -269,13 +285,33 @@ table.lots td.prix-lot small{font-weight:400;font-size:.72rem;color:var(--discre
 .bulle b{color:var(--bleu)}
 .bulle a{pointer-events:auto;font-weight:600}
 tr.vise td{background:var(--teinte)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 1.4rem}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px 16px}
+.atout h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);margin:0 0 .6rem;font-weight:600}
+.atout p{margin:0}.atout .gros{font-size:1.15rem;font-weight:600;color:var(--texte)}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport span:not(.ligne){display:flex;flex-direction:column;line-height:1.3}.transport small{color:var(--discret);font-size:.82rem}
+.transport em{font-style:normal;margin-left:auto;font-weight:600;color:var(--bleu);white-space:nowrap}
+.ligne{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;font-weight:700;font-size:.95rem;background:var(--bleu);color:#fff}
+.ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+.liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
+.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
+.pastille-lot[hidden]{display:none}
+.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
+.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
+.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
+.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.pastille-lot .px small{font-weight:400;color:var(--discret)}
+.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+tr.choisi td{background:var(--teinte)}
+tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
 .legende-typo i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .page-prog{max-width:1240px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
 .prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
 .autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
@@ -579,6 +615,17 @@ function pageProgramme(d, p) {
   const cles = [p.nb_lots_libres ? pluriel(p.nb_lots_libres, 'logement', 'logements') : '', typosLigne, surfaces,
     p.livraison ? (dejaLivre(p) ? 'déjà livré' : 'livraison ' + p.livraison.replace(/ trimestre /, ' trim. ')) : '',
     p.gare ? (p.gare_minutes_a_pied ? p.gare_minutes_a_pied + '\u00a0min à pied ' : 'à côté ') + deGare(p.gare) : ''].filter(Boolean);
+  // Les avantages du programme, par catégories (demande d'Alex du 30/11/2026) : seules les informations réellement connues s'affichent.
+  const tr = transportDe(p.gare);
+  const exter = (p.logements || []).filter(l => l.exterieur).length;
+  const carte = (titre, corps) => `<div class="atout"><h3>${titre}</h3>${corps}</div>`;
+  const cartes = [];
+  if (tr) cartes.push(carte('Transports', `<p class="transport">${pastilleLigne(tr)}<span><b>${esc(tr.station)}</b>${tr.ligne ? `<small>${esc(tr.type + ' ' + tr.code)}</small>` : ''}</span>${p.gare_minutes_a_pied ? `<em>${p.gare_minutes_a_pied} min à pied</em>` : ''}</p>`));
+  if (p.livraison) cartes.push(carte('Livraison', `<p class="gros">${dejaLivre(p) ? 'Déjà livré' : esc(p.livraison)}</p>`));
+  if (dispo.length) cartes.push(carte('Avantages financiers', `<ul class="liste-atouts">${dispo.map(x => /5,5/.test(x) ? '<li><b>TVA réduite à 5,5 %</b><small>sous conditions de ressources</small></li>' : /PTZ/i.test(x) ? '<li><b>Prêt à taux zéro</b><small>PTZ, sous conditions</small></li>' : /BRS/i.test(x) ? '<li><b>Bail réel solidaire</b><small>BRS, sous conditions</small></li>' : `<li><b>${esc(x)}</b></li>`).join('')}</ul>`));
+  if ((p.logements || []).length) cartes.push(carte('Les logements', `<ul class="liste-atouts"><li><b>${pluriel(p.nb_lots_libres || p.logements.length, 'logement disponible', 'logements disponibles')}</b><small>${esc([typosLigne, surfaces].filter(Boolean).join(' · '))}</small></li>${exter ? `<li><b>${exter === p.logements.length ? 'Tous avec extérieur' : pluriel(exter, 'logement avec extérieur', 'logements avec extérieur')}</b></li>` : ''}</ul>`));
+  if (p.quartier) cartes.push(carte('Quartier', `<p class="gros">${esc(p.quartier)}</p>`));
+  const avantages = cartes.length ? `<section class="atouts" aria-label="Les avantages du programme">${cartes.join('')}</section>` : '';
   return `${tete({ titre, description, url, test: d.test })}\n<main class="page-prog">
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › <a href="../">${esc(d.ville)}</a> › ${esc(p.nom)}</p>
   <header class="hero">
@@ -587,10 +634,9 @@ function pageProgramme(d, p) {
       <h1>${esc(p.nom)}</h1>
       <hr class="filet">
       <p class="chapo">${p.picking ? 'Nous pouvons vous obtenir la grille de ce programme sur demande.' : `${p.promoteur ? 'Un programme ' + esc(p.promoteur) : 'Un programme neuf'}${p.quartier ? ', quartier ' + esc(p.quartier) : ''}${p.livraison ? (dejaLivre(p) ? ', déjà livré' : ', livré au ' + esc(p.livraison)) : ''}.`}</p>
-      <p class="cles">${cles.map(esc).join(' · ')}</p>
-      ${(p.picking || dispo.length) ? `<div class="puces">${dispo.map(t => `<span class="puce laiton">${esc(t)}</span>`).join('')}${p.picking ? '<span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span>' : ''}</div>` : ''}
     </div>
   </header>
+  ${avantages}
   ${typos.length ? `<section class="immeuble" id="immeuble">
    ${p.pm === true ? `<div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">${p.visite_3d ? 'Immeuble 3D' : 'Maquette'}</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
    <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de ${esc(p.nom)}" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>` : ''}
@@ -628,6 +674,7 @@ function pageProgramme(d, p) {
    </div>`}
    ${p.pm === true ? '</div>' : ''}
    <div class="listes">
+    <div class="pastille-lot" id="pastille" hidden aria-live="polite"></div>
     <h2 class="titre-listes">Les logements disponibles</h2>
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button>${typos.map(t => `<button type="button" aria-pressed="false" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
     ${typos.map(tableau).join('\n    ')}
@@ -667,7 +714,7 @@ ${acces ? '<script src="/neuf/visite3d.js?v=' + VERSION_JS + '" defer></script>'
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;
 cs.forEach(function(c){var k=c.getAttribute('data-lot'),v=a[k],w=b[k];if(w)deux=true;
 c.innerHTML=v||w?(v?eu(v):'')+(w?(v?'<br>':'')+'<span class="tva">'+eu(w)+' <small>TVA\u00a05,5\u00a0%*</small></span>':''):'sur demande'});
-var n=document.getElementById('mention-tva');if(n)n.hidden=!deux;};
+var n=document.getElementById('mention-tva');if(n)n.hidden=!deux;try{window.dispatchEvent(new Event('glr-prix'))}catch(e){}};
 ${d.test ? `// Page d'essai : prix fictifs calculés ici, aucun prix dans le dépôt.
 var a={},b={},red=${(p.dispositifs || []).some(x => /5,5/.test(x)) ? 'true' : 'false'};cs.forEach(function(c,n){var k=c.getAttribute('data-lot'),v=Math.round(c.getAttribute('data-s')*5200/1000)*1000;if(!red||n%4)a[k]=v;if(red&&n%3!==1)b[k]=Math.round(v*0.88/1000)*1000});poser({prix:a,prix_tva_reduite:b});` :
 `fetch(${JSON.stringify(PRIX_URL)}+'?p='+encodeURIComponent(${JSON.stringify(String(p.pige_id || ''))}),{headers:{accept:'application/json'}})

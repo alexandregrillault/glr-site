@@ -200,7 +200,7 @@
         return r.json().then(function (j) {
           if (!j || !j.url) throw new Error('http');
           return chercher(j.url).then(function (f) { if (!f.ok) throw new Error('http'); return f.blob(); });
-        }).then(function (b) { visites[lot] = b; return { blob: b }; });
+        }).then(function (b) { visites[lot] = b; lireNumero(lot, b); return { blob: b }; });
       });
     enCours[lot] = p;
     var fin = function () { delete enCours[lot]; };
@@ -325,6 +325,45 @@
   }); });
   // Survol (ou toucher sur téléphone) d'une ligne de la liste → l'immeuble repère le logement ; et dans l'autre sens, l'immeuble → la ligne.
   // On ne parle au cadre que lorsqu'il montre l'immeuble, et seulement pour un logement qui a sa visite (clé publique connue de la page).
+  // Pastille du logement signalé par l'immeuble (survol) ou choisi (clic) : type, surface, étage, les deux prix, et le numéro de lot
+  // SEULEMENT quand le fichier du logement a été reçu (donc après le formulaire) : le numéro n'existe nulle part ailleurs dans la page.
+  var numeros = {}, survolLot = null, choisiLot = null, lignes = null;
+  function donneesLot(cle) {
+    if (!lignes) { lignes = {}; try { JSON.parse(document.getElementById('logements-data').textContent).forEach(function (l) { lignes[l.i] = l; }); } catch (e) {} }
+    return lignes[cle] || null;
+  }
+  function euros(n) { return Math.round(n).toLocaleString('fr-FR').replace(/ /g, ' ') + ' €'; }
+  function majPastille() {
+    var z = document.getElementById('pastille'); if (!z) return;
+    var cle = survolLot || choisiLot, l = cle && donneesLot(cle);
+    document.querySelectorAll('tr.choisi').forEach(function (t) { t.classList.remove('choisi'); });
+    if (choisiLot) { var tc = document.getElementById('l-' + choisiLot); if (tc) tc.classList.add('choisi'); }
+    if (!l) { z.hidden = true; z.innerHTML = ''; return; }
+    var e = l.e == null ? '' : l.e === 0 ? 'rez-de-chaussée' : l.e + (l.e === 1 ? 'er' : 'e') + ' étage';
+    var p = window.GLR_PRIX && window.GLR_PRIX[cle], r = window.GLR_PRIX_R && window.GLR_PRIX_R[cle];
+    var h = '<span class="qui">' + l.t + (l.s != null ? ' · ' + String(l.s).replace('.', ',') + ' m²' : '') + '<small>' + [e, l.x].filter(Boolean).join(' · ') + '</small></span><span class="px">' +
+      (p || r ? (p ? '<span>' + euros(p) + ' <small>TVA 20 %</small></span>' : '') + (r ? '<span>' + euros(r) + ' <small>TVA 5,5 %*</small></span>' : '') : '<span>Prix sur demande</span>') + '</span>' +
+      (numeros[cle] ? '<span class="num">Lot ' + numeros[cle].replace(/[<>&"]/g, '') + '</span>' : '');
+    z.innerHTML = h; z.hidden = false;
+  }
+  function lireNumero(lot, blob) {
+    try { blob.text().then(function (t) { var m = t.match(/<title>[^<]*?\bLot\s+([A-Za-z0-9-]{1,12})/); if (m) { numeros[lot] = m[1]; majPastille(); envoyerDispo(); } }); } catch (e) {}
+  }
+  // Ce que l'immeuble reçoit pour ses étiquettes : prix absents si « sur demande », numéro seulement avec accès.
+  function infosLots() {
+    var o = {};
+    clesOk.forEach(function (k) {
+      var i = {}, p = window.GLR_PRIX && window.GLR_PRIX[k], r = window.GLR_PRIX_R && window.GLR_PRIX_R[k];
+      if (p) i.prix = p; if (r) i.prix_tva_reduite = r; if (numeros[k]) i.numero = numeros[k];
+      if (Object.keys(i).length) o[k] = i;
+    });
+    return o;
+  }
+  function envoyerDispo() {
+    if (!haut || haut.ouvert !== 'immeuble' || haut.attendPret || !haut.cadre.getAttribute('src')) return;
+    direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length, infos: infosLots() });
+  }
+  window.addEventListener('glr-prix', envoyerDispo);
   var ligneVisee = null;
   function surligner(cle) {
     if (ligneVisee) { ligneVisee.classList.remove('vise'); ligneVisee = null; }
@@ -351,11 +390,11 @@
     if (ev.data.glr3d === 'survol') { // l'immeuble nous dit quel logement est survolé : la ligne de la liste est surlignée
       if (!dHaut) return;
       var cle = ev.data.lot; if (cle !== null && !(typeof cle === 'string' && clesOk.indexOf(cle) > -1)) return;
-      surligner(cle); return;
+      surligner(cle); survolLot = cle; majPastille(); return;
     }
     if (ev.data.glr3d === 'pret') {
       if (dHaut) { haut.attendPret = false; if (montrerLot) { var ml = montrerLot; montrerLot = null; setTimeout(function () { direImmeuble(lireJeton() ? { glr3d: 'montrer', lot: ml } : { glr3d: 'montrer', lot: ml, plan: false }); }, 50); } } // l'immeuble est prêt : on lui dit quels logements ont leur plan 3D aujourd'hui et combien la fiche en compte
-      if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length });
+      if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length, infos: infosLots() });
       return;
     }
     if (ev.data.glr3d === 'ouvrir') { // « Voir le plan du promoteur » dans l'immeuble : le volet du logement s'ouvre sur son plan (avec le formulaire à cet endroit si pas d'accès)
@@ -364,6 +403,7 @@
     }
     if (ev.data.glr3d === 'immeuble') { abandonnerDedans(); fermer(); ouvrirImmeuble(false); }
     else if (ev.data.glr3d === 'lot' && typeof ev.data.lot === 'string' && clesOk.indexOf(ev.data.lot) > -1) {
+      choisiLot = ev.data.lot; survolLot = null; majPastille();
       if (ev.data.dedans === true && dHaut) ouvrirDedans(ev.data.lot); else ouvrirLot(ev.data.lot, 'visite');
     }
   });
@@ -374,7 +414,7 @@
     var b = t.closest('[data-masse]');
     if (b) { ev.preventDefault(); if (b.getAttribute('data-masse') === 'masse') ouvrirMasse(); else fermerMasse(); return; }
     b = t.closest('[data-voir]');
-    if (b) { ev.preventDefault(); var lv = b.getAttribute('data-voir'); montrerDansImmeuble(lv); ouvrirLot(lv, bas && bas.ouvert && bas.ouvert.indexOf('plan:') === 0 ? 'plan' : 'visite'); if (!lireJeton() && attente && attente.lot === lv) attente.dedansAussi = true; return; } // un volet est déjà ouvert : on reste sur le même onglet
+    if (b) { ev.preventDefault(); var lv = b.getAttribute('data-voir'); choisiLot = lv; survolLot = null; majPastille(); montrerDansImmeuble(lv); ouvrirLot(lv, bas && bas.ouvert && bas.ouvert.indexOf('plan:') === 0 ? 'plan' : 'visite'); if (!lireJeton() && attente && attente.lot === lv) attente.dedansAussi = true; return; } // un volet est déjà ouvert : on reste sur le même onglet
     b = t.closest('[data-3d]');
     if (b) { ev.preventDefault(); var l3 = b.getAttribute('data-3d'); if (l3 === 'immeuble') ouvrirImmeuble(false); else ouvrirLot(l3, 'visite'); return; }
     b = t.closest('[data-plan]');
