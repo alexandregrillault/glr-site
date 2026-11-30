@@ -55,8 +55,11 @@ function epure(style) {
 }
 
 async function demarrer() {
+  // /neuf/ : les contours des communes ne sont plus dans la page, ils arrivent en parallèle du fond de carte (fichier mis en cache)
+  const contoursP = D && D.contours ? fetch(D.contours).then(r => r.json()).catch(() => null) : null;
   const style = epure(await (await fetch(STYLE_IGN)).json());
   const villes = D.villes || [];
+  if (contoursP) { const m = await contoursP; if (m) villes.forEach(v => { if (!v.c && m[v.s]) v.c = m[v.s]; }); }
   const tous = villes.flatMap(v => v.p.map(p => [p.o, p.a]));
   const map = new ml.Map({
     container: conteneur, style, attributionControl: false, maxPitch: 70,

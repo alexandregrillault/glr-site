@@ -277,6 +277,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -368,6 +373,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -409,21 +422,16 @@ function barres(obj, total) {
 }
 
 function carteProgramme(p) {
-  const lignes = [];
-  if (p.livraison) lignes.push(['Livraison', p.livraison]);
-  if (p.quartier) lignes.push(['Quartier', p.quartier]);
-  if (p.gare) lignes.push(['Transport', p.gare + (p.gare_minutes_a_pied ? ' · ' + p.gare_minutes_a_pied + ' min à pied' : '')]);
-  const typos = (p.typologies || []).map(t => `<span class="puce">${esc(t)}</span>`).join('');
-  const disp = (p.dispositifs || []).filter(x => !/LLI|LMNP/i.test(x)).map(t => `<span class="puce laiton">${esc(t)}</span>`).join('');
-  // Programme sans mandat (« Oui, c'est ça », Alex, 24/11/2026) ; libellé à lui montrer avant mise en ligne.
-  const picking = p.picking ? '<span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span>' : '';
-  const nom = `<a href="${esc(p.slug)}/">${esc(p.nom)}</a>`;
+  // Deux ou trois lignes : nom, typologies · livraison · transport, disponibilité (et « à partir de » seulement si un prix est connu).
+  const meta = [(p.typologies || []).length > 1 ? p.typologies[0] + ' au ' + p.typologies[p.typologies.length - 1] : (p.typologies || [])[0] || '',
+    p.livraison ? (dejaLivre(p) ? 'déjà livré' : 'livraison ' + p.livraison.replace(/ trimestre /, ' trim. ')) : '',
+    p.gare ? (p.gare_minutes_a_pied ? p.gare_minutes_a_pied + '\u00a0min ' : '') + deGare(p.gare) : ''].filter(Boolean).join(' · ');
+  const prix = AFFICHER.prixAPartirDe && p.prix_a_partir_de != null && !p.picking ? `<span class="prix"><small>à partir de</small>${euros(p.prix_a_partir_de)}</span>` : '';
+  const dispo = p.picking ? '<span class="dispo">Grille sur demande</span>' : (p.nb_lots_libres ? `<span class="dispo">${pluriel(p.nb_lots_libres, 'logement disponible', 'logements disponibles')}</span>` : '');
   return `<article class="prog" data-typos="${esc((p.typologies || []).join(' '))}">
-  <h3>${nom}</h3>
-  ${p.promoteur ? `<p class="qui">${esc(p.promoteur)}</p>` : ''}
-  ${lignes.length ? '<dl>' + lignes.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') + '</dl>' : ''}
-  ${typos || disp || picking ? `<div class="puces">${typos}${disp}${picking}</div>` : ''}
-  ${p.picking ? '<div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>' : `<div class="bas"><span class="prix">${AFFICHER.prixAPartirDe && p.prix_a_partir_de != null ? '<small>à partir de</small>' + euros(p.prix_a_partir_de) : '<small>prix</small>sur demande'}</span><span class="dispo">${pluriel(p.nb_lots_libres, 'logement disponible', 'logements disponibles')}</span></div>`}
+  <h3><a href="${esc(p.slug)}/">${esc(p.nom)}</a></h3>
+  ${meta ? `<p class="meta">${esc(meta)}</p>` : ''}
+  ${prix || dispo ? `<div class="bas">${prix}${dispo}</div>` : ''}
 </article>`;
 }
 
@@ -436,6 +444,7 @@ function pageVille(d) {
   const typosFiltre = ['T1', 'T2', 'T3', 'T4', 'T5+'].filter(t => d.programmes.some(p => (p.typologies || []).includes(t)));
   // Programmes « picking » (sans mandat, source picking ; les « nomandat » ne sont jamais fournis) : en fin de liste, grille sur demande.
   const progs = [...d.programmes].sort((a, b) => (a.picking ? 1 : 0) - (b.picking ? 1 : 0) || (a.livraison_cle || '').localeCompare(b.livraison_cle || '') || (b.nb_lots_libres || 0) - (a.nb_lots_libres || 0));
+  const progsVente = progs.filter(p => !p.picking), progsDemande = progs.filter(p => p.picking);
   const dv = donneesVille(d, true);
   const ld = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -448,40 +457,40 @@ function pageVille(d) {
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › ${esc(d.ville)}</p>
   <h1>Immobilier neuf à ${esc(d.ville)}</h1>
   <hr class="filet">
-  <p class="chapo">${pluriel(c.nb_programmes, 'programme', 'programmes')}${c.nb_promoteurs ? ' de ' + pluriel(c.nb_promoteurs, 'promoteur', 'promoteurs') : ''} et ${nb(c.nb_lots_libres)} logements disponibles à ${esc(d.ville)} (${esc(d.cp)}). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le ${dateFr(d.maj)}.</p>
+  <p class="chapo">${pluriel(c.nb_programmes, 'programme neuf', 'programmes neufs')}, ${pluriel(c.nb_lots_libres, 'logement disponible', 'logements disponibles')} à ${esc(d.ville)} (${esc(d.cp)}).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>${nb(c.nb_programmes)}</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>${nb(c.nb_lots_libres)}</b><span>logements disponibles</span></div>
-    ${AFFICHER.prixM2 ? `<div class="chiffre"><b>${c.prix_m2_moyen ? euros(c.prix_m2_moyen) : '—'}</b><span>prix moyen au m²</span></div>` : (c.nb_promoteurs ? `<div class="chiffre"><b>${nb(c.nb_promoteurs)}</b><span>promoteurs</span></div>` : `<div class="chiffre"><b>${nb(Object.keys(c.typologies || {}).length)}</b><span>types de logements</span></div>`)}
-    ${AFFICHER.prixAPartirDe ? `<div class="chiffre"><b>${c.prix_entree ? euros(c.prix_entree) : '—'}</b><span>premier prix</span></div>` : `<div class="chiffre"><b>${nb(Object.keys(c.livraisons || {}).length)}</b><span>années de livraison</span></div>`}
-  </div>
-
-  <div class="deux">
-    ${c.typologies ? `<div class="bloc"><h3>Logements disponibles par taille</h3>${barres(c.typologies)}</div>` : ''}
-    ${c.livraisons ? `<div class="bloc"><h3>Programmes par année de livraison</h3>${barres(c.livraisons)}</div>` : ''}
-  </div>
-
-  ${g.intro || (g.transports && g.transports.length) || g.zone_ptz || g.tva_reduite ? `<h2>Acheter dans le neuf à ${esc(d.ville)}</h2>
-  <div class="bloc guide">
-    ${g.intro ? `<p>${esc(g.intro)}</p>` : ''}
-    ${g.transports && g.transports.length ? `<h3>Transports</h3><ul>${g.transports.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-    ${g.zone_ptz ? `<p>${esc(d.ville)} est en zone ${esc(g.zone_ptz)} pour le prêt à taux zéro.</p>` : ''}
-    ${g.tva_reduite ? `<p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>` : ''}
-  </div>` : ''}
-
-  <h2>Les programmes neufs à ${esc(d.ville)}</h2>
   ${dv.p.length ? blocCarte(false, dv.p.some(x => x.k)) : ''}
   ${typosFiltre.length > 1 ? `<div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button>${typosFiltre.map(t => `<button type="button" aria-pressed="false" data-t="${t}">${t}</button>`).join('')}</div>` : ''}
   <div class="liste">
-${progs.map(carteProgramme).join('\n')}
+${progsVente.map(carteProgramme).join('\n')}
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  ${progsDemande.length ? `<details class="autres"><summary>${pluriel(progsDemande.length, 'autre programme', 'autres programmes')} : grille sur demande</summary><div class="liste">
+${progsDemande.map(carteProgramme).join('\n')}
+  </div></details>` : ''}
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à ${esc(d.ville)} : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a><a class="creux" href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans et prix à ' + d.ville)}">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à ${esc(d.ville)} en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>${nb(c.nb_programmes)}</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>${nb(c.nb_lots_libres)}</b><span>logements disponibles</span></div>
+      ${AFFICHER.prixM2 ? `<div class="chiffre"><b>${c.prix_m2_moyen ? euros(c.prix_m2_moyen) : '—'}</b><span>prix moyen au m²</span></div>` : ''}
+      ${AFFICHER.prixAPartirDe ? `<div class="chiffre"><b>${c.prix_entree ? euros(c.prix_entree) : '—'}</b><span>premier prix</span></div>` : `<div class="chiffre"><b>${nb(Object.keys(c.livraisons || {}).length)}</b><span>années de livraison</span></div>`}
+    </div>
+    <div class="deux">
+      ${c.typologies ? `<div class="bloc"><h3>Logements disponibles par taille</h3>${barres(c.typologies)}</div>` : ''}
+      ${c.livraisons ? `<div class="bloc"><h3>Programmes par année de livraison</h3>${barres(c.livraisons)}</div>` : ''}
+    </div>
+    ${g.intro || (g.transports && g.transports.length) || g.zone_ptz || g.tva_reduite ? `<div class="bloc guide">
+      ${g.intro ? `<p>${esc(g.intro)}</p>` : ''}
+      ${g.transports && g.transports.length ? `<h3>Transports</h3><ul>${g.transports.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      ${g.zone_ptz ? `<p>${esc(d.ville)} est en zone ${esc(g.zone_ptz)} pour le prêt à taux zéro.</p>` : ''}
+      ${g.tva_reduite ? `<p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>` : ''}
+    </div>` : ''}
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a> · <a href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans et prix à ' + d.ville)}">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le ${dateFr(d.maj)} ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -536,7 +545,7 @@ const blocCarte = (grande, legendePicking) => `<div class="carte-zone">
     ${BOUSSOLE('boussole-carte')}
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span>${legendePicking ? '<span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span>' : ''}<span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>${grande ? 'Choisissez une ville, puis touchez un programme pour voir son immeuble.' : 'Touchez un programme pour voir son immeuble.'}</span></p>`;
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span>${legendePicking ? '<span><i style="background:var(--laiton)"></i>Grille sur demande</span>' : ''}</p>`;
 
 function pageProgramme(d, p) {
   const url = `${SITE}/neuf/${d.slug}/${p.slug}/`;
@@ -670,11 +679,13 @@ var a={},b={},red=${(p.dispositifs || []).some(x => /5,5/.test(x)) ? 'true' : 'f
 `;
 }
 
+const DEPS = [['75', 'Paris'], ['77', 'Seine-et-Marne'], ['78', 'Yvelines'], ['91', 'Essonne'], ['92', 'Hauts-de-Seine'], ['93', 'Seine-Saint-Denis'], ['94', 'Val-de-Marne'], ['95', 'Val-d’Oise']];
+let versionContours = '0';
 function pageIndex(villes) {
   const test = villes.some(d => d.test);
   const url = SITE + '/neuf/';
   const sansAccent = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const DV = villes.map(d => donneesVille(d, true));
+  const DV = villes.map(d => ({ ...donneesVille(d, true), c: undefined })); // les contours (1,2 Mo) sont dans /neuf/contours.json, chargé par la carte
   const V = villes.map(d => ({ v: d.ville, s: d.slug, cp: d.cp, k: sansAccent(d.ville + ' ' + d.cp),
     r: `${pluriel(d.chiffres.nb_programmes, 'programme', 'programmes')} · ${nb(d.chiffres.nb_lots_libres)} logements disponibles` }));
   return `${tete({ titre: 'Immobilier neuf en Île-de-France : tous les programmes par ville | GLR Immobilier', description: 'Cherchez une ville et voyez tous ses programmes neufs sur la carte : logements disponibles, typologies, prix. Plans envoyés par GLR Immobilier.', url, test, carte: true })}
@@ -682,7 +693,7 @@ function pageIndex(villes) {
   <p class="fil"><a href="/">Accueil</a> › Immobilier neuf</p>
   <h1>Tous les programmes neufs, ville par ville</h1>
   <hr class="filet">
-  <p class="chapo">Tapez une ville : nous vous montrons tous ses programmes neufs, tous promoteurs confondus.</p>
+  <p class="chapo">Tapez une ville ou touchez la carte.</p>
   <div class="recherche">
     <label for="q">Quelle ville ?</label>
     <input id="q" type="search" autocomplete="off" placeholder="Ex. Aubervilliers ou 93300" role="combobox" aria-expanded="false" aria-controls="props" aria-autocomplete="list">
@@ -691,13 +702,16 @@ function pageIndex(villes) {
   <div class="resume" id="resume" aria-live="polite"></div>
   ${blocCarte(true, true)}
   <h2>Les villes suivies</h2>
-  <div class="villes">
-${villes.map(d => `    <a href="/neuf/${d.slug}/"><b>${esc(d.ville)}</b><span>${pluriel(d.chiffres.nb_programmes, 'programme', 'programmes')} · ${nb(d.chiffres.nb_lots_libres)} logements disponibles${AFFICHER.prixM2 && d.chiffres.prix_m2_moyen ? ' · ' + euros(d.chiffres.prix_m2_moyen) + '/m²' : ''}</span></a>`).join('\n')}
+  <div class="deps" id="deps">
+${DEPS.map(([n, nom]) => { const vs = villes.filter(d => (d.cp || '').slice(0, 2) === n); return vs.length ? `    <details class="dep"><summary>${esc(nom)} <span>${pluriel(vs.length, 'ville', 'villes')}</span></summary><ul>
+${vs.map(d => `      <li data-k="${esc(sansAccent(d.ville + ' ' + d.cp))}"><a href="/neuf/${d.slug}/">${esc(d.ville)}</a> <span>${pluriel(d.chiffres.nb_programmes, 'programme', 'programmes')}</span></li>`).join('\n')}
+    </ul></details>` : ''; }).join('\n')}
   </div>
 </main>
 ${pied}
 ${LIBS}
-<script type="application/json" id="carte-data">${JSON.stringify({ villes: DV }).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="carte-data">${JSON.stringify({ villes: DV, contours: '/neuf/contours.json?v=' + versionContours }).replace(/</g, '\\u003c')}</script>
+<link rel="preload" href="/neuf/contours.json?v=${versionContours}" as="fetch" crossorigin>
 <script type="module" src="/neuf/carte.js?v=${VERSION_JS}"></script>
 <script>
 (function(){
@@ -713,7 +727,8 @@ function montrer(v){
 }
 function absente(t){res.className='resume absente';res.style.display='block';
   res.innerHTML='<b>'+e(t)+'</b><p>Cette ville n\u2019a pas encore sa page. Nous suivons aussi ses programmes neufs : appelez-nous ou écrivez-nous, nous vous envoyons ce qui existe.</p><a class="bouton" href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a>';}
-function proposer(){var t=sa(q.value);choix=-1;liste=t?V.filter(function(v){return v.k.indexOf(t)>-1}):[];
+function filtrerListe(t){var ds=document.querySelectorAll('#deps details');ds.forEach(function(dd){var n=0;dd.querySelectorAll('li').forEach(function(li){var ok=!t||li.getAttribute('data-k').indexOf(t)>-1;li.style.display=ok?'':'none';if(ok)n++});dd.style.display=n?'':'none';if(t)dd.open=true;else dd.open=false});}
+function proposer(){var t=sa(q.value);choix=-1;filtrerListe(t);liste=t?V.filter(function(v){return v.k.indexOf(t)>-1}):[];
   ul.innerHTML=liste.map(function(v,i){return '<li role="option" id="o'+i+'" aria-selected="false">'+e(v.v)+'<small>'+e(v.cp)+'</small></li>'}).join('');
   ul.style.display=liste.length?'block':'none';q.setAttribute('aria-expanded',liste.length?'true':'false');
   [].forEach.call(ul.children,function(li,i){li.addEventListener('mousedown',function(ev){ev.preventDefault();valider(liste[i])})});}
@@ -782,5 +797,11 @@ for (const d of villes) {
   }
 }
 villes.sort((a, b) => a.ville.localeCompare(b.ville, 'fr'));
+{ // contours des communes : un seul fichier, mis en cache par le navigateur, hors de la page /neuf/
+  const tous = {}; for (const d of villes) { const c = contour(d); if (c) tous[d.slug] = c; }
+  const texte = JSON.stringify(tous);
+  fs.writeFileSync(path.join(ICI, 'contours.json'), texte);
+  versionContours = require('crypto').createHash('sha1').update(texte).digest('hex').slice(0, 10);
+}
 fs.writeFileSync(path.join(ICI, 'index.html'), pageIndex(villes));
 console.log(villes.length + ' pages ville fabriquées : ' + villes.map(d => d.slug).join(', '));
