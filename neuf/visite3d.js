@@ -232,7 +232,7 @@
   var montrerLot = null;
   function montrerDansImmeuble(lot) {
     if (!haut) return;
-    if (haut.ouvert === 'immeuble' && haut.cadre.getAttribute('src') && haut.cadre.contentWindow && !haut.attendPret) direImmeuble({ glr3d: 'montrer', lot: lot });
+    if (haut.ouvert === 'immeuble' && haut.cadre.getAttribute('src') && haut.cadre.contentWindow && !haut.attendPret) direImmeuble(lireJeton() ? { glr3d: 'montrer', lot: lot } : { glr3d: 'montrer', lot: lot, plan: false }); // sans accès : l'immeuble ouvre l'étage et repère le logement, sans demander de plan
     else montrerLot = lot;
   }
   function direImmeuble(msg) { try { if (haut && haut.cadre && haut.cadre.contentWindow && haut.cadre.getAttribute('src')) haut.cadre.contentWindow.postMessage(msg, location.origin); } catch (e) {} }
@@ -354,7 +354,7 @@
       surligner(cle); return;
     }
     if (ev.data.glr3d === 'pret') {
-      if (dHaut) { haut.attendPret = false; if (montrerLot) { var ml = montrerLot; montrerLot = null; setTimeout(function () { direImmeuble({ glr3d: 'montrer', lot: ml }); }, 50); } } // l'immeuble est prêt : on lui dit quels logements ont leur plan 3D aujourd'hui et combien la fiche en compte
+      if (dHaut) { haut.attendPret = false; if (montrerLot) { var ml = montrerLot; montrerLot = null; setTimeout(function () { direImmeuble(lireJeton() ? { glr3d: 'montrer', lot: ml } : { glr3d: 'montrer', lot: ml, plan: false }); }, 50); } } // l'immeuble est prêt : on lui dit quels logements ont leur plan 3D aujourd'hui et combien la fiche en compte
       if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length });
       return;
     }
@@ -374,7 +374,7 @@
     var b = t.closest('[data-masse]');
     if (b) { ev.preventDefault(); if (b.getAttribute('data-masse') === 'masse') ouvrirMasse(); else fermerMasse(); return; }
     b = t.closest('[data-voir]');
-    if (b) { ev.preventDefault(); montrerDansImmeuble(b.getAttribute('data-voir')); ouvrirLot(b.getAttribute('data-voir'), bas && bas.ouvert && bas.ouvert.indexOf('plan:') === 0 ? 'plan' : 'visite'); return; } // un volet est déjà ouvert : on reste sur le même onglet
+    if (b) { ev.preventDefault(); var lv = b.getAttribute('data-voir'); montrerDansImmeuble(lv); ouvrirLot(lv, bas && bas.ouvert && bas.ouvert.indexOf('plan:') === 0 ? 'plan' : 'visite'); if (!lireJeton() && attente && attente.lot === lv) attente.dedansAussi = true; return; } // un volet est déjà ouvert : on reste sur le même onglet
     b = t.closest('[data-3d]');
     if (b) { ev.preventDefault(); var l3 = b.getAttribute('data-3d'); if (l3 === 'immeuble') ouvrirImmeuble(false); else ouvrirLot(l3, 'visite'); return; }
     b = t.closest('[data-plan]');
@@ -411,7 +411,7 @@
         ecrireJeton(j.jeton); go.disabled = false; go.textContent = 'Voir le plan';
         document.getElementById('f3d-err').textContent = '';
         var a = attente; attente = null; cacherAcces(true); // le logement ou le plan demandé s'ouvre là où le client a touché ; sinon l'immeuble
-        if (a && a.masse) ouvrirMasse(); else if (a && a.dedans) ouvrirDedans(a.lot); else if (a) { ouvrirLot(a.lot, a.mode); if (a.dedansAussi) ouvrirDedans(a.lot); } else if (haut) ouvrirImmeuble(false);
+        if (a && a.masse) ouvrirMasse(); else if (a && a.dedans) ouvrirDedans(a.lot); else if (a) { ouvrirLot(a.lot, a.mode); if (a.dedansAussi) montrerDansImmeuble(a.lot); } else if (haut) ouvrirImmeuble(false);
       })
       .catch(function (e) {
         go.disabled = false; go.textContent = 'Voir le plan';
