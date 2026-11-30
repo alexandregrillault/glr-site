@@ -239,14 +239,25 @@ tr.vise td{background:var(--teinte)}
 .ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
 .liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
-.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
-.pastille-lot[hidden]{display:none}
-.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
-.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
-.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
-.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
-.pastille-lot .px small{font-weight:400;color:var(--discret)}
-.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+.selection{background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:14px 16px;margin:0 0 1rem}
+.selection h2{margin:0 0 .5rem;font-size:1.15rem;color:var(--bleu)}.selection h2 span{font-family:inherit;font-size:.9rem;font-weight:600;color:var(--discret)}
+.sel-vide{margin:0;color:var(--discret);font-size:.95rem}
+.sel-liste{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-direction:column;gap:10px}
+.sel-liste li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--trait)}.sel-liste li:first-child{border-top:0}
+.sel-liste .qui{font-weight:700;color:var(--bleu)}.sel-liste .qui small{font-weight:500;color:var(--discret);margin-left:6px}
+.sel-liste .num{font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:1px 8px;font-size:.88rem}
+.sel-liste .px{display:flex;flex-wrap:wrap;gap:6px;width:100%}.sel-liste .px span{background:var(--teinte);border-radius:16px;padding:2px 10px;font-weight:600;font-size:.88rem;white-space:nowrap}.sel-liste .px small{font-weight:400;color:var(--discret)}
+.sel-liste .retirer{margin-left:auto;background:none;border:0;color:var(--discret);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:4px}
+.sel-parler{border:0;background:var(--bleu);color:#fff;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.sel-ok{margin:.6rem 0 0;font-weight:600;color:var(--bleu)}
+.actions-lot{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.actions-lot .lien-visite{margin:0}
+.lien-selection{white-space:normal;padding:4px 10px;border:1px solid var(--bleu);border-radius:6px;background:var(--bleu);color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;line-height:1.15}
+.lien-selection[aria-pressed=true]{background:var(--teinte);color:var(--bleu)}
+@media(max-width:480px){.lien-selection{width:62px;padding:4px 2px;font-size:.7rem;text-align:center}.actions-lot .lien-visite{width:62px}.actions-lot{align-items:stretch}}
+.barre-sel{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px;background:var(--carte);border-top:1px solid var(--trait);box-shadow:0 -4px 14px rgba(22,26,30,.1)}
+.barre-sel[hidden]{display:none}
+.barre-sel button{width:100%;border:0;background:var(--bleu);color:#fff;border-radius:6px;padding:12px;font:inherit;font-weight:600;cursor:pointer}
+@media(min-width:960px){.barre-sel{display:none!important}}
 tr.choisi td{background:var(--teinte)}
 tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
@@ -424,7 +435,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"bois-colombes","villes":[{"v":"Bois-Colombes","s":"bois-colombes","cp":"92270","i":"92009","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2664,48.9063],[2.2666,48.9057],[2.2668,48.9052],[2.267,48.9047],[2.2633,48.9034],[2.2631,48.9038],[2.2626,48.9046],[2.2619,48.906],[2.2614,48.9068],[2.2604,48.9067],[2.2599,48.9066],[2.2589,48.9062],[2.2582,48.9061],[2.2578,48.9081],[2.257,48.9109],[2.2577,48.9109],[2.2577,48.9115],[2.2579,48.9129],[2.2578,48.9129],[2.2579,48.9135],[2.2574,48.9136],[2.2575,48.9139],[2.2587,48.9139],[2.2593,48.9139],[2.2607,48.9139],[2.2616,48.9139],[2.2617,48.9144],[2.2617,48.916],[2.2618,48.9165],[2.2618,48.9167],[2.262,48.9171],[2.2623,48.9179],[2.2626,48.9186],[2.2624,48.9188],[2.2625,48.9189],[2.2629,48.9195],[2.2632,48.9202],[2.2646,48.9192],[2.2652,48.9204],[2.2672,48.9195],[2.2683,48.9213],[2.2679,48.9214],[2.2688,48.9229],[2.2686,48.923],[2.2698,48.9247],[2.268,48.925],[2.2678,48.925],[2.2682,48.9251],[2.2705,48.9259],[2.2707,48.926],[2.2727,48.9266],[2.2733,48.9268],[2.2735,48.9265],[2.2747,48.925],[2.2751,48.9244],[2.2752,48.9242],[2.276,48.9232],[2.2761,48.923],[2.2768,48.9225],[2.2773,48.9221],[2.2781,48.9215],[2.2788,48.9208],[2.2803,48.9193],[2.2806,48.9191],[2.2801,48.9187],[2.2791,48.9179],[2.2791,48.9178],[2.2786,48.9175],[2.278,48.917],[2.2779,48.9169],[2.2764,48.9159],[2.2762,48.9158],[2.2743,48.9144],[2.2731,48.9134],[2.2728,48.9131],[2.2723,48.9127],[2.2723,48.9122],[2.2723,48.9117],[2.2721,48.9103],[2.2722,48.9102],[2.2704,48.9103],[2.2693,48.9103],[2.2691,48.9104],[2.2688,48.9104],[2.2681,48.9106],[2.2667,48.9106],[2.2661,48.9106],[2.2656,48.9104],[2.2651,48.9103],[2.265,48.9102],[2.2657,48.9083],[2.2658,48.908],[2.2661,48.9072],[2.2662,48.9069],[2.2664,48.9063]]]}},"r":"1 programme · 54 logements disponibles","p":[{"n":"L'embleme","s":"l-embleme","k":false,"a":48.923,"o":2.276,"z":false,"u":"bois-colombes/l-embleme/","l":"Livré","d":"54 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=79e717d0bc"></script>
+<script type="module" src="/neuf/carte.js?v=c1fd63b2d5"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

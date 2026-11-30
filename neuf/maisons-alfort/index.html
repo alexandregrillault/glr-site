@@ -239,14 +239,25 @@ tr.vise td{background:var(--teinte)}
 .ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
 .liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
-.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
-.pastille-lot[hidden]{display:none}
-.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
-.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
-.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
-.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
-.pastille-lot .px small{font-weight:400;color:var(--discret)}
-.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+.selection{background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:14px 16px;margin:0 0 1rem}
+.selection h2{margin:0 0 .5rem;font-size:1.15rem;color:var(--bleu)}.selection h2 span{font-family:inherit;font-size:.9rem;font-weight:600;color:var(--discret)}
+.sel-vide{margin:0;color:var(--discret);font-size:.95rem}
+.sel-liste{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-direction:column;gap:10px}
+.sel-liste li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--trait)}.sel-liste li:first-child{border-top:0}
+.sel-liste .qui{font-weight:700;color:var(--bleu)}.sel-liste .qui small{font-weight:500;color:var(--discret);margin-left:6px}
+.sel-liste .num{font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:1px 8px;font-size:.88rem}
+.sel-liste .px{display:flex;flex-wrap:wrap;gap:6px;width:100%}.sel-liste .px span{background:var(--teinte);border-radius:16px;padding:2px 10px;font-weight:600;font-size:.88rem;white-space:nowrap}.sel-liste .px small{font-weight:400;color:var(--discret)}
+.sel-liste .retirer{margin-left:auto;background:none;border:0;color:var(--discret);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:4px}
+.sel-parler{border:0;background:var(--bleu);color:#fff;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.sel-ok{margin:.6rem 0 0;font-weight:600;color:var(--bleu)}
+.actions-lot{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.actions-lot .lien-visite{margin:0}
+.lien-selection{white-space:normal;padding:4px 10px;border:1px solid var(--bleu);border-radius:6px;background:var(--bleu);color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;line-height:1.15}
+.lien-selection[aria-pressed=true]{background:var(--teinte);color:var(--bleu)}
+@media(max-width:480px){.lien-selection{width:62px;padding:4px 2px;font-size:.7rem;text-align:center}.actions-lot .lien-visite{width:62px}.actions-lot{align-items:stretch}}
+.barre-sel{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px;background:var(--carte);border-top:1px solid var(--trait);box-shadow:0 -4px 14px rgba(22,26,30,.1)}
+.barre-sel[hidden]{display:none}
+.barre-sel button{width:100%;border:0;background:var(--bleu);color:#fff;border-radius:6px;padding:12px;font:inherit;font-weight:600;cursor:pointer}
+@media(min-width:960px){.barre-sel{display:none!important}}
 tr.choisi td{background:var(--teinte)}
 tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
@@ -434,7 +445,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"maisons-alfort","villes":[{"v":"Maisons-Alfort","s":"maisons-alfort","cp":"94700","i":"94046","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4545,48.8133],[2.4559,48.812],[2.4567,48.8112],[2.4575,48.8107],[2.458,48.8104],[2.4585,48.8102],[2.4606,48.8093],[2.4615,48.8088],[2.4622,48.8085],[2.4628,48.8082],[2.464,48.8074],[2.4635,48.8071],[2.4627,48.8068],[2.4607,48.8061],[2.4603,48.8063],[2.4578,48.8053],[2.4575,48.8051],[2.4569,48.8054],[2.4566,48.8055],[2.456,48.8057],[2.4552,48.8059],[2.4545,48.806],[2.4528,48.805],[2.4529,48.8049],[2.45,48.803],[2.4499,48.803],[2.4494,48.8033],[2.4489,48.8036],[2.4487,48.8038],[2.447,48.8025],[2.4473,48.8023],[2.4458,48.8008],[2.4454,48.7997],[2.445,48.7993],[2.444,48.7981],[2.4427,48.7963],[2.4424,48.7959],[2.4414,48.7957],[2.4398,48.7953],[2.4402,48.7944],[2.4404,48.794],[2.4407,48.7937],[2.4409,48.7935],[2.4389,48.7929],[2.4368,48.7923],[2.4374,48.7917],[2.4378,48.7911],[2.4381,48.7908],[2.4385,48.7902],[2.4391,48.7892],[2.4374,48.7887],[2.4357,48.7882],[2.436,48.787],[2.4328,48.7866],[2.4326,48.7872],[2.432,48.7886],[2.4313,48.7903],[2.4306,48.7922],[2.4296,48.7946],[2.4289,48.7963],[2.4286,48.7969],[2.4277,48.799],[2.4267,48.8017],[2.4263,48.8028],[2.4259,48.8036],[2.4258,48.804],[2.4255,48.8046],[2.4248,48.8063],[2.4243,48.8071],[2.4233,48.8086],[2.4226,48.8096],[2.4224,48.8098],[2.4222,48.8099],[2.4218,48.8103],[2.4209,48.8111],[2.4199,48.8118],[2.4194,48.8123],[2.4187,48.8128],[2.4181,48.8135],[2.4174,48.8142],[2.4169,48.8149],[2.4159,48.8162],[2.4163,48.8163],[2.4182,48.8167],[2.4187,48.8168],[2.4198,48.8169],[2.4202,48.8169],[2.4207,48.8168],[2.4214,48.8168],[2.4219,48.8167],[2.4227,48.8165],[2.4237,48.8163],[2.424,48.8163],[2.4245,48.8163],[2.4249,48.8163],[2.4255,48.8165],[2.4269,48.8166],[2.4278,48.8165],[2.4288,48.8165],[2.4299,48.8164],[2.4324,48.8161],[2.4336,48.8162],[2.4343,48.8162],[2.4348,48.8164],[2.4354,48.8165],[2.4362,48.8167],[2.437,48.8169],[2.4381,48.8169],[2.4389,48.8168],[2.4397,48.8166],[2.4409,48.8164],[2.4419,48.8162],[2.4438,48.8162],[2.4457,48.8161],[2.4473,48.8161],[2.4481,48.8161],[2.4492,48.816],[2.45,48.8159],[2.4505,48.8159],[2.4511,48.8158],[2.4515,48.8156],[2.452,48.8154],[2.4527,48.8148],[2.4537,48.8141],[2.4545,48.8133]]]}},"r":"3 programmes · 75 logements disponibles","p":[{"n":"Premier Art","s":"premier-art","k":false,"a":48.803,"o":2.433,"z":false,"u":"maisons-alfort/premier-art/","l":"Livré","d":"6 logements disponibles"},{"n":"Villa Charleston","s":"villa-charleston","k":false,"a":48.804,"o":2.438,"z":false,"u":"maisons-alfort/villa-charleston/","l":"4e trimestre 2028","d":"52 logements disponibles"},{"n":"Le 43","s":"le-43","k":false,"a":48.802,"o":2.436,"z":false,"u":"maisons-alfort/le-43/","l":"4e trimestre 2028","d":"17 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=79e717d0bc"></script>
+<script type="module" src="/neuf/carte.js?v=c1fd63b2d5"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

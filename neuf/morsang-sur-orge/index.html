@@ -239,14 +239,25 @@ tr.vise td{background:var(--teinte)}
 .ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
 .liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
-.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
-.pastille-lot[hidden]{display:none}
-.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
-.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
-.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
-.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
-.pastille-lot .px small{font-weight:400;color:var(--discret)}
-.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+.selection{background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:14px 16px;margin:0 0 1rem}
+.selection h2{margin:0 0 .5rem;font-size:1.15rem;color:var(--bleu)}.selection h2 span{font-family:inherit;font-size:.9rem;font-weight:600;color:var(--discret)}
+.sel-vide{margin:0;color:var(--discret);font-size:.95rem}
+.sel-liste{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-direction:column;gap:10px}
+.sel-liste li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--trait)}.sel-liste li:first-child{border-top:0}
+.sel-liste .qui{font-weight:700;color:var(--bleu)}.sel-liste .qui small{font-weight:500;color:var(--discret);margin-left:6px}
+.sel-liste .num{font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:1px 8px;font-size:.88rem}
+.sel-liste .px{display:flex;flex-wrap:wrap;gap:6px;width:100%}.sel-liste .px span{background:var(--teinte);border-radius:16px;padding:2px 10px;font-weight:600;font-size:.88rem;white-space:nowrap}.sel-liste .px small{font-weight:400;color:var(--discret)}
+.sel-liste .retirer{margin-left:auto;background:none;border:0;color:var(--discret);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:4px}
+.sel-parler{border:0;background:var(--bleu);color:#fff;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.sel-ok{margin:.6rem 0 0;font-weight:600;color:var(--bleu)}
+.actions-lot{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.actions-lot .lien-visite{margin:0}
+.lien-selection{white-space:normal;padding:4px 10px;border:1px solid var(--bleu);border-radius:6px;background:var(--bleu);color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;line-height:1.15}
+.lien-selection[aria-pressed=true]{background:var(--teinte);color:var(--bleu)}
+@media(max-width:480px){.lien-selection{width:62px;padding:4px 2px;font-size:.7rem;text-align:center}.actions-lot .lien-visite{width:62px}.actions-lot{align-items:stretch}}
+.barre-sel{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px;background:var(--carte);border-top:1px solid var(--trait);box-shadow:0 -4px 14px rgba(22,26,30,.1)}
+.barre-sel[hidden]{display:none}
+.barre-sel button{width:100%;border:0;background:var(--bleu);color:#fff;border-radius:6px;padding:12px;font:inherit;font-weight:600;cursor:pointer}
+@media(min-width:960px){.barre-sel{display:none!important}}
 tr.choisi td{background:var(--teinte)}
 tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
@@ -424,7 +435,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"morsang-sur-orge","villes":[{"v":"Morsang-sur-Orge","s":"morsang-sur-orge","cp":"91390","i":"91434","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3623,48.6481],[2.3608,48.6469],[2.3604,48.6467],[2.3593,48.6463],[2.3591,48.6462],[2.3587,48.6456],[2.3586,48.6453],[2.3587,48.645],[2.3586,48.6447],[2.358,48.6437],[2.3579,48.6435],[2.3578,48.6433],[2.3574,48.643],[2.3571,48.6428],[2.3557,48.6418],[2.3553,48.6414],[2.3538,48.6422],[2.3515,48.6433],[2.3502,48.644],[2.3501,48.644],[2.3471,48.6454],[2.3469,48.6454],[2.3467,48.6456],[2.3442,48.6468],[2.3439,48.647],[2.3409,48.6484],[2.3387,48.6495],[2.3374,48.6501],[2.3368,48.6505],[2.3371,48.6513],[2.3373,48.6518],[2.3377,48.6529],[2.3383,48.6545],[2.3387,48.6557],[2.3389,48.6562],[2.3391,48.6567],[2.3392,48.6572],[2.3395,48.658],[2.3397,48.6586],[2.3401,48.6596],[2.3405,48.6607],[2.3408,48.6615],[2.3409,48.6619],[2.341,48.6618],[2.3413,48.6636],[2.3414,48.6644],[2.3417,48.6658],[2.3421,48.6677],[2.3436,48.6679],[2.3441,48.668],[2.3447,48.6681],[2.3455,48.6684],[2.3488,48.6699],[2.3495,48.6703],[2.3501,48.6705],[2.3516,48.6708],[2.3521,48.671],[2.3528,48.6713],[2.3531,48.6713],[2.3536,48.6714],[2.3539,48.6713],[2.3544,48.671],[2.3547,48.6709],[2.3552,48.6708],[2.3554,48.6709],[2.3554,48.6708],[2.3554,48.6705],[2.3561,48.67],[2.3562,48.6694],[2.3564,48.6681],[2.3564,48.6678],[2.3568,48.6677],[2.3585,48.6675],[2.3591,48.6673],[2.3609,48.6666],[2.3619,48.6662],[2.3626,48.6658],[2.3618,48.6652],[2.3611,48.6647],[2.3597,48.6637],[2.3585,48.663],[2.3608,48.6623],[2.3616,48.6621],[2.3629,48.6618],[2.3627,48.6615],[2.3626,48.6613],[2.3624,48.6605],[2.3623,48.6603],[2.3617,48.6594],[2.363,48.6589],[2.3635,48.6587],[2.3641,48.6585],[2.3654,48.6579],[2.3656,48.6577],[2.3659,48.6573],[2.3659,48.6572],[2.3645,48.6551],[2.3642,48.6545],[2.3641,48.6542],[2.3638,48.654],[2.3636,48.6538],[2.3633,48.6537],[2.3615,48.6532],[2.361,48.6518],[2.3598,48.6509],[2.3583,48.6496],[2.3596,48.6495],[2.361,48.6494],[2.3619,48.6493],[2.3635,48.6492],[2.3629,48.6486],[2.3628,48.6485],[2.3623,48.6481]]]}},"r":"1 programme · 4 logements disponibles","p":[{"n":"Le Clos D'harnoncourt","s":"le-clos-d-harnoncourt","k":false,"a":48.661,"o":2.342,"z":false,"u":"morsang-sur-orge/le-clos-d-harnoncourt/","l":"2e trimestre 2027","d":"4 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=79e717d0bc"></script>
+<script type="module" src="/neuf/carte.js?v=c1fd63b2d5"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

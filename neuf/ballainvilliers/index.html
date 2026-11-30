@@ -239,14 +239,25 @@ tr.vise td{background:var(--teinte)}
 .ligne.metro{border-radius:50%}.ligne.rer{border-radius:6px;min-width:38px}.ligne.train{border-radius:6px}.ligne.tram{border-radius:6px;background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
 .liste-atouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .liste-atouts li{line-height:1.35}.liste-atouts small{display:block;color:var(--discret);font-size:.85rem}
-.pastille-lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 1rem}
-.pastille-lot[hidden]{display:none}
-.pastille-lot .qui{font-weight:700;color:var(--bleu);font-size:1.05rem}
-.pastille-lot .qui small{font-weight:500;color:var(--discret);font-size:.9rem;margin-left:6px}
-.pastille-lot .px{display:flex;flex-wrap:wrap;gap:6px}
-.pastille-lot .px span{background:var(--teinte);border-radius:16px;padding:3px 11px;font-weight:600;font-size:.92rem;white-space:nowrap}
-.pastille-lot .px small{font-weight:400;color:var(--discret)}
-.pastille-lot .num{margin-left:auto;font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:2px 9px}
+.selection{background:var(--carte);border:1px solid var(--bleu);border-left-width:5px;border-radius:10px;padding:14px 16px;margin:0 0 1rem}
+.selection h2{margin:0 0 .5rem;font-size:1.15rem;color:var(--bleu)}.selection h2 span{font-family:inherit;font-size:.9rem;font-weight:600;color:var(--discret)}
+.sel-vide{margin:0;color:var(--discret);font-size:.95rem}
+.sel-liste{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-direction:column;gap:10px}
+.sel-liste li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--trait)}.sel-liste li:first-child{border-top:0}
+.sel-liste .qui{font-weight:700;color:var(--bleu)}.sel-liste .qui small{font-weight:500;color:var(--discret);margin-left:6px}
+.sel-liste .num{font-weight:700;border:1px solid var(--laiton);color:var(--laiton-texte);border-radius:6px;padding:1px 8px;font-size:.88rem}
+.sel-liste .px{display:flex;flex-wrap:wrap;gap:6px;width:100%}.sel-liste .px span{background:var(--teinte);border-radius:16px;padding:2px 10px;font-weight:600;font-size:.88rem;white-space:nowrap}.sel-liste .px small{font-weight:400;color:var(--discret)}
+.sel-liste .retirer{margin-left:auto;background:none;border:0;color:var(--discret);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:4px}
+.sel-parler{border:0;background:var(--bleu);color:#fff;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.sel-ok{margin:.6rem 0 0;font-weight:600;color:var(--bleu)}
+.actions-lot{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.actions-lot .lien-visite{margin:0}
+.lien-selection{white-space:normal;padding:4px 10px;border:1px solid var(--bleu);border-radius:6px;background:var(--bleu);color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;line-height:1.15}
+.lien-selection[aria-pressed=true]{background:var(--teinte);color:var(--bleu)}
+@media(max-width:480px){.lien-selection{width:62px;padding:4px 2px;font-size:.7rem;text-align:center}.actions-lot .lien-visite{width:62px}.actions-lot{align-items:stretch}}
+.barre-sel{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px;background:var(--carte);border-top:1px solid var(--trait);box-shadow:0 -4px 14px rgba(22,26,30,.1)}
+.barre-sel[hidden]{display:none}
+.barre-sel button{width:100%;border:0;background:var(--bleu);color:#fff;border-radius:6px;padding:12px;font:inherit;font-weight:600;cursor:pointer}
+@media(min-width:960px){.barre-sel{display:none!important}}
 tr.choisi td{background:var(--teinte)}
 tr.choisi td:first-child{box-shadow:inset 5px 0 0 var(--bleu);font-weight:700}
 .legende-typo{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--discret);margin:0 0 .4rem}
@@ -424,7 +435,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"ballainvilliers","villes":[{"v":"Ballainvilliers","s":"ballainvilliers","cp":"91160","i":"91044","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2761,48.6604],[2.2798,48.67],[2.2799,48.6703],[2.2793,48.6705],[2.2786,48.6705],[2.2778,48.6705],[2.2776,48.6705],[2.2771,48.6706],[2.2771,48.671],[2.2785,48.671],[2.2785,48.6713],[2.2787,48.672],[2.2788,48.6724],[2.279,48.6733],[2.2791,48.6735],[2.2794,48.6735],[2.2794,48.6737],[2.2795,48.674],[2.2798,48.6752],[2.2799,48.6753],[2.2801,48.6759],[2.28,48.6763],[2.2801,48.677],[2.2803,48.6779],[2.2804,48.6784],[2.2809,48.6797],[2.281,48.6798],[2.2812,48.6805],[2.2809,48.6806],[2.2813,48.6811],[2.2816,48.6817],[2.2818,48.6819],[2.283,48.6833],[2.2833,48.6835],[2.2835,48.6836],[2.2842,48.6841],[2.2847,48.6844],[2.285,48.6846],[2.2853,48.6849],[2.2855,48.6851],[2.2857,48.6852],[2.286,48.6861],[2.2863,48.686],[2.2865,48.6859],[2.288,48.6848],[2.2882,48.6847],[2.289,48.6842],[2.2895,48.685],[2.2903,48.6844],[2.2908,48.6841],[2.2914,48.6837],[2.2916,48.6836],[2.2916,48.6835],[2.2921,48.6831],[2.2924,48.6834],[2.2952,48.6813],[2.2963,48.6822],[2.2991,48.6811],[2.3,48.6807],[2.2996,48.6801],[2.2995,48.6798],[2.2994,48.6794],[2.2993,48.6791],[2.2994,48.6789],[2.2997,48.6787],[2.3,48.6789],[2.3001,48.6789],[2.3003,48.6788],[2.3005,48.6788],[2.3007,48.6787],[2.301,48.6787],[2.3013,48.6788],[2.3016,48.6788],[2.3018,48.6785],[2.302,48.6785],[2.3024,48.6784],[2.3026,48.6786],[2.3027,48.6786],[2.3028,48.6787],[2.3031,48.6787],[2.3037,48.6787],[2.3046,48.6786],[2.3048,48.6785],[2.3049,48.6785],[2.3053,48.6783],[2.3057,48.678],[2.3059,48.6778],[2.3059,48.6777],[2.3051,48.6766],[2.3043,48.6755],[2.304,48.6751],[2.3036,48.6746],[2.3034,48.6743],[2.303,48.6736],[2.3026,48.6732],[2.3022,48.6726],[2.302,48.6723],[2.3016,48.6724],[2.3005,48.6728],[2.2998,48.673],[2.2997,48.6729],[2.2997,48.6724],[2.2998,48.6719],[2.2999,48.6717],[2.3003,48.6708],[2.3006,48.6703],[2.3002,48.6699],[2.2969,48.6658],[2.2965,48.6654],[2.2961,48.665],[2.296,48.6649],[2.2953,48.6652],[2.2947,48.6654],[2.2943,48.6649],[2.2941,48.6648],[2.2939,48.6645],[2.2936,48.6636],[2.2934,48.6627],[2.2934,48.6622],[2.2933,48.6616],[2.2932,48.6608],[2.293,48.6604],[2.293,48.6602],[2.2927,48.6599],[2.2925,48.6596],[2.2922,48.659],[2.2916,48.6578],[2.2916,48.6577],[2.2914,48.6576],[2.2913,48.6576],[2.2902,48.6577],[2.2896,48.6576],[2.2892,48.6576],[2.2888,48.6576],[2.2884,48.6577],[2.2867,48.6582],[2.2851,48.6587],[2.2848,48.6588],[2.2833,48.6592],[2.283,48.6593],[2.2826,48.6595],[2.2824,48.6595],[2.2809,48.6597],[2.2804,48.6597],[2.279,48.66],[2.2784,48.6602],[2.2777,48.6602],[2.2775,48.6603],[2.2761,48.6604]]]}},"r":"1 programme · 18 logements disponibles","p":[{"n":"Symbiose","s":"symbiose","k":false,"a":48.676,"o":2.296,"z":false,"u":"ballainvilliers/symbiose/","l":"2e trimestre 2028","d":"18 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=79e717d0bc"></script>
+<script type="module" src="/neuf/carte.js?v=c1fd63b2d5"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;
