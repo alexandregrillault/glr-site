@@ -140,6 +140,7 @@
   var MSG_OUVERTURE = 'Chargement\u2026';
   // mode : 'plan' (plan du promoteur) ou 'visite' (visite 3D du logement)
   function ouvrirLot(lot, mode, page) {
+    abandonnerDedans(); // une demande de l'immeuble encore en attente (formulaire) est rendue : la page ne la garde pas
     var jeton = lireJeton();
     if (!jeton) { attente = { lot: lot, mode: mode }; versFormulaire(mode === 'plan' ? 'Pour voir le plan, créez votre accès : cela prend une minute.' : 'Pour voir ce logement, créez votre accès : cela prend une minute.'); return; }
     if (mode === 'plan' && clesPlan.indexOf(lot) < 0) mode = 'visite';
@@ -149,29 +150,64 @@
     if (mode === 'plan') chargerPlan(v, lot, page || 1, jeton); else chargerVisite(v, lot, jeton);
   }
   function expire(v, lot, mode) { ecrireJeton(''); rouvrirFormulaire(); if (lot === 'masse') attente = { masse: true }; else { attente = { lot: lot, mode: mode }; fermer(); } versFormulaire('Votre accès a expiré : recréez-le en une minute.'); }
+  // Fichier du plan 3D d'un logement : demandé une seule fois par page (gardé en mémoire), que ce soit pour le volet sous la ligne ou pour l'immeuble.
+  // Résout {blob} ou {statut} (401, 404, 429, 503) ; une erreur réseau fait échouer la promesse.
+  var visites = {}, enCours = {};
+  function recupererVisite(lot, jeton) {
+    if (visites[lot]) return Promise.resolve({ blob: visites[lot] });
+    if (enCours[lot]) return enCours[lot];
+    var p = aller(FN + '?p=' + encodeURIComponent(prog) + '&l=' + encodeURIComponent(lot) + '&t=' + encodeURIComponent(jeton), { headers: { accept: 'application/json' } })
+      .then(function (r) {
+        if (r.status === 401 || r.status === 404 || r.status === 503 || r.status === 429) return { statut: r.status };
+        if (!r.ok) throw new Error('http');
+        return r.json().then(function (j) {
+          if (!j || !j.url) throw new Error('http');
+          return chercher(j.url).then(function (f) { if (!f.ok) throw new Error('http'); return f.blob(); });
+        }).then(function (b) { visites[lot] = b; return { blob: b }; });
+      });
+    enCours[lot] = p;
+    var fin = function () { delete enCours[lot]; };
+    p.then(fin, fin);
+    return p;
+  }
   function chargerVisite(v, lot, jeton) {
     var relance = function () { ouvrirLot(lot, 'visite'); };
     v.libere(); v.ouvert = lot; v.lot = lot; var req = ++v.req; v.z.classList.remove('charge'); v.onglet(lot, 'visite');
     v.message('Chargement du plan 3D\u2026');
     var actuel = function () { return v.ouvert === lot && req === v.req; };
-    aller(FN + '?p=' + encodeURIComponent(prog) + '&l=' + encodeURIComponent(lot) + '&t=' + encodeURIComponent(jeton), { headers: { accept: 'application/json' } })
+    recupererVisite(lot, jeton)
       .then(function (r) {
-        if (!actuel()) return null;
-        if (r.status === 401) { expire(v, lot, 'visite'); return null; }
-        if (r.status === 404) { v.ouvert = null; v.message('Ce plan 3D n\u2019est pas encore disponible.'); return null; }
-        if (r.status === 503) { v.ouvert = null; v.message('Le serveur est occupé.', relance); return null; }
-        if (r.status === 429) { v.ouvert = null; v.message('Trop de demandes d\u2019un coup.', relance); return null; }
-        if (!r.ok) throw new Error('http');
-        return r.json();
-      })
-      .then(function (j) { if (!j || !j.url) return null; return chercher(j.url); })
-      .then(function (r) { if (!r) return null; if (!r.ok) throw new Error('http'); return r.blob(); })
-      .then(function (b) {
-        if (!b || !actuel()) return;
-        v.libere(); v.lienBlob = URL.createObjectURL(new Blob([b], { type: 'text/html;charset=utf-8' }));
+        if (!actuel()) return;
+        if (r.statut === 401) { expire(v, lot, 'visite'); return; }
+        if (r.statut === 404) { v.ouvert = null; v.message('Ce plan 3D n\u2019est pas encore disponible.'); return; }
+        if (r.statut === 503) { v.ouvert = null; v.message('Le serveur est occupé.', relance); return; }
+        if (r.statut === 429) { v.ouvert = null; v.message('Trop de demandes d\u2019un coup.', relance); return; }
+        v.libere(); v.lienBlob = URL.createObjectURL(new Blob([r.blob], { type: 'text/html;charset=utf-8' }));
         v.cadre.src = v.lienBlob; v.z.classList.add('charge'); v.message('');
       })
       .catch(function () { if (actuel()) { v.ouvert = null; v.message('Le plan 3D n\u2019a pas pu se charger.', relance); } });
+  }
+  // Plan 3D posé DANS l'immeuble (message {glr3d:'lot', lot, dedans:true}) : même formulaire, même téléchargement, mais pas de volet ;
+  // le texte du fichier est renvoyé au cadre de l'immeuble ({glr3d:'plan3d', lot, html}), ou html:null si le client abandonne ou si ça échoue.
+  var dedansLot = null; // le logement dont l'immeuble attend la réponse
+  function repondreImmeuble(lot, html) {
+    if (dedansLot === lot) dedansLot = null;
+    try { if (haut && haut.cadre && haut.cadre.contentWindow && haut.cadre.getAttribute('src')) haut.cadre.contentWindow.postMessage({ glr3d: 'plan3d', lot: lot, html: html }, location.origin); } catch (e) {}
+  }
+  function abandonnerDedans() { if (dedansLot) repondreImmeuble(dedansLot, null); }
+  function ouvrirDedans(lot) {
+    if (dedansLot && dedansLot !== lot) abandonnerDedans();
+    dedansLot = lot;
+    var jeton = lireJeton();
+    if (!jeton) { attente = { lot: lot, mode: 'visite', dedans: true }; versFormulaire('Pour voir ce logement, créez votre accès : cela prend une minute.'); return; }
+    recupererVisite(lot, jeton)
+      .then(function (r) {
+        if (dedansLot !== lot) return;
+        if (r.statut === 401) { ecrireJeton(''); rouvrirFormulaire(); attente = { lot: lot, mode: 'visite', dedans: true }; versFormulaire('Votre accès a expiré : recréez-le en une minute.'); return; }
+        if (!r.blob) { repondreImmeuble(lot, null); return; }
+        return r.blob.text().then(function (t) { if (dedansLot !== lot) return; if (bas && bas.lot === lot) fermer(); repondreImmeuble(lot, t); });
+      })
+      .catch(function () { if (dedansLot === lot) repondreImmeuble(lot, null); });
   }
   // Plan du promoteur : la fonction répond soit par le fichier lui-même (image ou PDF), soit par du JSON {url, expire, pages}
   // avec un lien signé vers une image (&page=n pour les plans de plusieurs pages) : les deux sont acceptés.
@@ -265,8 +301,10 @@
       var cle = ev.data.lot; if (cle !== null && !(typeof cle === 'string' && clesOk.indexOf(cle) > -1)) return;
       surligner(cle); return;
     }
-    if (ev.data.glr3d === 'immeuble') { fermer(); ouvrirImmeuble(false); }
-    else if (ev.data.glr3d === 'lot' && typeof ev.data.lot === 'string' && clesOk.indexOf(ev.data.lot) > -1) ouvrirLot(ev.data.lot, 'visite');
+    if (ev.data.glr3d === 'immeuble') { abandonnerDedans(); fermer(); ouvrirImmeuble(false); }
+    else if (ev.data.glr3d === 'lot' && typeof ev.data.lot === 'string' && clesOk.indexOf(ev.data.lot) > -1) {
+      if (ev.data.dedans === true && dHaut) ouvrirDedans(ev.data.lot); else ouvrirLot(ev.data.lot, 'visite');
+    }
   });
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest ? ev.target : null; if (!t) return;
@@ -311,7 +349,7 @@
         document.getElementById('f3d-err').textContent = '';
         document.getElementById('f3d-ok').hidden = false; f.hidden = true;
         var a = attente; attente = null; // le logement ou le plan demandé s'ouvre dans son volet ; sinon l'immeuble
-        if (a && a.masse) ouvrirMasse(); else if (a) ouvrirLot(a.lot, a.mode); else if (haut) ouvrirImmeuble(false);
+        if (a && a.masse) ouvrirMasse(); else if (a && a.dedans) ouvrirDedans(a.lot); else if (a) ouvrirLot(a.lot, a.mode); else if (haut) ouvrirImmeuble(false);
       })
       .catch(function (e) {
         go.disabled = false; go.textContent = 'Créer mon accès';
