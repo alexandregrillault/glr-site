@@ -236,6 +236,7 @@
   function ouvrirDedans(lot) {
     if (dedansLot && dedansLot !== lot) abandonnerDedans();
     dedansLot = lot;
+    if (bas && bas.tr.parentNode) { var gd = dedansLot; dedansLot = null; fermer(); dedansLot = gd; } // l'immeuble prend le logement : le volet d'un autre logement se ferme, sans passer par « Fermer »
     var jeton = lireJeton();
     if (!jeton) { attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('', document.getElementById('acces-imm'), lot); return; }
     recupererVisite(lot, jeton)
@@ -360,7 +361,7 @@
     var b = t.closest('[data-masse]');
     if (b) { ev.preventDefault(); if (b.getAttribute('data-masse') === 'masse') ouvrirMasse(); else fermerMasse(); return; }
     b = t.closest('[data-voir]');
-    if (b) { ev.preventDefault(); ouvrirLot(b.getAttribute('data-voir'), 'visite'); return; }
+    if (b) { ev.preventDefault(); ouvrirLot(b.getAttribute('data-voir'), bas && bas.ouvert && bas.ouvert.indexOf('plan:') === 0 ? 'plan' : 'visite'); return; } // un volet est déjà ouvert : on reste sur le même onglet
     b = t.closest('[data-3d]');
     if (b) { ev.preventDefault(); var l3 = b.getAttribute('data-3d'); if (l3 === 'immeuble') ouvrirImmeuble(false); else ouvrirLot(l3, 'visite'); return; }
     b = t.closest('[data-plan]');
