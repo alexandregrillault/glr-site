@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,45 +354,42 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Survilliers</p>
   <h1>Immobilier neuf à Survilliers</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 17 logements disponibles à Survilliers (95470). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 17 logements disponibles à Survilliers (95470).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>17</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:25%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>8</em></div><div class="barre"><span>T4</span><i><s style="width:88%"></s></i><em>7</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Survilliers</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="la-cour-aux-bles/">La Cour aux Blés</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Survilliers - Fosses (RER D) · 15 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">17 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2027 · 15 min de Survilliers - Fosses (RER D)</p>
+  <div class="bas"><span class="dispo">17 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Survilliers : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Survilliers">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Survilliers en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>17</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:25%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>8</em></div><div class="barre"><span>T4</span><i><s style="width:88%"></s></i><em>7</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Survilliers">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -389,7 +399,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"survilliers","villes":[{"v":"Survilliers","s":"survilliers","cp":"95470","i":"95604","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.5421,49.1222],[2.5422,49.1222],[2.5441,49.1213],[2.544,49.1201],[2.5424,49.1193],[2.5412,49.1193],[2.5391,49.1193],[2.5377,49.1178],[2.5377,49.1177],[2.5393,49.1176],[2.5396,49.1164],[2.5405,49.1165],[2.5416,49.1166],[2.5424,49.1166],[2.5439,49.1165],[2.5454,49.1164],[2.547,49.1164],[2.5471,49.1164],[2.5471,49.117],[2.5471,49.1171],[2.5473,49.1176],[2.5474,49.1179],[2.5477,49.1188],[2.5477,49.1196],[2.5477,49.1203],[2.5488,49.1215],[2.5492,49.1219],[2.5499,49.1226],[2.5511,49.1231],[2.5516,49.1233],[2.5533,49.1246],[2.5547,49.1243],[2.5557,49.1241],[2.5564,49.124],[2.5569,49.1237],[2.557,49.1234],[2.557,49.1219],[2.5569,49.1213],[2.5562,49.119],[2.556,49.1186],[2.5557,49.1181],[2.5554,49.1178],[2.5559,49.1177],[2.5551,49.1168],[2.555,49.1167],[2.5539,49.1153],[2.5536,49.1148],[2.553,49.114],[2.5524,49.1141],[2.552,49.113],[2.5518,49.1124],[2.5523,49.1119],[2.5525,49.1116],[2.5527,49.1114],[2.5529,49.1111],[2.5534,49.1105],[2.5549,49.1094],[2.5555,49.1091],[2.556,49.1094],[2.5569,49.1069],[2.5568,49.1069],[2.5572,49.1059],[2.5575,49.1054],[2.5576,49.1051],[2.5578,49.1046],[2.5579,49.1043],[2.5579,49.1034],[2.5579,49.1029],[2.5577,49.1023],[2.5591,49.102],[2.5588,49.1016],[2.5588,49.1015],[2.5576,49.101],[2.5581,49.1004],[2.5575,49.1002],[2.5579,49.0997],[2.5585,49.0991],[2.5579,49.0987],[2.5596,49.0975],[2.5592,49.0973],[2.5591,49.0971],[2.5589,49.0971],[2.5584,49.0967],[2.5574,49.096],[2.5569,49.096],[2.556,49.0959],[2.5549,49.0957],[2.5537,49.0957],[2.5528,49.0958],[2.5526,49.0959],[2.5519,49.0959],[2.5512,49.0958],[2.5507,49.0964],[2.5494,49.096],[2.5503,49.0949],[2.5493,49.0947],[2.5505,49.0928],[2.5497,49.0925],[2.5501,49.0918],[2.5497,49.0916],[2.5481,49.0918],[2.5481,49.0923],[2.5462,49.092],[2.5461,49.0927],[2.5456,49.0927],[2.5458,49.0919],[2.5457,49.0908],[2.5447,49.0916],[2.5435,49.0922],[2.5404,49.0924],[2.5397,49.0923],[2.5394,49.0922],[2.5381,49.0919],[2.5368,49.0917],[2.5357,49.0915],[2.5354,49.0915],[2.5328,49.0918],[2.5318,49.0919],[2.5311,49.0919],[2.5305,49.0919],[2.5309,49.0958],[2.5311,49.0975],[2.5313,49.0995],[2.5318,49.1054],[2.532,49.1083],[2.5322,49.1095],[2.5324,49.1121],[2.5325,49.1136],[2.5328,49.1171],[2.5328,49.1181],[2.5329,49.1191],[2.533,49.1195],[2.5343,49.1195],[2.5346,49.1196],[2.5347,49.1197],[2.5349,49.1196],[2.5362,49.1199],[2.5368,49.1201],[2.5379,49.1213],[2.5385,49.1218],[2.5386,49.1217],[2.539,49.1218],[2.5405,49.122],[2.5408,49.1221],[2.5421,49.1222]]]}},"r":"1 programme · 17 logements disponibles","p":[{"n":"La Cour aux Blés","s":"la-cour-aux-bles","k":false,"a":49.098,"o":2.541,"z":false,"u":"survilliers/la-cour-aux-bles/","l":"4e trimestre 2027","d":"17 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

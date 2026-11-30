@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,65 +354,57 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Longjumeau</p>
   <h1>Immobilier neuf à Longjumeau</h1>
   <hr class="filet">
-  <p class="chapo">3 programmes de 3 promoteurs et 71 logements disponibles à Longjumeau (91160). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">3 programmes neufs, 71 logements disponibles à Longjumeau (91160).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>71</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:51%"></s></i><em>19</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>37</em></div><div class="barre"><span>T4</span><i><s style="width:41%"></s></i><em>15</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Longjumeau</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Longjumeau est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Longjumeau</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3">
   <h3><a href="nexus-longjumeau/">Nexus-longjumeau</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Longjumeau (T12) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">6 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · déjà livré · 8 min de Longjumeau (T12)</p>
+  <div class="bas"><span class="dispo">6 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="le-clos-arbore/">Le Clos Arboré</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Longjumeau (T12) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">10 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 1er trim. 2028 · 7 min de Longjumeau (T12)</p>
+  <div class="bas"><span class="dispo">10 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="l-ecrin-de-longjumeau/">L&#39;Écrin de Longjumeau</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2029</dd><dt>Transport</dt><dd>Longjumeau (T12) · 14 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">55 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 3e trim. 2029 · 14 min de Longjumeau (T12)</p>
+  <div class="bas"><span class="dispo">55 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Longjumeau : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Longjumeau">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Longjumeau en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>71</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:51%"></s></i><em>19</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>37</em></div><div class="barre"><span>T4</span><i><s style="width:41%"></s></i><em>15</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Longjumeau est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Longjumeau">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -409,7 +414,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"longjumeau","villes":[{"v":"Longjumeau","s":"longjumeau","cp":"91160","i":"91345","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3283,48.6875],[2.3277,48.6872],[2.3271,48.6869],[2.3267,48.6867],[2.3262,48.6866],[2.326,48.6865],[2.3253,48.6859],[2.324,48.6849],[2.3237,48.6847],[2.3235,48.6845],[2.3236,48.6842],[2.3235,48.6841],[2.3225,48.6835],[2.3226,48.6834],[2.3229,48.6832],[2.3203,48.6818],[2.32,48.6817],[2.3196,48.6816],[2.3188,48.6815],[2.3183,48.6814],[2.3177,48.6813],[2.3174,48.6812],[2.3159,48.6804],[2.3153,48.6801],[2.3147,48.6798],[2.3144,48.6797],[2.3131,48.6792],[2.3125,48.6791],[2.3115,48.6788],[2.3111,48.6786],[2.3103,48.6783],[2.3096,48.678],[2.3092,48.6778],[2.3089,48.6776],[2.3077,48.6779],[2.305,48.6785],[2.3048,48.6785],[2.3046,48.6786],[2.3037,48.6787],[2.3031,48.6787],[2.3028,48.6787],[2.3027,48.6786],[2.3026,48.6786],[2.3024,48.6784],[2.302,48.6785],[2.3018,48.6785],[2.3016,48.6788],[2.3013,48.6788],[2.301,48.6787],[2.3007,48.6787],[2.3005,48.6788],[2.3003,48.6788],[2.3001,48.6789],[2.3,48.6789],[2.2997,48.6787],[2.2994,48.6789],[2.2993,48.6791],[2.2994,48.6794],[2.2995,48.6798],[2.2996,48.6801],[2.3,48.6807],[2.2991,48.6811],[2.2963,48.6822],[2.2952,48.6813],[2.2924,48.6834],[2.2921,48.6831],[2.2916,48.6835],[2.2916,48.6836],[2.2914,48.6837],[2.2908,48.6841],[2.2903,48.6844],[2.2895,48.685],[2.289,48.6842],[2.2882,48.6847],[2.288,48.6848],[2.2865,48.6859],[2.2863,48.686],[2.286,48.6861],[2.2862,48.6863],[2.2875,48.6882],[2.287,48.6883],[2.2863,48.6884],[2.2865,48.6888],[2.2874,48.6904],[2.287,48.6904],[2.2868,48.6903],[2.2868,48.6906],[2.2871,48.6914],[2.287,48.6917],[2.2872,48.6917],[2.2872,48.6923],[2.2875,48.6923],[2.288,48.6923],[2.2881,48.694],[2.2878,48.694],[2.2868,48.694],[2.2869,48.6954],[2.2857,48.6954],[2.2851,48.6954],[2.2851,48.6959],[2.2851,48.6962],[2.2849,48.6962],[2.2848,48.6959],[2.2846,48.6958],[2.2841,48.6959],[2.284,48.6961],[2.2836,48.6961],[2.2835,48.696],[2.2837,48.6959],[2.2832,48.6957],[2.2831,48.696],[2.2834,48.6969],[2.2837,48.6976],[2.2839,48.698],[2.2843,48.6984],[2.2845,48.6984],[2.2847,48.6988],[2.2849,48.6992],[2.2848,48.6992],[2.2848,48.6993],[2.2851,48.6993],[2.2858,48.6992],[2.2862,48.6991],[2.2867,48.6989],[2.2879,48.6986],[2.2892,48.6983],[2.2895,48.6987],[2.2898,48.6992],[2.2901,48.6991],[2.2917,48.6987],[2.292,48.6993],[2.2921,48.6993],[2.2924,48.7002],[2.2926,48.7003],[2.293,48.7011],[2.2927,48.7012],[2.2929,48.7015],[2.2923,48.7016],[2.2925,48.702],[2.2928,48.7028],[2.293,48.7031],[2.2931,48.7037],[2.2932,48.704],[2.2934,48.704],[2.2936,48.7042],[2.294,48.7048],[2.2945,48.7047],[2.2958,48.7043],[2.2964,48.7042],[2.2968,48.7041],[2.2972,48.7042],[2.2989,48.7042],[2.3,48.7042],[2.3002,48.7044],[2.3004,48.7047],[2.3004,48.7048],[2.3008,48.7061],[2.3008,48.7064],[2.3009,48.7069],[2.3024,48.7068],[2.3022,48.7055],[2.3036,48.7054],[2.3036,48.705],[2.3037,48.7047],[2.3038,48.7044],[2.3041,48.7042],[2.3043,48.7038],[2.3043,48.7034],[2.3042,48.703],[2.3042,48.7025],[2.3041,48.7024],[2.304,48.7021],[2.304,48.7016],[2.3029,48.7016],[2.3022,48.7004],[2.3013,48.6986],[2.302,48.6984],[2.3022,48.6983],[2.3032,48.6979],[2.3039,48.6976],[2.3045,48.6973],[2.3052,48.6971],[2.3064,48.6965],[2.3067,48.6964],[2.3068,48.6961],[2.3069,48.696],[2.3065,48.6954],[2.3062,48.6951],[2.3059,48.6947],[2.3054,48.6944],[2.3054,48.6942],[2.3054,48.6938],[2.3055,48.6934],[2.3055,48.693],[2.3056,48.6928],[2.306,48.6925],[2.3068,48.692],[2.308,48.6913],[2.3082,48.6913],[2.3088,48.6912],[2.3093,48.6909],[2.3097,48.6908],[2.3101,48.6906],[2.3102,48.6907],[2.3105,48.6907],[2.3106,48.6906],[2.3105,48.6904],[2.311,48.6901],[2.3117,48.6898],[2.312,48.6897],[2.3123,48.6896],[2.3129,48.6895],[2.3134,48.6894],[2.3139,48.6893],[2.3142,48.6892],[2.3146,48.689],[2.3149,48.6889],[2.3151,48.6889],[2.3153,48.6888],[2.3156,48.6885],[2.3158,48.6883],[2.3161,48.6882],[2.3161,48.6883],[2.3161,48.6885],[2.316,48.689],[2.3159,48.6893],[2.3159,48.6897],[2.3158,48.6903],[2.3159,48.6907],[2.3158,48.6911],[2.316,48.6913],[2.3161,48.6916],[2.3161,48.6921],[2.3162,48.6922],[2.3162,48.6922],[2.3166,48.6923],[2.3172,48.6921],[2.3178,48.6919],[2.3187,48.6917],[2.3194,48.6915],[2.3196,48.6914],[2.3199,48.6914],[2.3202,48.6913],[2.3206,48.6913],[2.3211,48.6911],[2.3217,48.6909],[2.322,48.6909],[2.3234,48.6906],[2.3236,48.6905],[2.3241,48.6902],[2.3248,48.6899],[2.3252,48.6896],[2.3252,48.6894],[2.3257,48.6891],[2.3262,48.6889],[2.3268,48.6885],[2.3271,48.6884],[2.3273,48.6882],[2.3279,48.6877],[2.328,48.6876],[2.3283,48.6875]]]}},"r":"3 programmes · 71 logements disponibles","p":[{"n":"Nexus-longjumeau","s":"nexus-longjumeau","k":false,"a":48.699,"o":2.3,"z":false,"u":"longjumeau/nexus-longjumeau/","l":"Livré","d":"6 logements disponibles"},{"n":"Le Clos Arboré","s":"le-clos-arbore","k":false,"a":48.698,"o":2.298,"z":false,"u":"longjumeau/le-clos-arbore/","l":"1er trimestre 2028","d":"10 logements disponibles"},{"n":"L'Écrin de Longjumeau","s":"l-ecrin-de-longjumeau","k":false,"a":48.693,"o":2.291,"z":false,"u":"longjumeau/l-ecrin-de-longjumeau/","l":"3e trimestre 2029","d":"55 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

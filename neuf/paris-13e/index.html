@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,79 +354,68 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Paris 13e</p>
   <h1>Immobilier neuf à Paris 13e</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 19 logements disponibles à Paris 13e (75013). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 19 logements disponibles à Paris 13e (75013).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>19</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:38%"></s></i><em>3</em></div><div class="barre"><span>T2</span><i><s style="width:75%"></s></i><em>6</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>8</em></div><div class="barre"><span>T4</span><i><s style="width:25%"></s></i><em>2</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Paris 13e</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Paris 13e est en zone A bis pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Paris 13e</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3">
   <h3><a href="parc-en-ciel/">Parc en ciel</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Avenue de France (T3a) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T3 · déjà livré · 3 min de Avenue de France (T3a)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="passage-foubert/">Passage Foubert</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Tolbiac (M7) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">17 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="8bis/">8bis</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Châtelet (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="the-wood-life/">The Wood Life</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Châtelet (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="woodeum-paris-rive-gauche/">Woodeum Paris Rive Gauche</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Châtelet (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T4 · livraison 1er trim. 2028 · 5 min de Tolbiac (M7)</p>
+  <div class="bas"><span class="dispo">17 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>3 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="8bis/">8bis</a></h3>
+  <p class="meta">2 min de Châtelet (M14)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="the-wood-life/">The Wood Life</a></h3>
+  <p class="meta">2 min de Châtelet (M14)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="woodeum-paris-rive-gauche/">Woodeum Paris Rive Gauche</a></h3>
+  <p class="meta">2 min de Châtelet (M14)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Paris 13e : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Paris%2013e">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Paris 13e en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>19</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:38%"></s></i><em>3</em></div><div class="barre"><span>T2</span><i><s style="width:75%"></s></i><em>6</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>8</em></div><div class="barre"><span>T4</span><i><s style="width:25%"></s></i><em>2</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Paris 13e est en zone A bis pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Paris%2013e">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -423,7 +425,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"paris-13e","villes":[{"v":"Paris 13e","s":"paris-13e","cp":"75013","i":"75113","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3661,48.845],[2.3717,48.8407],[2.3736,48.8393],[2.3753,48.8376],[2.3784,48.835],[2.381,48.8329],[2.3843,48.8303],[2.3872,48.8279],[2.3885,48.8267],[2.3901,48.8257],[2.3894,48.8253],[2.3888,48.8251],[2.3879,48.8248],[2.3869,48.8245],[2.3852,48.8237],[2.3831,48.823],[2.3815,48.8224],[2.3808,48.8217],[2.3795,48.8213],[2.3791,48.8212],[2.3779,48.8208],[2.3765,48.8203],[2.3761,48.8202],[2.3756,48.82],[2.3746,48.8197],[2.374,48.8195],[2.3737,48.8194],[2.3726,48.8191],[2.3715,48.8187],[2.3706,48.8184],[2.3695,48.8181],[2.3671,48.8173],[2.3656,48.8168],[2.365,48.8167],[2.3642,48.8164],[2.3633,48.8161],[2.3602,48.8161],[2.3569,48.816],[2.3562,48.8159],[2.3559,48.8159],[2.3547,48.8168],[2.353,48.818],[2.3524,48.8186],[2.3513,48.818],[2.3505,48.8176],[2.349,48.817],[2.3488,48.8169],[2.3472,48.8161],[2.3469,48.816],[2.3466,48.816],[2.3464,48.816],[2.3455,48.8161],[2.3452,48.8161],[2.3448,48.8161],[2.3444,48.816],[2.3445,48.8156],[2.3444,48.8156],[2.3439,48.8158],[2.344,48.8162],[2.344,48.817],[2.3441,48.8178],[2.3443,48.8185],[2.3446,48.8192],[2.3446,48.8196],[2.3443,48.8198],[2.3438,48.8204],[2.3436,48.8206],[2.343,48.8211],[2.3427,48.8213],[2.3425,48.8215],[2.342,48.8221],[2.3418,48.8225],[2.3417,48.8227],[2.3417,48.823],[2.3415,48.8236],[2.3415,48.8238],[2.3416,48.8251],[2.3416,48.8253],[2.3417,48.8262],[2.3418,48.8264],[2.3416,48.8265],[2.3416,48.8277],[2.3416,48.8284],[2.3415,48.8288],[2.3414,48.8294],[2.3413,48.8306],[2.3412,48.8312],[2.3413,48.8316],[2.3411,48.832],[2.3411,48.832],[2.3412,48.8327],[2.3413,48.8331],[2.3416,48.8348],[2.3417,48.8353],[2.3421,48.8383],[2.3427,48.8382],[2.3445,48.8378],[2.3464,48.8375],[2.347,48.8373],[2.3489,48.8371],[2.3507,48.8369],[2.3519,48.8368],[2.3527,48.8371],[2.356,48.8381],[2.3598,48.8393],[2.3617,48.8399],[2.3619,48.8401],[2.3629,48.8414],[2.3632,48.8418],[2.3639,48.8427],[2.3642,48.8432],[2.3649,48.8441],[2.3651,48.8444],[2.3661,48.845]]]}},"r":"2 programmes · 19 logements disponibles","p":[{"n":"Parc en ciel","s":"parc-en-ciel","k":false,"a":48.827,"o":2.383,"z":false,"u":"paris-13e/parc-en-ciel/","l":"Livré","d":"2 logements disponibles"},{"n":"Passage Foubert","s":"passage-foubert","k":false,"a":48.826,"o":2.353,"z":false,"u":"paris-13e/passage-foubert/","l":"1er trimestre 2028","d":"17 logements disponibles"},{"n":"8bis","s":"8bis","k":true,"a":48.859,"o":2.347,"z":true,"u":"paris-13e/8bis/","l":"","d":"Grille sur demande"},{"n":"The Wood Life","s":"the-wood-life","k":true,"a":48.859,"o":2.347,"z":true,"u":"paris-13e/the-wood-life/","l":"","d":"Grille sur demande"},{"n":"Woodeum Paris Rive Gauche","s":"woodeum-paris-rive-gauche","k":true,"a":48.859,"o":2.347,"z":true,"u":"paris-13e/woodeum-paris-rive-gauche/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,100 +354,82 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Neuilly-Plaisance</p>
   <h1>Immobilier neuf à Neuilly-Plaisance</h1>
   <hr class="filet">
-  <p class="chapo">8 programmes de 5 promoteurs et 126 logements disponibles à Neuilly-Plaisance (93360). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">8 programmes neufs, 126 logements disponibles à Neuilly-Plaisance (93360).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>8</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>126</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>5</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:14%"></s></i><em>7</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>51</em></div><div class="barre"><span>T3</span><i><s style="width:88%"></s></i><em>45</em></div><div class="barre"><span>T4</span><i><s style="width:37%"></s></i><em>19</em></div><div class="barre"><span>T5+</span><i><s style="width:8%"></s></i><em>4</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:33%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>3</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Neuilly-Plaisance</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Neuilly-Plaisance est en zone A bis pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Neuilly-Plaisance</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="7-foch/">7 Foch</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Rosny-sous-Bois (RER E) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">11 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · déjà livré · 17 min de Rosny-sous-Bois (RER E)</p>
+  <div class="bas"><span class="dispo">11 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3">
   <h3><a href="81-foch/">81 Foch</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Neuilly-Plaisance (RER A) · 12 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T3 · déjà livré · 12 min de Neuilly-Plaisance (RER A)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="le-1930/">Le 1930</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Neuilly-Plaisance (RER A) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">12 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · déjà livré · 10 min de Neuilly-Plaisance (RER A)</p>
+  <div class="bas"><span class="dispo">12 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T4">
   <h3><a href="domaine-14/">Domaine 14</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Val de Fontenay (RER E) · 16 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · déjà livré · 16 min de Val de Fontenay (RER E)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3">
   <h3><a href="villa-clementina/">Villa Clementina</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Neuilly-Plaisance (RER A) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">15 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 3e trim. 2027 · 17 min de Neuilly-Plaisance (RER A)</p>
+  <div class="bas"><span class="dispo">15 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="plaisancia/">Plaisancia</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Rosny-sous-Bois (RER E) · 16 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">38 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 2e trim. 2028 · 16 min de Rosny-sous-Bois (RER E)</p>
+  <div class="bas"><span class="dispo">38 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="villa-amanda/">Villa AMANDA</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Rosny-sous-Bois (RER E) · 16 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">26 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 3e trim. 2028 · 16 min de Rosny-sous-Bois (RER E)</p>
+  <div class="bas"><span class="dispo">26 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="villa-marnea/">Villa Marnéa</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Val de Fontenay (RER E) · 16 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">20 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 3e trim. 2028 · 16 min de Val de Fontenay (RER E)</p>
+  <div class="bas"><span class="dispo">20 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Neuilly-Plaisance : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Neuilly-Plaisance">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Neuilly-Plaisance en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>8</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>126</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:14%"></s></i><em>7</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>51</em></div><div class="barre"><span>T3</span><i><s style="width:88%"></s></i><em>45</em></div><div class="barre"><span>T4</span><i><s style="width:37%"></s></i><em>19</em></div><div class="barre"><span>T5+</span><i><s style="width:8%"></s></i><em>4</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:33%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>3</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Neuilly-Plaisance est en zone A bis pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Neuilly-Plaisance">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -444,7 +439,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"neuilly-plaisance","villes":[{"v":"Neuilly-Plaisance","s":"neuilly-plaisance","cp":"93360","i":"93049","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.521,48.8522],[2.5185,48.852],[2.5178,48.8519],[2.517,48.8517],[2.5165,48.8516],[2.5159,48.8514],[2.5156,48.8513],[2.515,48.851],[2.5145,48.8508],[2.5142,48.8506],[2.5135,48.8501],[2.5131,48.8503],[2.5133,48.8506],[2.5134,48.8507],[2.5134,48.8509],[2.5135,48.8511],[2.5135,48.8513],[2.5133,48.8514],[2.5123,48.8523],[2.512,48.8525],[2.5115,48.8524],[2.5111,48.8526],[2.5099,48.8529],[2.5087,48.8534],[2.5085,48.8535],[2.5081,48.8541],[2.5079,48.8542],[2.5073,48.8546],[2.5067,48.8553],[2.5065,48.8556],[2.5055,48.8572],[2.5055,48.8572],[2.5046,48.8573],[2.5044,48.8573],[2.5032,48.8572],[2.5028,48.857],[2.5026,48.8568],[2.5001,48.8558],[2.5,48.8557],[2.4993,48.8565],[2.4976,48.856],[2.4973,48.856],[2.4968,48.8557],[2.4963,48.8565],[2.4959,48.857],[2.4955,48.8578],[2.4949,48.8588],[2.4971,48.8592],[2.4967,48.8598],[2.4961,48.8607],[2.4962,48.8607],[2.4973,48.8604],[2.4982,48.8618],[2.4985,48.8623],[2.4986,48.8623],[2.4992,48.8633],[2.4994,48.8636],[2.4995,48.864],[2.4995,48.864],[2.4995,48.8645],[2.4998,48.8651],[2.5002,48.8657],[2.5003,48.8659],[2.5008,48.8667],[2.5009,48.867],[2.5011,48.8677],[2.5012,48.8682],[2.501,48.8693],[2.501,48.8698],[2.501,48.87],[2.5012,48.8707],[2.5012,48.871],[2.5012,48.8716],[2.501,48.8721],[2.5009,48.873],[2.5013,48.873],[2.5018,48.873],[2.5022,48.8731],[2.5028,48.8731],[2.5032,48.8731],[2.5035,48.873],[2.5038,48.8729],[2.5042,48.8726],[2.5044,48.8725],[2.5049,48.8723],[2.5052,48.8722],[2.5058,48.8721],[2.5062,48.8728],[2.5059,48.8729],[2.5058,48.873],[2.5067,48.8744],[2.5069,48.8746],[2.5073,48.8752],[2.5076,48.8756],[2.5079,48.8758],[2.5078,48.8761],[2.5089,48.8774],[2.5094,48.8781],[2.5112,48.8771],[2.512,48.8766],[2.5117,48.8765],[2.512,48.8764],[2.5132,48.876],[2.5129,48.8757],[2.5132,48.8756],[2.514,48.8753],[2.5145,48.8751],[2.515,48.8749],[2.5158,48.875],[2.5159,48.8751],[2.5165,48.8751],[2.5183,48.8751],[2.518,48.8745],[2.5184,48.8743],[2.5187,48.8744],[2.5198,48.8744],[2.5201,48.8744],[2.5205,48.8746],[2.5205,48.8745],[2.5211,48.8738],[2.521,48.8735],[2.5218,48.8734],[2.5219,48.8737],[2.5222,48.8736],[2.5223,48.8737],[2.5227,48.8736],[2.5226,48.8734],[2.5226,48.8732],[2.5233,48.8731],[2.5234,48.8734],[2.5244,48.8732],[2.5243,48.8729],[2.5242,48.8725],[2.5239,48.8723],[2.5237,48.872],[2.5235,48.8719],[2.5233,48.8717],[2.5229,48.8713],[2.5227,48.871],[2.522,48.8706],[2.522,48.8705],[2.5218,48.8703],[2.5219,48.8703],[2.5211,48.8698],[2.5208,48.8695],[2.5196,48.8688],[2.519,48.8684],[2.5189,48.8682],[2.5186,48.868],[2.5173,48.8676],[2.5166,48.8675],[2.5162,48.8674],[2.5166,48.8669],[2.5168,48.8665],[2.5174,48.8658],[2.5176,48.8657],[2.5179,48.8653],[2.5182,48.8647],[2.5182,48.8647],[2.5185,48.8645],[2.5185,48.8644],[2.5189,48.8619],[2.5192,48.8619],[2.5193,48.8611],[2.5196,48.8611],[2.5196,48.8604],[2.5193,48.8604],[2.5191,48.8593],[2.5184,48.8594],[2.5183,48.8591],[2.5179,48.8579],[2.5173,48.858],[2.517,48.8571],[2.5171,48.8571],[2.5168,48.8564],[2.5169,48.8563],[2.5168,48.8562],[2.5165,48.8563],[2.5162,48.8563],[2.5161,48.8563],[2.5161,48.8553],[2.5163,48.8535],[2.5164,48.8533],[2.5201,48.8541],[2.521,48.8522]]]}},"r":"8 programmes · 126 logements disponibles","p":[{"n":"7 Foch","s":"7-foch","k":false,"a":48.864,"o":2.501,"z":false,"u":"neuilly-plaisance/7-foch/","l":"Livré","d":"11 logements disponibles"},{"n":"81 Foch","s":"81-foch","k":false,"a":48.861,"o":2.511,"z":false,"u":"neuilly-plaisance/81-foch/","l":"Livré","d":"1 logement disponible"},{"n":"Le 1930","s":"le-1930","k":false,"a":48.859,"o":2.517,"z":false,"u":"neuilly-plaisance/le-1930/","l":"Livré","d":"12 logements disponibles"},{"n":"Domaine 14","s":"domaine-14","k":false,"a":48.863,"o":2.5,"z":false,"u":"neuilly-plaisance/domaine-14/","l":"Livré","d":"3 logements disponibles"},{"n":"Villa Clementina","s":"villa-clementina","k":false,"a":48.863,"o":2.505,"z":false,"u":"neuilly-plaisance/villa-clementina/","l":"3e trimestre 2027","d":"15 logements disponibles"},{"n":"Plaisancia","s":"plaisancia","k":false,"a":48.864,"o":2.5,"z":false,"u":"neuilly-plaisance/plaisancia/","l":"2e trimestre 2028","d":"38 logements disponibles"},{"n":"Villa AMANDA","s":"villa-amanda","k":false,"a":48.864,"o":2.5,"z":false,"u":"neuilly-plaisance/villa-amanda/","l":"3e trimestre 2028","d":"26 logements disponibles"},{"n":"Villa Marnéa","s":"villa-marnea","k":false,"a":48.863,"o":2.5,"z":false,"u":"neuilly-plaisance/villa-marnea/","l":"3e trimestre 2028","d":"20 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

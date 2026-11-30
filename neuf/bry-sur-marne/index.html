@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,58 +354,52 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Bry-sur-Marne</p>
   <h1>Immobilier neuf à Bry-sur-Marne</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 1 promoteur et 53 logements disponibles à Bry-sur-Marne (94360). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 53 logements disponibles à Bry-sur-Marne (94360).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>53</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:100%"></s></i><em>50</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T4</span><i><s style="width:2%"></s></i><em>1</em></div><div class="barre"><span>T5+</span><i><s style="width:4%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Bry-sur-Marne</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Bry-sur-Marne est en zone A bis pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Bry-sur-Marne</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T4 T5+">
   <h3><a href="le-colobel/">Le Colobel</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Bry-sur-Marne (RER A) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T4 au T5+ · livraison 3e trim. 2027 · 5 min de Bry-sur-Marne (RER A)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1">
   <h3><a href="les-loges-de-bry/">Les Loges De Bry</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Bry-sur-Marne (RER A) · 14 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">50 logements disponibles</span></div>
+  <p class="meta">T1 · livraison 1er trim. 2028 · 14 min de Bry-sur-Marne (RER A)</p>
+  <div class="bas"><span class="dispo">50 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Bry-sur-Marne : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bry-sur-Marne">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Bry-sur-Marne en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>53</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:100%"></s></i><em>50</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T4</span><i><s style="width:2%"></s></i><em>1</em></div><div class="barre"><span>T5+</span><i><s style="width:4%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Bry-sur-Marne est en zone A bis pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bry-sur-Marne">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -402,7 +409,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"bry-sur-marne","villes":[{"v":"Bry-sur-Marne","s":"bry-sur-marne","cp":"94360","i":"94015","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.5135,48.8501],[2.5142,48.8506],[2.5145,48.8508],[2.515,48.851],[2.5156,48.8513],[2.5162,48.8506],[2.5171,48.8498],[2.518,48.849],[2.519,48.848],[2.519,48.848],[2.5199,48.8483],[2.5202,48.8482],[2.5208,48.8484],[2.5211,48.8486],[2.5216,48.8486],[2.5222,48.8487],[2.523,48.8489],[2.5232,48.8487],[2.5236,48.8488],[2.5236,48.849],[2.5241,48.8491],[2.5245,48.8491],[2.5247,48.8491],[2.5257,48.8477],[2.5271,48.8459],[2.5277,48.8451],[2.5288,48.8436],[2.5316,48.8444],[2.5344,48.8453],[2.5345,48.8453],[2.5353,48.8442],[2.5355,48.8437],[2.5356,48.8432],[2.5356,48.843],[2.536,48.8426],[2.5373,48.8417],[2.5376,48.8415],[2.5376,48.8414],[2.5374,48.8412],[2.5375,48.8411],[2.5376,48.841],[2.5379,48.8408],[2.5392,48.84],[2.5395,48.8398],[2.5402,48.8398],[2.5408,48.8394],[2.54,48.839],[2.5394,48.8389],[2.5379,48.8388],[2.537,48.8386],[2.5367,48.8385],[2.5357,48.8383],[2.5358,48.8381],[2.5363,48.8375],[2.5365,48.8373],[2.5335,48.8356],[2.5338,48.8355],[2.5342,48.8351],[2.5347,48.8347],[2.5352,48.8344],[2.5338,48.8326],[2.5333,48.8318],[2.5336,48.8317],[2.5319,48.8292],[2.5297,48.8291],[2.5283,48.829],[2.5265,48.8289],[2.5255,48.8273],[2.525,48.8272],[2.524,48.8278],[2.5239,48.8279],[2.5228,48.8283],[2.5215,48.8289],[2.5211,48.8292],[2.5206,48.8296],[2.5203,48.8297],[2.5201,48.8296],[2.519,48.8289],[2.5187,48.8288],[2.518,48.8292],[2.5177,48.8294],[2.5171,48.8291],[2.5156,48.8286],[2.5153,48.8285],[2.5146,48.8284],[2.5136,48.8282],[2.5129,48.8281],[2.5114,48.8278],[2.5105,48.8277],[2.5104,48.8278],[2.5102,48.8278],[2.5094,48.828],[2.5088,48.8281],[2.508,48.8284],[2.5077,48.8285],[2.5075,48.8287],[2.5078,48.829],[2.5072,48.8292],[2.5062,48.8294],[2.5051,48.8296],[2.5047,48.8299],[2.5044,48.8301],[2.5043,48.8302],[2.5039,48.8307],[2.5044,48.8306],[2.5052,48.8304],[2.5057,48.8303],[2.506,48.8302],[2.5069,48.8302],[2.5072,48.8302],[2.5083,48.8301],[2.5088,48.8299],[2.5095,48.8297],[2.5103,48.8295],[2.5107,48.8294],[2.5111,48.8293],[2.5114,48.8293],[2.5117,48.8294],[2.5122,48.8295],[2.5132,48.8299],[2.5141,48.8302],[2.5158,48.8312],[2.5166,48.8318],[2.5176,48.834],[2.5177,48.8345],[2.5177,48.8348],[2.517,48.8362],[2.5165,48.8369],[2.5163,48.8372],[2.514,48.8386],[2.5134,48.8391],[2.5133,48.8393],[2.513,48.8399],[2.5125,48.8411],[2.5123,48.8419],[2.5121,48.8424],[2.512,48.8426],[2.5116,48.8438],[2.5115,48.8443],[2.5113,48.8451],[2.5113,48.846],[2.5113,48.8464],[2.5114,48.8469],[2.5116,48.8475],[2.5117,48.8479],[2.5119,48.8483],[2.5121,48.8487],[2.5124,48.849],[2.5127,48.8493],[2.5135,48.8501]]]}},"r":"2 programmes · 53 logements disponibles","p":[{"n":"Le Colobel","s":"le-colobel","k":false,"a":48.844,"o":2.521,"z":false,"u":"bry-sur-marne/le-colobel/","l":"3e trimestre 2027","d":"3 logements disponibles"},{"n":"Les Loges De Bry","s":"les-loges-de-bry","k":false,"a":48.838,"o":2.535,"z":false,"u":"bry-sur-marne/les-loges-de-bry/","l":"1er trimestre 2028","d":"50 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

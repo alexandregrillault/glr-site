@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,72 +354,63 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Alfortville</p>
   <h1>Immobilier neuf à Alfortville</h1>
   <hr class="filet">
-  <p class="chapo">3 programmes de 3 promoteurs et 90 logements disponibles à Alfortville (94140). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">3 programmes neufs, 90 logements disponibles à Alfortville (94140).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>90</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:23%"></s></i><em>7</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>31</em></div><div class="barre"><span>T3</span><i><s style="width:94%"></s></i><em>29</em></div><div class="barre"><span>T4</span><i><s style="width:61%"></s></i><em>19</em></div><div class="barre"><span>T5+</span><i><s style="width:13%"></s></i><em>4</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Alfortville</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Alfortville est en zone A pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Alfortville</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1">
   <h3><a href="refelets-de-seine/">Refelets De Seine</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Le Vert de Maisons (RER D) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T1 · livraison 4e trim. 2027 · 8 min du Vert de Maisons (RER D)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="olympe-de-gouges/">Olympe De Gouges</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Le Vert de Maisons (RER D) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">39 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 3e trim. 2028 · 9 min du Vert de Maisons (RER D)</p>
+  <div class="bas"><span class="dispo">39 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="les-quarante-arpents/">Les Quarante Arpents</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Le Vert de Maisons (RER D) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">48 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="a-10-min-du-rer-d/">A 10 min* du RER D !</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Maisons-Alfort - Alfortville (RER D) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2028 · 9 min du Vert de Maisons (RER D)</p>
+  <div class="bas"><span class="dispo">48 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="a-10-min-du-rer-d/">A 10 min* du RER D !</a></h3>
+  <p class="meta">10 min de Maisons-Alfort - Alfortville (RER D)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Alfortville : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Alfortville">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Alfortville en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>90</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:23%"></s></i><em>7</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>31</em></div><div class="barre"><span>T3</span><i><s style="width:94%"></s></i><em>29</em></div><div class="barre"><span>T4</span><i><s style="width:61%"></s></i><em>19</em></div><div class="barre"><span>T5+</span><i><s style="width:13%"></s></i><em>4</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Alfortville est en zone A pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Alfortville">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -416,7 +420,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"alfortville","villes":[{"v":"Alfortville","s":"alfortville","cp":"94140","i":"94002","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4147,48.7772],[2.4168,48.7799],[2.4197,48.7841],[2.422,48.7879],[2.4227,48.7895],[2.4228,48.7911],[2.4225,48.7927],[2.4216,48.7945],[2.4207,48.7957],[2.4193,48.797],[2.4156,48.7998],[2.411,48.8037],[2.41,48.8047],[2.4093,48.8061],[2.4089,48.8075],[2.409,48.8085],[2.409,48.8086],[2.4095,48.8108],[2.4096,48.8114],[2.41,48.8125],[2.4102,48.8135],[2.4102,48.8141],[2.4103,48.8145],[2.4102,48.8149],[2.4102,48.8153],[2.41,48.8159],[2.4097,48.8163],[2.4094,48.8166],[2.4097,48.8165],[2.4107,48.8164],[2.4121,48.8163],[2.4136,48.8162],[2.4148,48.8162],[2.4157,48.8162],[2.4159,48.8162],[2.4169,48.8149],[2.4174,48.8142],[2.4181,48.8135],[2.4187,48.8128],[2.4194,48.8123],[2.4199,48.8118],[2.4209,48.8111],[2.4218,48.8103],[2.4222,48.8099],[2.4224,48.8098],[2.4226,48.8096],[2.4233,48.8086],[2.4243,48.8071],[2.4248,48.8063],[2.4255,48.8046],[2.4258,48.804],[2.4259,48.8036],[2.4263,48.8028],[2.4267,48.8017],[2.4277,48.799],[2.4286,48.7969],[2.4289,48.7963],[2.4296,48.7946],[2.4306,48.7922],[2.4313,48.7903],[2.432,48.7886],[2.4326,48.7872],[2.4328,48.7866],[2.4336,48.7849],[2.4339,48.7839],[2.433,48.7837],[2.4321,48.7833],[2.4309,48.7825],[2.4306,48.7824],[2.43,48.7823],[2.43,48.7804],[2.4291,48.7802],[2.4288,48.7802],[2.4283,48.7766],[2.4283,48.7761],[2.4256,48.7763],[2.4239,48.7764],[2.4147,48.7772]]]}},"r":"3 programmes · 90 logements disponibles","p":[{"n":"Refelets De Seine","s":"refelets-de-seine","k":false,"a":48.791,"o":2.425,"z":false,"u":"alfortville/refelets-de-seine/","l":"4e trimestre 2027","d":"3 logements disponibles"},{"n":"Olympe De Gouges","s":"olympe-de-gouges","k":false,"a":48.785,"o":2.424,"z":false,"u":"alfortville/olympe-de-gouges/","l":"3e trimestre 2028","d":"39 logements disponibles"},{"n":"Les Quarante Arpents","s":"les-quarante-arpents","k":false,"a":48.791,"o":2.423,"z":true,"u":"alfortville/les-quarante-arpents/","l":"4e trimestre 2028","d":"48 logements disponibles"},{"n":"A 10 min* du RER D !","s":"a-10-min-du-rer-d","k":true,"a":48.796,"o":2.421,"z":true,"u":"alfortville/a-10-min-du-rer-d/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

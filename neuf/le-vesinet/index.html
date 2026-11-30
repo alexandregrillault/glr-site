@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,45 +354,42 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Le Vésinet</p>
   <h1>Immobilier neuf à Le Vésinet</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 4 logements disponibles à Le Vésinet (78110). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 4 logements disponibles à Le Vésinet (78110).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>4</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Le Vésinet</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3 T5+">
   <h3><a href="residence-sainte-marguerite/">Résidence Sainte marguerite</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Le Vésinet Centre (RER A) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">4 logements disponibles</span></div>
+  <p class="meta">T3 au T5+ · livraison 1er trim. 2027 · 4 min du Vésinet Centre (RER A)</p>
+  <div class="bas"><span class="dispo">4 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Le Vésinet : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Le%20V%C3%A9sinet">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Le Vésinet en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>4</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Le%20V%C3%A9sinet">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -389,7 +399,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"le-vesinet","villes":[{"v":"Le Vésinet","s":"le-vesinet","cp":"78110","i":"78650","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.1202,48.9031],[2.1209,48.9036],[2.1209,48.9038],[2.1224,48.9049],[2.1231,48.9055],[2.1242,48.9063],[2.1259,48.9076],[2.126,48.9076],[2.127,48.9073],[2.1287,48.9067],[2.1296,48.9065],[2.1313,48.9059],[2.1315,48.9061],[2.1318,48.9066],[2.1327,48.9082],[2.1329,48.9085],[2.1336,48.9095],[2.1338,48.9097],[2.1349,48.9081],[2.1356,48.907],[2.1357,48.9068],[2.1397,48.9009],[2.1398,48.9008],[2.1402,48.9003],[2.1407,48.8996],[2.141,48.8989],[2.1413,48.8987],[2.1417,48.8982],[2.1419,48.8978],[2.142,48.8976],[2.1423,48.8972],[2.1424,48.897],[2.1434,48.8954],[2.1446,48.8937],[2.1452,48.8927],[2.1486,48.8933],[2.1494,48.8926],[2.1505,48.8917],[2.1502,48.8911],[2.1468,48.8918],[2.1439,48.8923],[2.1436,48.8921],[2.1434,48.892],[2.1435,48.8899],[2.1435,48.889],[2.1436,48.889],[2.1449,48.8888],[2.1471,48.8884],[2.1478,48.8883],[2.1479,48.8881],[2.1478,48.888],[2.1469,48.8873],[2.1468,48.8872],[2.1463,48.8864],[2.1462,48.8864],[2.1459,48.8861],[2.1454,48.8847],[2.145,48.8836],[2.145,48.8834],[2.145,48.8834],[2.1445,48.8835],[2.1431,48.8838],[2.1425,48.8839],[2.1419,48.884],[2.1408,48.8842],[2.1405,48.8843],[2.1399,48.8843],[2.1395,48.8844],[2.1388,48.8846],[2.1384,48.8847],[2.1363,48.8852],[2.1349,48.8854],[2.134,48.8837],[2.1341,48.8836],[2.1336,48.8826],[2.1321,48.8798],[2.1319,48.8793],[2.131,48.8775],[2.1304,48.8764],[2.1301,48.8759],[2.1274,48.8783],[2.1255,48.88],[2.1238,48.8815],[2.1206,48.8844],[2.1201,48.8849],[2.12,48.8851],[2.1199,48.8854],[2.1198,48.8857],[2.1197,48.886],[2.1193,48.8873],[2.1182,48.8908],[2.1176,48.8928],[2.1168,48.8954],[2.1167,48.8957],[2.1165,48.8959],[2.1148,48.8971],[2.1145,48.897],[2.114,48.8969],[2.1135,48.8968],[2.1131,48.8969],[2.1129,48.897],[2.1125,48.8971],[2.1122,48.8973],[2.1121,48.8975],[2.112,48.898],[2.112,48.8982],[2.1122,48.8985],[2.1124,48.8988],[2.1127,48.899],[2.113,48.8991],[2.1133,48.8991],[2.1136,48.8991],[2.1137,48.8995],[2.1146,48.9024],[2.1151,48.9022],[2.1159,48.902],[2.1167,48.9017],[2.1176,48.9014],[2.1178,48.9012],[2.1179,48.9013],[2.1202,48.9031]]]}},"r":"1 programme · 4 logements disponibles","p":[{"n":"Résidence Sainte marguerite","s":"residence-sainte-marguerite","k":false,"a":48.893,"o":2.135,"z":false,"u":"le-vesinet/residence-sainte-marguerite/","l":"1er trimestre 2027","d":"4 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

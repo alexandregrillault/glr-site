@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,79 +354,68 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Chatou</p>
   <h1>Immobilier neuf à Chatou</h1>
   <hr class="filet">
-  <p class="chapo">3 programmes de 3 promoteurs et 69 logements disponibles à Chatou (78400). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">3 programmes neufs, 69 logements disponibles à Chatou (78400).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>69</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:7%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:93%"></s></i><em>27</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>29</em></div><div class="barre"><span>T4</span><i><s style="width:38%"></s></i><em>11</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Chatou</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Chatou est en zone A bis pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Chatou</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3 T4">
   <h3><a href="le-patio-des-artistes/">Le Patio des Artistes</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Châtou - Croissy (RER A) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">4 logements disponibles</span></div>
+  <p class="meta">T3 au T4 · déjà livré · 17 min de Châtou - Croissy (RER A)</p>
+  <div class="bas"><span class="dispo">4 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="rooj-lumiere/">Rooj - Lumiere</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Châtou - Croissy (RER A) · 15 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">56 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2028 · 15 min de Châtou - Croissy (RER A)</p>
+  <div class="bas"><span class="dispo">56 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="allure/">Allure</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Rueil-Malmaison (RER A) · 18 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">9 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="40-avenue-foch/">40 Avenue Foch</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Châtou - Croissy (RER A) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="villa-des-landes/">Villa Des Landes</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Châtou - Croissy (RER A) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2028 · 18 min de Rueil-Malmaison (RER A)</p>
+  <div class="bas"><span class="dispo">9 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="40-avenue-foch/">40 Avenue Foch</a></h3>
+  <p class="meta">17 min de Châtou - Croissy (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="villa-des-landes/">Villa Des Landes</a></h3>
+  <p class="meta">17 min de Châtou - Croissy (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Chatou : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chatou">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Chatou en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>69</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:7%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:93%"></s></i><em>27</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>29</em></div><div class="barre"><span>T4</span><i><s style="width:38%"></s></i><em>11</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Chatou est en zone A bis pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chatou">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -423,7 +425,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"chatou","villes":[{"v":"Chatou","s":"chatou","cp":"78400","i":"78146","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.1744,48.8991],[2.1737,48.8986],[2.1732,48.8984],[2.1723,48.8978],[2.1719,48.8976],[2.1713,48.8973],[2.1707,48.8969],[2.1701,48.8964],[2.1693,48.8958],[2.1689,48.8955],[2.1683,48.895],[2.1678,48.8944],[2.1676,48.894],[2.1674,48.8937],[2.1671,48.8932],[2.1667,48.8923],[2.1666,48.8921],[2.1662,48.8916],[2.166,48.8913],[2.1657,48.8911],[2.1651,48.8905],[2.1648,48.8902],[2.1646,48.89],[2.1641,48.8896],[2.1639,48.8893],[2.1637,48.889],[2.1634,48.8886],[2.1631,48.8879],[2.1631,48.8878],[2.1629,48.8873],[2.1629,48.8871],[2.163,48.8867],[2.1633,48.8857],[2.1634,48.8854],[2.1634,48.885],[2.1635,48.8849],[2.1635,48.8844],[2.1635,48.8839],[2.1635,48.8835],[2.1634,48.8831],[2.1633,48.8829],[2.1631,48.8827],[2.1627,48.8823],[2.1624,48.8821],[2.1623,48.882],[2.1618,48.8818],[2.1615,48.8816],[2.161,48.8815],[2.1607,48.8814],[2.1603,48.8813],[2.1597,48.8811],[2.1593,48.881],[2.1589,48.8808],[2.1583,48.8806],[2.1565,48.8809],[2.1558,48.8811],[2.1555,48.8811],[2.1515,48.8819],[2.1502,48.8822],[2.1495,48.8824],[2.1484,48.8826],[2.1478,48.8828],[2.1465,48.8831],[2.145,48.8834],[2.145,48.8836],[2.1454,48.8847],[2.1459,48.8861],[2.1462,48.8864],[2.1463,48.8864],[2.1468,48.8872],[2.1469,48.8873],[2.1478,48.888],[2.1479,48.8881],[2.1478,48.8883],[2.1471,48.8884],[2.1449,48.8888],[2.1436,48.889],[2.1435,48.889],[2.1435,48.8899],[2.1434,48.892],[2.1436,48.8921],[2.1439,48.8923],[2.1468,48.8918],[2.1502,48.8911],[2.1505,48.8917],[2.1494,48.8926],[2.1486,48.8933],[2.1452,48.8927],[2.1446,48.8937],[2.1434,48.8954],[2.1424,48.897],[2.1423,48.8972],[2.142,48.8976],[2.1419,48.8978],[2.1417,48.8982],[2.1413,48.8987],[2.141,48.8989],[2.1407,48.8996],[2.1402,48.9003],[2.1398,48.9008],[2.1397,48.9009],[2.1357,48.9068],[2.1356,48.907],[2.1349,48.9081],[2.1338,48.9097],[2.1336,48.9095],[2.1329,48.9085],[2.1327,48.9082],[2.1318,48.9066],[2.1315,48.9061],[2.1313,48.9059],[2.1296,48.9065],[2.1287,48.9067],[2.127,48.9073],[2.126,48.9076],[2.129,48.9099],[2.1313,48.9116],[2.132,48.9121],[2.1354,48.9113],[2.1359,48.9112],[2.1375,48.911],[2.1381,48.911],[2.1392,48.9108],[2.1403,48.9106],[2.1405,48.9106],[2.1404,48.9099],[2.1395,48.9099],[2.1397,48.9096],[2.1398,48.9092],[2.1404,48.9078],[2.1413,48.9064],[2.1416,48.906],[2.142,48.9054],[2.1423,48.9048],[2.1426,48.9043],[2.1426,48.9043],[2.1431,48.9035],[2.1436,48.9029],[2.1445,48.9033],[2.1447,48.9035],[2.1453,48.9037],[2.1459,48.904],[2.1468,48.9045],[2.147,48.9045],[2.1471,48.9042],[2.1475,48.9044],[2.1477,48.9041],[2.1484,48.9044],[2.1496,48.9048],[2.1499,48.9049],[2.1498,48.9049],[2.1497,48.9054],[2.1503,48.9057],[2.1505,48.9052],[2.1507,48.9045],[2.1509,48.9045],[2.1515,48.9048],[2.1516,48.9048],[2.1523,48.9051],[2.1523,48.905],[2.1525,48.9049],[2.1526,48.9048],[2.1554,48.9061],[2.1558,48.9063],[2.1559,48.9062],[2.1561,48.906],[2.1565,48.906],[2.1566,48.9061],[2.1581,48.9068],[2.1585,48.9064],[2.1589,48.9066],[2.1588,48.9067],[2.1592,48.907],[2.1593,48.9071],[2.16,48.9074],[2.1602,48.9076],[2.1612,48.9081],[2.1662,48.9045],[2.1657,48.9042],[2.1659,48.904],[2.1668,48.9035],[2.1671,48.9037],[2.1705,48.9015],[2.1717,48.9007],[2.1728,48.9],[2.173,48.8999],[2.1737,48.8995],[2.1739,48.8993],[2.1744,48.8991]]]}},"r":"3 programmes · 69 logements disponibles","p":[{"n":"Le Patio des Artistes","s":"le-patio-des-artistes","k":false,"a":48.897,"o":2.153,"z":false,"u":"chatou/le-patio-des-artistes/","l":"Livré","d":"4 logements disponibles"},{"n":"Rooj - Lumiere","s":"rooj-lumiere","k":false,"a":48.895,"o":2.151,"z":false,"u":"chatou/rooj-lumiere/","l":"4e trimestre 2028","d":"56 logements disponibles"},{"n":"Allure","s":"allure","k":false,"a":48.898,"o":2.161,"z":false,"u":"chatou/allure/","l":"4e trimestre 2028","d":"9 logements disponibles"},{"n":"40 Avenue Foch","s":"40-avenue-foch","k":true,"a":48.896,"o":2.15,"z":true,"u":"chatou/40-avenue-foch/","l":"","d":"Grille sur demande"},{"n":"Villa Des Landes","s":"villa-des-landes","k":true,"a":48.896,"o":2.15,"z":true,"u":"chatou/villa-des-landes/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

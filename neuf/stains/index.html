@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,93 +354,78 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Stains</p>
   <h1>Immobilier neuf à Stains</h1>
   <hr class="filet">
-  <p class="chapo">6 programmes de 3 promoteurs et 142 logements disponibles à Stains (93240). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">6 programmes neufs, 142 logements disponibles à Stains (93240).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>142</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:48%"></s></i><em>40</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>84</em></div><div class="barre"><span>T4</span><i><s style="width:21%"></s></i><em>18</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>4</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Stains</h2>
-  <div class="bloc guide">
-    
-    
-    
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Stains</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3">
   <h3><a href="les-terrasses-renelle/">Les Terrasses Renelle</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Stains la Cerisaie (T11) · 12 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T3 · déjà livré · 12 min de Stains la Cerisaie (T11)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3">
   <h3><a href="les-jardins-du-parc/">Les Jardins du Parc</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Stains la Cerisaie (T11) · 13 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T3 · livraison 3e trim. 2027 · 13 min de Stains la Cerisaie (T11)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="en-aparte/">En aparté</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Les Flanades (T5) · 11 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">20 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 1er trim. 2028 · 11 min des Flanades (T5)</p>
+  <div class="bas"><span class="dispo">20 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="stay-n/">Stay&#39;n</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Stains la Cerisaie (T11) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">8 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 3e trim. 2028 · 9 min de Stains la Cerisaie (T11)</p>
+  <div class="bas"><span class="dispo">8 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="l-atelier/">L&#39;Atelier</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Stains la Cerisaie (T11) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">88 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2028 · 7 min de Stains la Cerisaie (T11)</p>
+  <div class="bas"><span class="dispo">88 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="parenthese/">Parenthèse</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Pierrefitte - Stains (RER D) · 12 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">22 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="coeur-jardin/">Coeur Jardin</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Stains la Cerisaie (T11) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2028 · 12 min de Pierrefitte - Stains (RER D)</p>
+  <div class="bas"><span class="dispo">22 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="coeur-jardin/">Coeur Jardin</a></h3>
+  <p class="meta">7 min de Stains la Cerisaie (T11)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Stains : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Stains">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Stains en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>142</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:48%"></s></i><em>40</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>84</em></div><div class="barre"><span>T4</span><i><s style="width:21%"></s></i><em>18</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>4</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Stains">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -437,7 +435,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"stains","villes":[{"v":"Stains","s":"stains","cp":"93240","i":"93072","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3757,48.9721],[2.3787,48.9717],[2.3823,48.9712],[2.3824,48.9712],[2.3842,48.9711],[2.3846,48.9702],[2.3861,48.9689],[2.3862,48.9687],[2.3879,48.9673],[2.388,48.9673],[2.3902,48.9656],[2.391,48.965],[2.3911,48.9651],[2.3918,48.9647],[2.3922,48.9646],[2.3925,48.9644],[2.3928,48.964],[2.3933,48.9637],[2.3933,48.9636],[2.3936,48.9634],[2.394,48.9631],[2.3946,48.9627],[2.3943,48.9625],[2.3954,48.9618],[2.3961,48.9614],[2.3965,48.9611],[2.3967,48.9611],[2.3974,48.9607],[2.3975,48.9606],[2.3989,48.9596],[2.4025,48.958],[2.4033,48.9581],[2.4048,48.9574],[2.4074,48.9561],[2.4073,48.956],[2.4073,48.9557],[2.4073,48.9555],[2.407,48.955],[2.4069,48.9546],[2.407,48.9545],[2.4072,48.9543],[2.4079,48.9543],[2.4079,48.9542],[2.4077,48.9541],[2.4077,48.9538],[2.4078,48.9537],[2.4079,48.9533],[2.4082,48.9532],[2.4079,48.953],[2.4076,48.9527],[2.4071,48.9524],[2.4068,48.9524],[2.4064,48.9523],[2.404,48.952],[2.4038,48.952],[2.4035,48.952],[2.4033,48.9519],[2.4036,48.9519],[2.4039,48.9517],[2.4041,48.9515],[2.4039,48.9513],[2.4037,48.9511],[2.4023,48.9503],[2.4022,48.9502],[2.4019,48.9502],[2.4016,48.9501],[2.4014,48.9501],[2.401,48.95],[2.4009,48.9499],[2.4007,48.9498],[2.4001,48.9494],[2.3999,48.9494],[2.3997,48.9492],[2.3997,48.949],[2.3995,48.9489],[2.3993,48.9488],[2.3992,48.9486],[2.399,48.9488],[2.3985,48.9485],[2.3982,48.9482],[2.3977,48.9486],[2.3974,48.9487],[2.3982,48.949],[2.3978,48.9493],[2.3977,48.9495],[2.3973,48.9497],[2.397,48.9495],[2.3962,48.9493],[2.3958,48.9493],[2.3956,48.9494],[2.3953,48.9489],[2.3952,48.9488],[2.3949,48.9488],[2.3947,48.9485],[2.3945,48.9484],[2.3942,48.9484],[2.3941,48.9482],[2.3938,48.948],[2.3936,48.9479],[2.3932,48.9479],[2.3928,48.9477],[2.3926,48.9476],[2.3919,48.9474],[2.3911,48.9471],[2.3903,48.947],[2.3898,48.9468],[2.3897,48.9467],[2.3897,48.9464],[2.3898,48.9462],[2.3901,48.9458],[2.3902,48.9455],[2.3901,48.9454],[2.3898,48.9453],[2.3888,48.945],[2.3882,48.9449],[2.3879,48.9448],[2.3878,48.9448],[2.3876,48.9446],[2.3874,48.9445],[2.3865,48.9442],[2.3862,48.9441],[2.3861,48.9439],[2.3859,48.944],[2.3857,48.944],[2.3857,48.9439],[2.3855,48.9439],[2.3848,48.9439],[2.3847,48.9437],[2.3844,48.9439],[2.384,48.9436],[2.3837,48.9435],[2.3831,48.9444],[2.3829,48.9443],[2.3827,48.9447],[2.3823,48.9452],[2.3821,48.9454],[2.3813,48.9452],[2.3802,48.945],[2.3794,48.9448],[2.3792,48.9448],[2.3786,48.9448],[2.3781,48.9448],[2.3777,48.9448],[2.3775,48.9448],[2.3772,48.9447],[2.3771,48.9446],[2.3764,48.9453],[2.3759,48.946],[2.3758,48.9462],[2.3755,48.9467],[2.3752,48.9476],[2.3738,48.9474],[2.3728,48.9472],[2.3717,48.947],[2.3709,48.9486],[2.3704,48.9496],[2.3701,48.9502],[2.3697,48.9511],[2.3691,48.9524],[2.3688,48.9527],[2.368,48.9539],[2.3677,48.9544],[2.3675,48.9548],[2.3658,48.9581],[2.3655,48.9588],[2.3656,48.9588],[2.3688,48.959],[2.369,48.9601],[2.3733,48.9601],[2.3732,48.9606],[2.3731,48.9607],[2.3732,48.9608],[2.3733,48.9617],[2.3733,48.9621],[2.3735,48.9624],[2.3735,48.9626],[2.3735,48.9627],[2.3734,48.9633],[2.3734,48.9641],[2.3735,48.9652],[2.3736,48.9656],[2.3737,48.9665],[2.3737,48.9667],[2.3738,48.9675],[2.374,48.9681],[2.3743,48.9687],[2.3745,48.9691],[2.3753,48.971],[2.3756,48.9717],[2.3757,48.9721]]]}},"r":"6 programmes · 142 logements disponibles","p":[{"n":"Les Terrasses Renelle","s":"les-terrasses-renelle","k":false,"a":48.946,"o":2.39,"z":false,"u":"stains/les-terrasses-renelle/","l":"Livré","d":"3 logements disponibles"},{"n":"Les Jardins du Parc","s":"les-jardins-du-parc","k":false,"a":48.946,"o":2.387,"z":false,"u":"stains/les-jardins-du-parc/","l":"3e trimestre 2027","d":"1 logement disponible"},{"n":"En aparté","s":"en-aparte","k":false,"a":48.97,"o":2.384,"z":false,"u":"stains/en-aparte/","l":"1er trimestre 2028","d":"20 logements disponibles"},{"n":"Stay'n","s":"stay-n","k":false,"a":48.957,"o":2.383,"z":false,"u":"stains/stay-n/","l":"3e trimestre 2028","d":"8 logements disponibles"},{"n":"L'Atelier","s":"l-atelier","k":false,"a":48.951,"o":2.396,"z":false,"u":"stains/l-atelier/","l":"4e trimestre 2028","d":"88 logements disponibles"},{"n":"Parenthèse","s":"parenthese","k":false,"a":48.968,"o":2.383,"z":false,"u":"stains/parenthese/","l":"4e trimestre 2028","d":"22 logements disponibles"},{"n":"Coeur Jardin","s":"coeur-jardin","k":true,"a":48.958,"o":2.387,"z":true,"u":"stains/coeur-jardin/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

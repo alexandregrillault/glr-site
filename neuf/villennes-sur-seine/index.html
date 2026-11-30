@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,65 +354,57 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Villennes-sur-Seine</p>
   <h1>Immobilier neuf à Villennes-sur-Seine</h1>
   <hr class="filet">
-  <p class="chapo">3 programmes de 2 promoteurs et 64 logements disponibles à Villennes-sur-Seine (78670). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">3 programmes neufs, 64 logements disponibles à Villennes-sur-Seine (78670).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>64</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>3</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:53%"></s></i><em>10</em></div><div class="barre"><span>T2</span><i><s style="width:63%"></s></i><em>12</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>19</em></div><div class="barre"><span>T4</span><i><s style="width:68%"></s></i><em>13</em></div><div class="barre"><span>T5+</span><i><s style="width:53%"></s></i><em>10</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Villennes-sur-Seine</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Villennes-sur-Seine est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Villennes-sur-Seine</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T4">
   <h3><a href="residence-des-coteaux/">Résidence des Coteaux</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2026</dd><dt>Transport</dt><dd>Villennes-sur-Seine (ligne J) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2026 · 7 min de Villennes-sur-Seine (ligne J)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="seine-de-vies/">Seine De Vies</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Villennes-sur-Seine (ligne J) · 23 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">29 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 3e trim. 2028 · 23 min de Villennes-sur-Seine (ligne J)</p>
+  <div class="bas"><span class="dispo">29 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="seine-de-vies-tranche-2/">SEINE DE VIES (Tranche 2)</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Villennes-sur-Seine (ligne J) · 23 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">33 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 1er trim. 2029 · 23 min de Villennes-sur-Seine (ligne J)</p>
+  <div class="bas"><span class="dispo">33 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Villennes-sur-Seine : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Villennes-sur-Seine">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Villennes-sur-Seine en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>64</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>3</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:53%"></s></i><em>10</em></div><div class="barre"><span>T2</span><i><s style="width:63%"></s></i><em>12</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>19</em></div><div class="barre"><span>T4</span><i><s style="width:68%"></s></i><em>13</em></div><div class="barre"><span>T5+</span><i><s style="width:53%"></s></i><em>10</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Villennes-sur-Seine est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Villennes-sur-Seine">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -409,7 +414,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"villennes-sur-seine","villes":[{"v":"Villennes-sur-Seine","s":"villennes-sur-seine","cp":"78670","i":"78672","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.0034,48.9416],[2.0041,48.94],[2.0046,48.939],[2.0054,48.9379],[2.0064,48.9367],[2.0073,48.9359],[2.0084,48.9347],[2.008,48.9344],[2.0077,48.934],[2.0075,48.9338],[2.0069,48.9333],[2.0073,48.9328],[2.007,48.9326],[2.0067,48.9321],[2.0072,48.9319],[2.0075,48.9318],[2.0079,48.9317],[2.0083,48.9315],[2.0085,48.9313],[2.0087,48.9311],[2.0091,48.9307],[2.0093,48.9306],[2.0098,48.9303],[2.0103,48.9301],[2.011,48.9299],[2.0121,48.9296],[2.0126,48.9295],[2.0137,48.9292],[2.0144,48.929],[2.0158,48.9287],[2.0165,48.9286],[2.0165,48.9278],[2.0166,48.9278],[2.0166,48.9277],[2.0169,48.9277],[2.0168,48.9271],[2.0169,48.9271],[2.0169,48.9268],[2.0167,48.9263],[2.0167,48.926],[2.0167,48.9258],[2.0168,48.9256],[2.0167,48.9252],[2.0167,48.9249],[2.0167,48.9248],[2.0168,48.9241],[2.0169,48.9235],[2.0171,48.9228],[2.0163,48.9227],[2.0162,48.9226],[2.0158,48.9224],[2.0153,48.9223],[2.015,48.9222],[2.0148,48.922],[2.0142,48.9218],[2.0136,48.9216],[2.0133,48.9215],[2.0129,48.9215],[2.0117,48.9212],[2.011,48.9207],[2.0104,48.9202],[2.01,48.9204],[2.0095,48.9205],[2.009,48.9208],[2.0087,48.9209],[2.0085,48.921],[2.0076,48.9218],[2.0067,48.9224],[2.0057,48.9231],[2.0051,48.9236],[2.0048,48.9239],[2.0045,48.9243],[2.0039,48.9249],[2.0037,48.9251],[2.003,48.9256],[2.0027,48.9258],[2.0024,48.926],[2.0021,48.9261],[2.0016,48.9263],[2.0011,48.9265],[2.0008,48.9267],[2.0005,48.927],[2.0003,48.9273],[2.0001,48.9278],[1.9998,48.9281],[1.9992,48.9283],[1.9985,48.9285],[1.9979,48.9285],[1.9968,48.9287],[1.9965,48.9287],[1.9948,48.9287],[1.9941,48.9287],[1.9927,48.9285],[1.9923,48.9285],[1.9919,48.9284],[1.9897,48.9284],[1.9873,48.9284],[1.9849,48.9286],[1.9846,48.9286],[1.9836,48.9286],[1.9828,48.9288],[1.9823,48.9288],[1.9823,48.9302],[1.9824,48.9306],[1.9826,48.9312],[1.9829,48.9318],[1.9831,48.9322],[1.9833,48.9327],[1.9834,48.9331],[1.9836,48.934],[1.9833,48.9342],[1.9832,48.9342],[1.9831,48.9344],[1.983,48.935],[1.983,48.9352],[1.9829,48.9354],[1.9826,48.9358],[1.9822,48.9363],[1.982,48.9365],[1.9814,48.9369],[1.9811,48.9371],[1.98,48.938],[1.9794,48.9385],[1.9792,48.9387],[1.9789,48.9392],[1.9788,48.9395],[1.9786,48.9397],[1.9784,48.94],[1.9783,48.9403],[1.9782,48.9407],[1.9779,48.9407],[1.978,48.9412],[1.9781,48.9418],[1.9782,48.9425],[1.9781,48.9435],[1.9781,48.9441],[1.9781,48.9445],[1.9782,48.9449],[1.9784,48.9455],[1.9784,48.9456],[1.9783,48.9459],[1.9784,48.9462],[1.9786,48.9465],[1.979,48.9471],[1.9791,48.9471],[1.9793,48.9471],[1.9794,48.9474],[1.9794,48.9478],[1.9796,48.9479],[1.9798,48.948],[1.98,48.9484],[1.9802,48.9487],[1.9802,48.9496],[1.9815,48.9495],[1.982,48.9493],[1.9822,48.9491],[1.9829,48.9483],[1.9839,48.9488],[1.9842,48.9491],[1.9852,48.9487],[1.9854,48.9488],[1.9859,48.9492],[1.9861,48.9494],[1.9865,48.9497],[1.9877,48.949],[1.9887,48.9485],[1.9884,48.9482],[1.9881,48.9477],[1.9885,48.9476],[1.9885,48.9472],[1.9889,48.9471],[1.9889,48.9471],[1.9898,48.947],[1.9898,48.9469],[1.9902,48.9468],[1.9903,48.9473],[1.9905,48.9476],[1.9914,48.9482],[1.9916,48.9483],[1.9922,48.9485],[1.9929,48.9486],[1.9929,48.948],[1.9942,48.948],[1.9943,48.948],[1.9943,48.9489],[1.9953,48.949],[1.9963,48.9491],[1.9972,48.9492],[1.9972,48.9494],[1.9981,48.9496],[1.9988,48.9496],[1.9988,48.9513],[2.001,48.9514],[2.0013,48.9514],[2.001,48.9542],[2.0022,48.9542],[2.0023,48.9527],[2.0024,48.951],[2.0025,48.9499],[2.0023,48.9485],[2.0022,48.9472],[2.0023,48.946],[2.0025,48.9446],[2.003,48.9428],[2.0032,48.9419],[2.0034,48.9416]]]}},"r":"3 programmes · 64 logements disponibles","p":[{"n":"Résidence des Coteaux","s":"residence-des-coteaux","k":false,"a":48.938,"o":1.993,"z":false,"u":"villennes-sur-seine/residence-des-coteaux/","l":"4e trimestre 2026","d":"2 logements disponibles"},{"n":"Seine De Vies","s":"seine-de-vies","k":false,"a":48.924,"o":2.005,"z":false,"u":"villennes-sur-seine/seine-de-vies/","l":"3e trimestre 2028","d":"29 logements disponibles"},{"n":"SEINE DE VIES (Tranche 2)","s":"seine-de-vies-tranche-2","k":false,"a":48.924,"o":2.005,"z":false,"u":"villennes-sur-seine/seine-de-vies-tranche-2/","l":"1er trimestre 2029","d":"33 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

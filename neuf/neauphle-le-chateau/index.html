@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,45 +354,42 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Neauphle-le-Château</p>
   <h1>Immobilier neuf à Neauphle-le-Château</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 28 logements disponibles à Neauphle-le-Château (78640). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 28 logements disponibles à Neauphle-le-Château (78640).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>28</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:5%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>19</em></div><div class="barre"><span>T4</span><i><s style="width:26%"></s></i><em>5</em></div><div class="barre"><span>T5+</span><i><s style="width:16%"></s></i><em>3</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Neauphle-le-Château</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="villa-louis-alexandre-appartements/">Villa Louis-Alexandre - Appartements</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Villiers - Neauphle - Pontchartrain (ligne N) · 20 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">28 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 2e trim. 2028 · 20 min de Villiers - Neauphle - Pontchartrain (ligne N)</p>
+  <div class="bas"><span class="dispo">28 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Neauphle-le-Château : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Neauphle-le-Ch%C3%A2teau">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Neauphle-le-Château en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>28</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:5%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>19</em></div><div class="barre"><span>T4</span><i><s style="width:26%"></s></i><em>5</em></div><div class="barre"><span>T5+</span><i><s style="width:16%"></s></i><em>3</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Neauphle-le-Ch%C3%A2teau">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -389,7 +399,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"neauphle-le-chateau","villes":[{"v":"Neauphle-le-Château","s":"neauphle-le-chateau","cp":"78640","i":"78442","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[1.9147,48.8026],[1.9145,48.8027],[1.9139,48.8033],[1.9135,48.8038],[1.9132,48.8038],[1.9124,48.804],[1.9115,48.8043],[1.9114,48.8043],[1.911,48.8043],[1.9105,48.8044],[1.9099,48.8044],[1.9096,48.8044],[1.9095,48.8044],[1.9089,48.8043],[1.9084,48.8043],[1.9081,48.8041],[1.9077,48.8041],[1.9072,48.8041],[1.907,48.8042],[1.9064,48.8045],[1.9058,48.8048],[1.905,48.8052],[1.9049,48.8052],[1.9049,48.8053],[1.9041,48.8058],[1.9036,48.8062],[1.9031,48.8064],[1.903,48.8065],[1.9027,48.8069],[1.9024,48.807],[1.9022,48.8073],[1.9018,48.8077],[1.901,48.8084],[1.9008,48.8086],[1.9007,48.8088],[1.9007,48.8092],[1.9006,48.8094],[1.9003,48.8095],[1.9001,48.8096],[1.8996,48.8097],[1.899,48.8097],[1.8988,48.8096],[1.8982,48.8096],[1.8979,48.8095],[1.8965,48.8091],[1.8963,48.8091],[1.8957,48.8088],[1.8953,48.8087],[1.895,48.8086],[1.8947,48.8087],[1.8939,48.8088],[1.8938,48.8088],[1.8915,48.8089],[1.8906,48.8089],[1.8898,48.809],[1.8892,48.809],[1.8887,48.809],[1.8877,48.8092],[1.8876,48.8094],[1.8875,48.8094],[1.8875,48.81],[1.8874,48.8104],[1.8874,48.8106],[1.8885,48.8106],[1.8891,48.8106],[1.8897,48.8106],[1.8901,48.8106],[1.8908,48.8107],[1.892,48.8109],[1.8919,48.8117],[1.892,48.8117],[1.8919,48.8126],[1.8923,48.8125],[1.8923,48.8126],[1.8927,48.813],[1.8932,48.8133],[1.8933,48.8133],[1.894,48.8136],[1.8945,48.8137],[1.895,48.814],[1.8953,48.8142],[1.8958,48.8145],[1.896,48.8146],[1.8967,48.8147],[1.8972,48.8149],[1.8978,48.8151],[1.8978,48.8151],[1.898,48.815],[1.8982,48.8147],[1.8983,48.8148],[1.8981,48.8157],[1.898,48.8162],[1.898,48.8164],[1.8981,48.8167],[1.8982,48.8169],[1.8989,48.8179],[1.8995,48.8188],[1.8997,48.8192],[1.9005,48.8205],[1.9014,48.8218],[1.9015,48.8219],[1.9021,48.8219],[1.9025,48.8219],[1.903,48.8218],[1.9032,48.8217],[1.9043,48.8216],[1.9049,48.8214],[1.9058,48.8212],[1.9062,48.821],[1.9081,48.8207],[1.9123,48.8201],[1.9125,48.8198],[1.9141,48.8178],[1.9147,48.8171],[1.9149,48.8168],[1.9104,48.8161],[1.91,48.8161],[1.9105,48.8154],[1.9108,48.8151],[1.9109,48.8149],[1.9109,48.8147],[1.9109,48.8145],[1.9109,48.8143],[1.9108,48.8138],[1.9108,48.8136],[1.911,48.8132],[1.9113,48.8127],[1.9116,48.8124],[1.9118,48.8123],[1.9127,48.8119],[1.9133,48.8115],[1.9138,48.811],[1.9136,48.8105],[1.9136,48.8094],[1.9135,48.8091],[1.9134,48.8089],[1.914,48.808],[1.9145,48.8071],[1.9142,48.807],[1.914,48.8069],[1.9146,48.8065],[1.9148,48.8065],[1.915,48.8063],[1.9159,48.8057],[1.9166,48.8051],[1.9182,48.8039],[1.9188,48.8034],[1.9163,48.8029],[1.9147,48.8026]]]}},"r":"1 programme · 28 logements disponibles","p":[{"n":"Villa Louis-Alexandre - Appartements","s":"villa-louis-alexandre-appartements","k":false,"a":48.815,"o":1.898,"z":false,"u":"neauphle-le-chateau/villa-louis-alexandre-appartements/","l":"2e trimestre 2028","d":"28 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

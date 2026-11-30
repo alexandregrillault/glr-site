@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,80 +354,68 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Paris 19e</p>
   <h1>Immobilier neuf à Paris 19e</h1>
   <hr class="filet">
-  <p class="chapo">5 programmes de 1 promoteur et 19 logements disponibles à Paris 19e (75019). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">5 programmes neufs, 19 logements disponibles à Paris 19e (75019).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>5</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>19</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:100%"></s></i><em>9</em></div><div class="barre"><span>T2</span><i><s style="width:22%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:22%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:56%"></s></i><em>5</em></div><div class="barre"><span>T5+</span><i><s style="width:11%"></s></i><em>1</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Paris 19e</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3 T4">
   <h3><a href="l-intemporel/">L&#39;intemporel</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Jourdain (M11) · 1 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">7 logements disponibles</span></div>
+  <p class="meta">T3 au T4 · 1 min de Jourdain (M11)</p>
+  <div class="bas"><span class="dispo">7 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1">
   <h3><a href="residence-etudiante-studea-paris-tessier/">Résidence Étudiante Studéa Paris Tessier</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Rosa Parks (RER E) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T1 · déjà livré · 2 min de Rosa Parks (RER E)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T5+">
   <h3><a href="fessart-melingue-residence-principale/">Fessart - Melingue - Residence Principale</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Pyrenées (M11) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T5+ · 4 min de Pyrenées (M11)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1">
   <h3><a href="residence-etudiante-studea-buttes-chaumont-1/">Résidence Étudiante Studéa Buttes Chaumont 1</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Ourcq (M5) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T1 · déjà livré · 4 min de Ourcq (M5)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1 T2">
   <h3><a href="100-la-villette-paris/">100 La Villette - Paris</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2027</dd><dt>Transport</dt><dd>Colonel Fabien (M2) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">7 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="villa-liberte/">Villa Liberté</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Châtelet (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T2 · livraison 2027 · 5 min de Colonel Fabien (M2)</p>
+  <div class="bas"><span class="dispo">7 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="villa-liberte/">Villa Liberté</a></h3>
+  <p class="meta">2 min de Châtelet (M14)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Paris 19e : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Paris%2019e">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Paris 19e en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>5</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>19</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:100%"></s></i><em>9</em></div><div class="barre"><span>T2</span><i><s style="width:22%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:22%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:56%"></s></i><em>5</em></div><div class="barre"><span>T5+</span><i><s style="width:11%"></s></i><em>1</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Paris%2019e">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -424,7 +425,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"paris-19e","villes":[{"v":"Paris 19e","s":"paris-19e","cp":"75019","i":"75119","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4108,48.8784],[2.4107,48.8784],[2.4099,48.8782],[2.4096,48.8781],[2.4081,48.8776],[2.4075,48.8774],[2.4069,48.8772],[2.4066,48.8771],[2.4062,48.8771],[2.4052,48.8768],[2.4044,48.8765],[2.4036,48.8763],[2.4026,48.876],[2.3992,48.8755],[2.3988,48.8755],[2.3979,48.8755],[2.3976,48.8754],[2.3954,48.8753],[2.3948,48.8753],[2.3935,48.8753],[2.3927,48.8754],[2.3923,48.8755],[2.3913,48.8755],[2.3905,48.8754],[2.3896,48.8753],[2.3889,48.8749],[2.3885,48.8748],[2.3883,48.8747],[2.387,48.8746],[2.3867,48.8746],[2.3863,48.8744],[2.3854,48.8739],[2.3851,48.8738],[2.3848,48.8737],[2.3842,48.8736],[2.3832,48.8735],[2.3827,48.8734],[2.3819,48.8733],[2.3806,48.873],[2.3798,48.8729],[2.3792,48.8727],[2.3776,48.8723],[2.3772,48.8722],[2.3769,48.872],[2.3733,48.8753],[2.3703,48.878],[2.3703,48.8786],[2.3703,48.8805],[2.3702,48.8813],[2.3702,48.882],[2.3702,48.8825],[2.3702,48.8827],[2.3699,48.883],[2.3696,48.8831],[2.3692,48.8834],[2.3688,48.8839],[2.3685,48.8841],[2.3682,48.8841],[2.368,48.8842],[2.3663,48.8843],[2.3647,48.8844],[2.3648,48.8845],[2.3658,48.8855],[2.3666,48.8864],[2.3668,48.8866],[2.3671,48.8875],[2.3673,48.8879],[2.3676,48.8886],[2.368,48.8896],[2.3681,48.8897],[2.3687,48.891],[2.3695,48.8929],[2.3699,48.8936],[2.37,48.894],[2.3702,48.8942],[2.3705,48.8946],[2.3706,48.8947],[2.3718,48.8954],[2.3713,48.8958],[2.3712,48.896],[2.3705,48.8966],[2.3704,48.8969],[2.3704,48.8974],[2.3703,48.8985],[2.3703,48.8989],[2.3703,48.8997],[2.3703,48.9003],[2.3703,48.9006],[2.3703,48.9009],[2.3702,48.9011],[2.3702,48.9016],[2.3703,48.9018],[2.372,48.9019],[2.3836,48.9021],[2.3845,48.9021],[2.3856,48.9019],[2.3882,48.9014],[2.3893,48.9012],[2.3906,48.9009],[2.3908,48.9009],[2.3918,48.9004],[2.3924,48.9],[2.3928,48.8998],[2.3934,48.8994],[2.3955,48.8983],[2.3956,48.8982],[2.3969,48.8959],[2.3976,48.8947],[2.3977,48.8946],[2.3979,48.8939],[2.398,48.8935],[2.3982,48.8926],[2.3989,48.8897],[2.3989,48.8895],[2.3991,48.8885],[2.3993,48.8854],[2.4001,48.8838],[2.4006,48.8834],[2.4015,48.8826],[2.4046,48.8813],[2.4056,48.881],[2.4081,48.8805],[2.4094,48.8803],[2.4107,48.8786],[2.4108,48.8784]]]}},"r":"5 programmes · 19 logements disponibles","p":[{"n":"100 La Villette - Paris","s":"100-la-villette-paris","k":false,"a":48.875,"o":2.368,"z":true,"u":"paris-19e/100-la-villette-paris/","l":"2027","d":"7 logements disponibles"},{"n":"L'intemporel","s":"l-intemporel","k":false,"a":48.876,"o":2.39,"z":false,"u":"paris-19e/l-intemporel/","l":"","d":"7 logements disponibles"},{"n":"Résidence Étudiante Studéa Paris Tessier","s":"residence-etudiante-studea-paris-tessier","k":false,"a":48.896,"o":2.373,"z":false,"u":"paris-19e/residence-etudiante-studea-paris-tessier/","l":"Livré","d":"3 logements disponibles"},{"n":"Fessart - Melingue - Residence Principale","s":"fessart-melingue-residence-principale","k":false,"a":48.877,"o":2.386,"z":false,"u":"paris-19e/fessart-melingue-residence-principale/","l":"","d":"1 logement disponible"},{"n":"Résidence Étudiante Studéa Buttes Chaumont 1","s":"residence-etudiante-studea-buttes-chaumont-1","k":false,"a":48.885,"o":2.384,"z":false,"u":"paris-19e/residence-etudiante-studea-buttes-chaumont-1/","l":"Livré","d":"1 logement disponible"},{"n":"Villa Liberté","s":"villa-liberte","k":true,"a":48.859,"o":2.347,"z":true,"u":"paris-19e/villa-liberte/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

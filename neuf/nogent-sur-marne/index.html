@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,52 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Nogent-sur-Marne</p>
   <h1>Immobilier neuf à Nogent-sur-Marne</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 1 promoteur et 3 logements disponibles à Nogent-sur-Marne (94130). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 3 logements disponibles à Nogent-sur-Marne (94130).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>3</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Nogent-sur-Marne</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T3">T3</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T3">
   <h3><a href="terrasses-de-strasbourg/">Terrasses De Strasbourg</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Nogent - Le Perreux (RER E) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T1 au T3 · livraison 1er trim. 2027 · 10 min de Nogent - Le Perreux (RER E)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3">
   <h3><a href="les-viselets/">Les Viselets</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2027</dd><dt>Transport</dt><dd>Nogent-sur-Marne (RER A) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T3 · livraison 2e trim. 2027 · 9 min de Nogent-sur-Marne (RER A)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Nogent-sur-Marne : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Nogent-sur-Marne">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Nogent-sur-Marne en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>3</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Nogent-sur-Marne">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -396,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"nogent-sur-marne","villes":[{"v":"Nogent-sur-Marne","s":"nogent-sur-marne","cp":"94130","i":"94052","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4673,48.8391],[2.4691,48.8398],[2.4695,48.84],[2.4687,48.8409],[2.4691,48.841],[2.4722,48.8421],[2.4725,48.8408],[2.4726,48.8406],[2.4728,48.8404],[2.4732,48.8401],[2.4742,48.8405],[2.4748,48.8407],[2.4759,48.8411],[2.476,48.8412],[2.4762,48.8415],[2.4763,48.8419],[2.4768,48.8425],[2.4768,48.8428],[2.4776,48.8429],[2.4781,48.8431],[2.4792,48.8435],[2.4795,48.8428],[2.4799,48.8419],[2.4815,48.8422],[2.4817,48.8423],[2.4819,48.8424],[2.4823,48.8424],[2.4832,48.8424],[2.4841,48.8431],[2.4855,48.8432],[2.4858,48.8434],[2.4856,48.8443],[2.4865,48.8445],[2.4865,48.8447],[2.4864,48.845],[2.4864,48.8452],[2.4865,48.8454],[2.4872,48.8455],[2.4875,48.8458],[2.4872,48.846],[2.4874,48.8462],[2.4877,48.8463],[2.4877,48.8462],[2.4882,48.8465],[2.4889,48.8466],[2.4895,48.8469],[2.4899,48.8471],[2.4908,48.8475],[2.4911,48.8476],[2.4916,48.8478],[2.4918,48.8471],[2.492,48.8465],[2.4923,48.8456],[2.4928,48.8445],[2.4931,48.8438],[2.4935,48.8426],[2.4938,48.8413],[2.494,48.8405],[2.4941,48.8397],[2.4942,48.8392],[2.4943,48.8381],[2.4944,48.837],[2.4945,48.8364],[2.4947,48.8358],[2.4949,48.8352],[2.4951,48.8347],[2.4953,48.8343],[2.4957,48.8338],[2.496,48.8333],[2.497,48.8318],[2.4972,48.8315],[2.4976,48.8308],[2.4967,48.8308],[2.4956,48.8309],[2.4944,48.831],[2.4936,48.831],[2.4931,48.8311],[2.4903,48.8311],[2.4894,48.831],[2.488,48.831],[2.487,48.8311],[2.4848,48.8315],[2.4841,48.8315],[2.483,48.8315],[2.4807,48.8312],[2.4793,48.8311],[2.4776,48.8309],[2.4757,48.8306],[2.4737,48.8301],[2.4732,48.8299],[2.4722,48.8295],[2.4714,48.829],[2.4695,48.8301],[2.4685,48.8291],[2.4678,48.8285],[2.4669,48.8272],[2.4668,48.827],[2.4667,48.8261],[2.4657,48.8262],[2.4662,48.8273],[2.4654,48.8276],[2.4652,48.8277],[2.4651,48.8275],[2.4647,48.8276],[2.4646,48.8285],[2.4646,48.829],[2.4647,48.8293],[2.4648,48.8297],[2.4651,48.8306],[2.4653,48.831],[2.4654,48.8313],[2.4656,48.8315],[2.4656,48.8316],[2.4658,48.8319],[2.4663,48.8323],[2.4666,48.8325],[2.4669,48.8327],[2.4673,48.833],[2.4679,48.8332],[2.4685,48.8335],[2.4689,48.8338],[2.4692,48.8341],[2.4695,48.8345],[2.4697,48.8352],[2.4698,48.8358],[2.4699,48.8364],[2.4698,48.8365],[2.4697,48.8368],[2.4695,48.837],[2.4692,48.8373],[2.4685,48.8379],[2.4681,48.8383],[2.4678,48.8386],[2.4673,48.8391]]]}},"r":"2 programmes · 3 logements disponibles","p":[{"n":"Terrasses De Strasbourg","s":"terrasses-de-strasbourg","k":false,"a":48.846,"o":2.491,"z":false,"u":"nogent-sur-marne/terrasses-de-strasbourg/","l":"1er trimestre 2027","d":"2 logements disponibles"},{"n":"Les Viselets","s":"les-viselets","k":false,"a":48.839,"o":2.479,"z":false,"u":"nogent-sur-marne/les-viselets/","l":"2e trimestre 2027","d":"1 logement disponible"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

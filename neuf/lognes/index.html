@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Lognes</p>
   <h1>Immobilier neuf à Lognes</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 33 logements disponibles à Lognes (77185). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 33 logements disponibles à Lognes (77185).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>33</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:13%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:7%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>15</em></div><div class="barre"><span>T4</span><i><s style="width:80%"></s></i><em>12</em></div><div class="barre"><span>T5+</span><i><s style="width:20%"></s></i><em>3</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Lognes</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Lognes est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Lognes</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="coeur-nea/">Coeur Néa</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Lognes (RER A) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">33 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2028 · 7 min de Lognes (RER A)</p>
+  <div class="bas"><span class="dispo">33 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Lognes : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Lognes">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Lognes en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>33</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:13%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:7%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>15</em></div><div class="barre"><span>T4</span><i><s style="width:80%"></s></i><em>12</em></div><div class="barre"><span>T5+</span><i><s style="width:20%"></s></i><em>3</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Lognes est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Lognes">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"lognes","villes":[{"v":"Lognes","s":"lognes","cp":"77185","i":"77258","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.6579,48.8324],[2.6554,48.8323],[2.6542,48.8323],[2.6523,48.8321],[2.6509,48.832],[2.6499,48.832],[2.6489,48.8319],[2.6477,48.8318],[2.6445,48.8315],[2.643,48.8314],[2.6391,48.8311],[2.6378,48.831],[2.6371,48.8304],[2.6369,48.8302],[2.6341,48.8287],[2.6338,48.8285],[2.6338,48.8287],[2.6335,48.8285],[2.6334,48.8284],[2.6332,48.8281],[2.6326,48.8275],[2.6327,48.8273],[2.6325,48.8271],[2.6314,48.8263],[2.6308,48.8257],[2.6298,48.8245],[2.629,48.8228],[2.6286,48.8218],[2.6284,48.8211],[2.6278,48.8201],[2.6274,48.8196],[2.6271,48.8198],[2.6267,48.82],[2.6181,48.8224],[2.6152,48.8233],[2.6153,48.8237],[2.6155,48.8242],[2.6157,48.8248],[2.616,48.8252],[2.6165,48.826],[2.6171,48.826],[2.6189,48.8264],[2.6193,48.8265],[2.622,48.8273],[2.6236,48.8278],[2.6232,48.8283],[2.6224,48.829],[2.6222,48.8293],[2.6221,48.8296],[2.6221,48.8299],[2.622,48.83],[2.6218,48.8302],[2.6212,48.8305],[2.6189,48.832],[2.6189,48.8323],[2.619,48.8329],[2.6193,48.8338],[2.6195,48.8347],[2.6197,48.835],[2.62,48.8353],[2.6202,48.8357],[2.6202,48.8363],[2.6203,48.8368],[2.6195,48.8385],[2.6194,48.8386],[2.6193,48.8388],[2.6229,48.8397],[2.6273,48.8407],[2.6313,48.8425],[2.6344,48.8439],[2.638,48.8454],[2.6382,48.8451],[2.6394,48.8434],[2.6399,48.8432],[2.6411,48.8431],[2.6454,48.8428],[2.6457,48.8426],[2.6481,48.8422],[2.6485,48.842],[2.6486,48.8419],[2.6486,48.8416],[2.6491,48.8388],[2.65,48.8389],[2.6501,48.8381],[2.6512,48.8382],[2.6516,48.8381],[2.6521,48.8377],[2.6523,48.8373],[2.6527,48.8373],[2.6527,48.8372],[2.6529,48.8372],[2.653,48.8373],[2.6532,48.8374],[2.6533,48.8373],[2.6533,48.8371],[2.6536,48.8372],[2.6538,48.8371],[2.6541,48.8368],[2.6547,48.8364],[2.6548,48.8364],[2.6552,48.8362],[2.6556,48.8359],[2.6555,48.8357],[2.6556,48.8356],[2.6557,48.8354],[2.6558,48.8353],[2.6567,48.8342],[2.6569,48.8341],[2.6579,48.8329],[2.6579,48.8324]]]}},"r":"1 programme · 33 logements disponibles","p":[{"n":"Coeur Néa","s":"coeur-nea","k":false,"a":48.84,"o":2.64,"z":false,"u":"lognes/coeur-nea/","l":"4e trimestre 2028","d":"33 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Puiseux-en-France</p>
   <h1>Immobilier neuf à Puiseux-en-France</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 31 logements disponibles à Puiseux-en-France (95380). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 31 logements disponibles à Puiseux-en-France (95380).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>31</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:21%"></s></i><em>5</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>24</em></div><div class="barre"><span>T5+</span><i><s style="width:8%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Puiseux-en-France</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Puiseux-en-France est en zone B1 pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Puiseux-en-France</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3 T4 T5+">
   <h3><a href="le-quartier-du-vertpuits/">Le Quartier du Vertpuits</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Louvres (RER D) · 16 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">31 logements disponibles</span></div>
+  <p class="meta">T3 au T5+ · livraison 3e trim. 2027 · 16 min de Louvres (RER D)</p>
+  <div class="bas"><span class="dispo">31 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Puiseux-en-France : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Puiseux-en-France">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Puiseux-en-France en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>31</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:21%"></s></i><em>5</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>24</em></div><div class="barre"><span>T5+</span><i><s style="width:8%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Puiseux-en-France est en zone B1 pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Puiseux-en-France">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"puiseux-en-france","villes":[{"v":"Puiseux-en-France","s":"puiseux-en-france","cp":"95380","i":"95509","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4817,49.0553],[2.4827,49.0555],[2.48,49.0588],[2.4752,49.0647],[2.4738,49.066],[2.4722,49.0679],[2.4721,49.0682],[2.4721,49.0683],[2.4723,49.07],[2.4724,49.0706],[2.4723,49.071],[2.4723,49.0711],[2.4726,49.0717],[2.4728,49.072],[2.4731,49.0723],[2.4735,49.0726],[2.4741,49.0729],[2.4746,49.0732],[2.4748,49.0734],[2.4749,49.0736],[2.4753,49.0744],[2.4757,49.0749],[2.4762,49.0755],[2.4767,49.0761],[2.4773,49.0766],[2.4777,49.0769],[2.4784,49.0773],[2.4795,49.0781],[2.4798,49.0784],[2.48,49.0789],[2.4803,49.0795],[2.4804,49.0798],[2.4807,49.0803],[2.481,49.0809],[2.4812,49.0815],[2.4814,49.0819],[2.4815,49.0823],[2.4818,49.0826],[2.4822,49.0834],[2.4828,49.0845],[2.483,49.085],[2.4832,49.0859],[2.4835,49.0866],[2.4837,49.0872],[2.4838,49.0875],[2.4839,49.0879],[2.4839,49.0887],[2.4839,49.0889],[2.4841,49.0891],[2.4844,49.0892],[2.4852,49.0892],[2.4859,49.0894],[2.4862,49.0894],[2.4865,49.0894],[2.4868,49.0894],[2.4871,49.0894],[2.4877,49.0894],[2.4884,49.0895],[2.4886,49.0891],[2.4897,49.089],[2.4901,49.0882],[2.4898,49.0875],[2.4896,49.0871],[2.4893,49.0867],[2.4889,49.0864],[2.4869,49.0852],[2.4867,49.0853],[2.485,49.0837],[2.4847,49.0836],[2.4843,49.0825],[2.4858,49.0823],[2.4865,49.0822],[2.4873,49.0821],[2.4864,49.08],[2.4859,49.0788],[2.4857,49.0784],[2.4885,49.0777],[2.4905,49.0772],[2.4915,49.0769],[2.4915,49.0769],[2.4908,49.0737],[2.4953,49.0737],[2.4958,49.074],[2.4962,49.0741],[2.4964,49.074],[2.4974,49.073],[2.499,49.073],[2.499,49.0729],[2.4991,49.0722],[2.499,49.0718],[2.4989,49.0715],[2.4989,49.0712],[2.499,49.0709],[2.4993,49.0691],[2.4996,49.0675],[2.4996,49.0672],[2.4998,49.0671],[2.5012,49.0668],[2.5025,49.0665],[2.5041,49.0661],[2.5054,49.0658],[2.5063,49.0655],[2.5072,49.0653],[2.5071,49.0651],[2.507,49.0647],[2.507,49.0644],[2.5069,49.0636],[2.5069,49.0631],[2.5068,49.0622],[2.5067,49.0613],[2.5066,49.0608],[2.5057,49.0607],[2.5056,49.0597],[2.5056,49.0597],[2.5044,49.0596],[2.5039,49.0595],[2.5039,49.0591],[2.5039,49.0584],[2.5039,49.0582],[2.5042,49.0578],[2.5031,49.0571],[2.5011,49.0559],[2.5003,49.0554],[2.4996,49.0549],[2.4995,49.055],[2.4989,49.0548],[2.499,49.0545],[2.4974,49.0541],[2.4968,49.054],[2.4962,49.054],[2.4956,49.0539],[2.4951,49.0538],[2.4946,49.0538],[2.4938,49.0538],[2.4937,49.0536],[2.4935,49.0532],[2.493,49.0527],[2.4927,49.0524],[2.4925,49.0521],[2.4923,49.0516],[2.4921,49.0512],[2.492,49.0513],[2.4907,49.0516],[2.4902,49.0517],[2.4899,49.0517],[2.489,49.0529],[2.4886,49.0534],[2.4819,49.054],[2.4817,49.0553]]]}},"r":"1 programme · 31 logements disponibles","p":[{"n":"Le Quartier du Vertpuits","s":"le-quartier-du-vertpuits","k":false,"a":49.061,"o":2.5,"z":false,"u":"puiseux-en-france/le-quartier-du-vertpuits/","l":"3e trimestre 2027","d":"31 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

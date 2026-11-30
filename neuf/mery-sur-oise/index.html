@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,58 +354,53 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Méry-sur-Oise</p>
   <h1>Immobilier neuf à Méry-sur-Oise</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 24 logements disponibles à Méry-sur-Oise (95540). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 24 logements disponibles à Méry-sur-Oise (95540).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>24</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:63%"></s></i><em>5</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>8</em></div><div class="barre"><span>T3</span><i><s style="width:88%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:50%"></s></i><em>4</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Méry-sur-Oise</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Méry-sur-Oise est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Méry-sur-Oise</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T2 T3 T5+">
   <h3><a href="residence-madria/">Residence Madria</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Méry-sur-Oise (ligne H) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">24 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="l-ecrin-de-meralie/">L&#39;Écrin de Méralie</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Méry-sur-Oise (ligne H) · 19 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2027 · 10 min de Méry-sur-Oise (ligne H)</p>
+  <div class="bas"><span class="dispo">24 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="l-ecrin-de-meralie/">L&#39;Écrin de Méralie</a></h3>
+  <p class="meta">19 min de Méry-sur-Oise (ligne H)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Méry-sur-Oise : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20M%C3%A9ry-sur-Oise">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Méry-sur-Oise en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>24</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:63%"></s></i><em>5</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>8</em></div><div class="barre"><span>T3</span><i><s style="width:88%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:50%"></s></i><em>4</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Méry-sur-Oise est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20M%C3%A9ry-sur-Oise">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -402,7 +410,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"mery-sur-oise","villes":[{"v":"Méry-sur-Oise","s":"mery-sur-oise","cp":"95540","i":"95394","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2027,49.0649],[2.2028,49.0648],[2.2033,49.0635],[2.2044,49.0625],[2.2045,49.0617],[2.2045,49.0615],[2.204,49.0612],[2.2037,49.061],[2.2027,49.0603],[2.2025,49.0602],[2.2024,49.06],[2.2023,49.0589],[2.2019,49.0585],[2.2017,49.0585],[2.2014,49.0584],[2.201,49.0583],[2.2011,49.0581],[2.2015,49.0578],[2.202,49.0573],[2.2021,49.057],[2.202,49.0567],[2.2018,49.0559],[2.2018,49.0556],[2.2021,49.0552],[2.2013,49.0549],[2.2005,49.0544],[2.199,49.0533],[2.1985,49.0529],[2.1982,49.0526],[2.1978,49.0523],[2.1976,49.0522],[2.1986,49.0516],[2.1983,49.0514],[2.1986,49.0513],[2.1978,49.0512],[2.1969,49.0512],[2.1958,49.0512],[2.1952,49.0509],[2.195,49.0507],[2.1943,49.0502],[2.1937,49.0499],[2.1929,49.0497],[2.1926,49.0495],[2.1922,49.0493],[2.1917,49.049],[2.1911,49.0488],[2.1903,49.0485],[2.1894,49.0482],[2.1881,49.0477],[2.1878,49.0476],[2.1872,49.0474],[2.1868,49.0473],[2.186,49.0469],[2.1857,49.0471],[2.1852,49.0473],[2.1847,49.0471],[2.1836,49.0466],[2.1832,49.0465],[2.183,49.0465],[2.1823,49.0464],[2.1817,49.0465],[2.1813,49.0465],[2.1809,49.0465],[2.1805,49.0465],[2.1796,49.0464],[2.1761,49.0463],[2.1761,49.0461],[2.1745,49.045],[2.1749,49.0445],[2.1747,49.0436],[2.1752,49.0429],[2.1746,49.0427],[2.1742,49.0412],[2.1737,49.0412],[2.1737,49.0407],[2.1736,49.0402],[2.1736,49.0401],[2.1731,49.0389],[2.1737,49.0386],[2.1734,49.0385],[2.1732,49.0383],[2.1724,49.0375],[2.1719,49.0371],[2.1713,49.0366],[2.171,49.0363],[2.1707,49.0361],[2.1704,49.036],[2.1698,49.0355],[2.1695,49.0352],[2.1693,49.0349],[2.1688,49.0341],[2.1687,49.0337],[2.1687,49.0332],[2.1687,49.033],[2.1685,49.0323],[2.1683,49.0317],[2.1682,49.0315],[2.166,49.0324],[2.1654,49.0326],[2.1646,49.0329],[2.164,49.0332],[2.1629,49.0337],[2.1616,49.0342],[2.1608,49.0345],[2.1604,49.0346],[2.1596,49.035],[2.1589,49.0353],[2.1582,49.0355],[2.1574,49.0358],[2.1567,49.036],[2.1565,49.036],[2.156,49.0361],[2.1557,49.0362],[2.1565,49.0366],[2.157,49.037],[2.1616,49.0398],[2.1621,49.04],[2.1631,49.0407],[2.1598,49.0419],[2.1565,49.0431],[2.1563,49.0432],[2.1544,49.0439],[2.1529,49.0445],[2.1521,49.0459],[2.1517,49.0458],[2.1511,49.0469],[2.1508,49.0468],[2.1508,49.047],[2.1503,49.0475],[2.1501,49.0479],[2.1498,49.0485],[2.1495,49.0485],[2.1494,49.0488],[2.1493,49.0498],[2.1502,49.0499],[2.1505,49.0499],[2.1504,49.0499],[2.1516,49.0501],[2.1515,49.0516],[2.1534,49.0519],[2.1526,49.057],[2.1511,49.0612],[2.1508,49.0613],[2.1506,49.0615],[2.1505,49.0616],[2.15,49.0614],[2.1491,49.0613],[2.1486,49.0612],[2.1484,49.0617],[2.1479,49.0616],[2.1476,49.0621],[2.1468,49.062],[2.1462,49.062],[2.1452,49.0621],[2.1453,49.0625],[2.1454,49.0626],[2.1471,49.0637],[2.1475,49.064],[2.1482,49.0644],[2.1488,49.0646],[2.149,49.0648],[2.1492,49.0652],[2.1492,49.0655],[2.1493,49.0657],[2.1485,49.0659],[2.148,49.066],[2.147,49.066],[2.1462,49.066],[2.1445,49.066],[2.1437,49.066],[2.1425,49.066],[2.1419,49.0661],[2.1416,49.0663],[2.1416,49.0665],[2.1418,49.0667],[2.142,49.0668],[2.1427,49.0669],[2.1435,49.067],[2.1446,49.067],[2.1452,49.067],[2.1461,49.067],[2.1472,49.0669],[2.1483,49.0668],[2.1495,49.0667],[2.1503,49.0666],[2.1514,49.0663],[2.1526,49.066],[2.1537,49.0657],[2.1545,49.0655],[2.1565,49.0651],[2.1575,49.0649],[2.1581,49.0647],[2.1586,49.0644],[2.1612,49.0646],[2.1625,49.0647],[2.1635,49.0646],[2.1644,49.0645],[2.1658,49.0643],[2.1672,49.0642],[2.1683,49.0641],[2.1688,49.0642],[2.1694,49.0642],[2.1699,49.0644],[2.1707,49.0648],[2.1733,49.0665],[2.1766,49.0687],[2.1776,49.0693],[2.1783,49.0698],[2.179,49.0701],[2.1796,49.0703],[2.1806,49.0705],[2.1821,49.0708],[2.1846,49.0711],[2.1857,49.0713],[2.1892,49.0722],[2.1894,49.0719],[2.1895,49.0718],[2.1897,49.0716],[2.1901,49.0714],[2.1902,49.0713],[2.1909,49.0707],[2.1911,49.0707],[2.1916,49.0702],[2.1921,49.0698],[2.1929,49.0694],[2.1933,49.0691],[2.1935,49.0689],[2.1946,49.0681],[2.1947,49.0681],[2.1951,49.0677],[2.1952,49.0674],[2.1957,49.0675],[2.1958,49.0675],[2.1965,49.0673],[2.1967,49.0672],[2.1974,49.0665],[2.1981,49.0658],[2.1994,49.0655],[2.1994,49.0654],[2.1996,49.0653],[2.2,49.0649],[2.2001,49.0649],[2.2024,49.065],[2.2027,49.0649]]]}},"r":"1 programme · 24 logements disponibles","p":[{"n":"Residence Madria","s":"residence-madria","k":false,"a":49.064,"o":2.186,"z":false,"u":"mery-sur-oise/residence-madria/","l":"4e trimestre 2027","d":"24 logements disponibles"},{"n":"L'Écrin de Méralie","s":"l-ecrin-de-meralie","k":true,"a":49.052,"o":2.173,"z":true,"u":"mery-sur-oise/l-ecrin-de-meralie/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

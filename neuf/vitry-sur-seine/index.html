@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,79 +354,68 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Vitry-sur-Seine</p>
   <h1>Immobilier neuf à Vitry-sur-Seine</h1>
   <hr class="filet">
-  <p class="chapo">4 programmes de 3 promoteurs et 80 logements disponibles à Vitry-sur-Seine (94400). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">4 programmes neufs, 80 logements disponibles à Vitry-sur-Seine (94400).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>4</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>80</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:68%"></s></i><em>23</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>34</em></div><div class="barre"><span>T4</span><i><s style="width:56%"></s></i><em>19</em></div><div class="barre"><span>T5+</span><i><s style="width:12%"></s></i><em>4</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Vitry-sur-Seine</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Vitry-sur-Seine est en zone A pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Vitry-sur-Seine</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T5+">
   <h3><a href="la-place-ardoines/">La Place Ardoines</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Les Ardoines (RER C) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T5+</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T5+ · déjà livré · 8 min des Ardoines (RER C)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T4">
   <h3><a href="carre-ardoines/">Carre Ardoines</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Les Ardoines (RER C) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T4 · déjà livré · 3 min des Ardoines (RER C)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="jardins-en-seine/">Jardins En Seine</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Vitry-sur-Seine (RER C) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">33 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 4e trim. 2028 · 9 min de Vitry-sur-Seine (RER C)</p>
+  <div class="bas"><span class="dispo">33 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="seine-ciel/">Seine &amp; Ciel</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Vitry-sur-Seine (RER C) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">43 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="signature/">Signature</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Camille Groult (T9) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T5+ · livraison 1er trim. 2029 · 7 min de Vitry-sur-Seine (RER C)</p>
+  <div class="bas"><span class="dispo">43 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="signature/">Signature</a></h3>
+  <p class="meta">6 min de Camille Groult (T9)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Vitry-sur-Seine : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Vitry-sur-Seine">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Vitry-sur-Seine en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>4</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>80</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:68%"></s></i><em>23</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>34</em></div><div class="barre"><span>T4</span><i><s style="width:56%"></s></i><em>19</em></div><div class="barre"><span>T5+</span><i><s style="width:12%"></s></i><em>4</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Vitry-sur-Seine est en zone A pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Vitry-sur-Seine">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -423,7 +425,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"vitry-sur-seine","villes":[{"v":"Vitry-sur-Seine","s":"vitry-sur-seine","cp":"94400","i":"94081","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3712,48.804],[2.3731,48.8048],[2.3757,48.806],[2.3758,48.806],[2.3764,48.8052],[2.3776,48.8036],[2.3781,48.8029],[2.3787,48.8021],[2.3793,48.8014],[2.3794,48.8015],[2.3813,48.8025],[2.3815,48.8026],[2.3821,48.803],[2.3826,48.8033],[2.3829,48.8034],[2.3841,48.8038],[2.3857,48.8043],[2.386,48.8033],[2.386,48.803],[2.3863,48.8019],[2.3865,48.8015],[2.3866,48.801],[2.3867,48.801],[2.3868,48.8005],[2.3869,48.8004],[2.387,48.8004],[2.3883,48.8004],[2.3886,48.8005],[2.3889,48.8003],[2.3891,48.8001],[2.3896,48.8002],[2.39,48.8001],[2.3903,48.7999],[2.3908,48.7998],[2.3917,48.7993],[2.3922,48.7998],[2.3927,48.8004],[2.3931,48.8004],[2.3934,48.8005],[2.3936,48.8006],[2.3938,48.8004],[2.3943,48.8],[2.3946,48.7999],[2.3956,48.8007],[2.396,48.8011],[2.3963,48.8013],[2.3968,48.8019],[2.397,48.8022],[2.3971,48.8023],[2.3974,48.8024],[2.3983,48.8017],[2.3984,48.8018],[2.399,48.8029],[2.3995,48.8037],[2.3996,48.8042],[2.3997,48.8043],[2.4004,48.8045],[2.4007,48.804],[2.4022,48.804],[2.4023,48.8043],[2.404,48.8045],[2.4044,48.8045],[2.405,48.8043],[2.4052,48.8046],[2.4052,48.8048],[2.4051,48.805],[2.4042,48.8081],[2.4075,48.8084],[2.409,48.8085],[2.4089,48.8075],[2.4093,48.8061],[2.41,48.8047],[2.411,48.8037],[2.4156,48.7998],[2.4193,48.797],[2.4207,48.7957],[2.4216,48.7945],[2.4225,48.7927],[2.4228,48.7911],[2.4227,48.7895],[2.422,48.7879],[2.4197,48.7841],[2.4168,48.7799],[2.4147,48.7772],[2.4145,48.777],[2.4127,48.7757],[2.4125,48.7755],[2.4124,48.7752],[2.4119,48.7745],[2.4119,48.7742],[2.4058,48.7739],[2.4058,48.7736],[2.402,48.773],[2.4012,48.774],[2.4003,48.7751],[2.3987,48.7748],[2.3968,48.7745],[2.3969,48.7744],[2.396,48.7742],[2.3942,48.7739],[2.3937,48.7737],[2.3938,48.7737],[2.3923,48.7734],[2.3924,48.773],[2.3924,48.7729],[2.3926,48.7724],[2.3886,48.7719],[2.3883,48.7726],[2.3881,48.7732],[2.3862,48.7727],[2.3836,48.7723],[2.3829,48.7721],[2.3819,48.7718],[2.3809,48.7721],[2.3791,48.7731],[2.3785,48.7726],[2.3779,48.7722],[2.3777,48.7723],[2.3765,48.7715],[2.3769,48.7714],[2.3762,48.7708],[2.3743,48.7718],[2.3738,48.7715],[2.3725,48.7709],[2.3726,48.7708],[2.3716,48.7704],[2.3711,48.77],[2.37,48.7709],[2.3684,48.7721],[2.3678,48.7719],[2.3677,48.774],[2.3675,48.7776],[2.3674,48.7789],[2.3674,48.7794],[2.3706,48.7806],[2.3709,48.7807],[2.37,48.7818],[2.3695,48.7824],[2.3707,48.783],[2.3719,48.7836],[2.3722,48.7838],[2.373,48.7844],[2.3731,48.7845],[2.3745,48.7856],[2.3746,48.7856],[2.3756,48.7861],[2.3768,48.7866],[2.3769,48.7866],[2.3765,48.7872],[2.3753,48.7886],[2.3752,48.7887],[2.3742,48.79],[2.3744,48.79],[2.3748,48.7901],[2.3742,48.7907],[2.3737,48.7914],[2.3738,48.7915],[2.3738,48.7915],[2.3737,48.7917],[2.3726,48.7928],[2.3721,48.7935],[2.3719,48.7942],[2.3708,48.7959],[2.3703,48.7965],[2.3716,48.797],[2.372,48.7972],[2.37,48.7989],[2.3698,48.7992],[2.3709,48.7997],[2.3699,48.8008],[2.3712,48.8015],[2.3717,48.8017],[2.3731,48.8025],[2.3722,48.8032],[2.3715,48.8037],[2.3712,48.804]]]}},"r":"4 programmes · 80 logements disponibles","p":[{"n":"La Place Ardoines","s":"la-place-ardoines","k":false,"a":48.778,"o":2.406,"z":false,"u":"vitry-sur-seine/la-place-ardoines/","l":"Livré","d":"1 logement disponible"},{"n":"Carre Ardoines","s":"carre-ardoines","k":false,"a":48.78,"o":2.408,"z":false,"u":"vitry-sur-seine/carre-ardoines/","l":"Livré","d":"3 logements disponibles"},{"n":"Jardins En Seine","s":"jardins-en-seine","k":false,"a":48.799,"o":2.412,"z":false,"u":"vitry-sur-seine/jardins-en-seine/","l":"4e trimestre 2028","d":"33 logements disponibles"},{"n":"Seine & Ciel","s":"seine-ciel","k":false,"a":48.799,"o":2.41,"z":false,"u":"vitry-sur-seine/seine-ciel/","l":"1er trimestre 2029","d":"43 logements disponibles"},{"n":"Signature","s":"signature","k":true,"a":48.789,"o":2.395,"z":true,"u":"vitry-sur-seine/signature/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,65 +354,58 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Bourg-la-Reine</p>
   <h1>Immobilier neuf à Bourg-la-Reine</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 10 logements disponibles à Bourg-la-Reine (92340). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 25 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 10 logements disponibles à Bourg-la-Reine (92340).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>10</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:50%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>4</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>4</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Bourg-la-Reine</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Bourg-la-Reine est en zone A bis pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Bourg-la-Reine</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="l-avant-garde/">L&#39;avant-garde</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Parc de Sceaux (RER B) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">10 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="a-10-min-du-rer-b/">À 10 min* du RER B</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Bourg-la-Reine (RER B) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="villa-condorcet/">Villa Condorcet</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Bourg-la-Reine (RER B) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T4 · livraison 2e trim. 2028 · 8 min de Parc de Sceaux (RER B)</p>
+  <div class="bas"><span class="dispo">10 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="a-10-min-du-rer-b/">À 10 min* du RER B</a></h3>
+  <p class="meta">4 min de Bourg-la-Reine (RER B)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="villa-condorcet/">Villa Condorcet</a></h3>
+  <p class="meta">4 min de Bourg-la-Reine (RER B)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Bourg-la-Reine : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bourg-la-Reine">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Bourg-la-Reine en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>10</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:50%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>4</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>4</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Bourg-la-Reine est en zone A bis pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bourg-la-Reine">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 25 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -409,7 +415,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"bourg-la-reine","villes":[{"v":"Bourg-la-Reine","s":"bourg-la-reine","cp":"92340","i":"92014","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3199,48.7707],[2.3186,48.771],[2.3124,48.7721],[2.3129,48.7732],[2.3133,48.7744],[2.3134,48.7746],[2.3139,48.7759],[2.3143,48.7768],[2.3137,48.7767],[2.3127,48.7766],[2.3121,48.7765],[2.3111,48.7768],[2.3102,48.777],[2.309,48.7771],[2.3069,48.7775],[2.3074,48.7782],[2.3069,48.7784],[2.3074,48.7794],[2.3075,48.7795],[2.3086,48.7815],[2.3094,48.7829],[2.3093,48.7829],[2.3096,48.7834],[2.31,48.7841],[2.3102,48.7842],[2.3105,48.7849],[2.3097,48.7849],[2.3108,48.7858],[2.311,48.7862],[2.3112,48.7873],[2.3114,48.7875],[2.3116,48.7878],[2.3118,48.7882],[2.312,48.7885],[2.3122,48.7888],[2.3124,48.7893],[2.3141,48.7894],[2.3141,48.7894],[2.3154,48.789],[2.3156,48.7889],[2.3187,48.788],[2.3205,48.7874],[2.3221,48.787],[2.3237,48.7867],[2.3251,48.7863],[2.3247,48.7845],[2.3249,48.7844],[2.3244,48.7833],[2.3248,48.7832],[2.3244,48.7822],[2.3256,48.782],[2.3258,48.7819],[2.3256,48.7814],[2.3248,48.7799],[2.325,48.7799],[2.3246,48.7791],[2.3266,48.7787],[2.3262,48.778],[2.3257,48.7771],[2.3256,48.7771],[2.325,48.7773],[2.3242,48.7764],[2.3237,48.7766],[2.3232,48.7757],[2.323,48.7755],[2.3228,48.7752],[2.3217,48.7736],[2.3213,48.7728],[2.3207,48.7719],[2.3206,48.7714],[2.3202,48.771],[2.3199,48.7707]]]}},"r":"1 programme · 10 logements disponibles","p":[{"n":"L'avant-garde","s":"l-avant-garde","k":false,"a":48.774,"o":2.314,"z":false,"u":"bourg-la-reine/l-avant-garde/","l":"2e trimestre 2028","d":"10 logements disponibles"},{"n":"À 10 min* du RER B","s":"a-10-min-du-rer-b","k":true,"a":48.78,"o":2.317,"z":true,"u":"bourg-la-reine/a-10-min-du-rer-b/","l":"","d":"Grille sur demande"},{"n":"Villa Condorcet","s":"villa-condorcet","k":true,"a":48.78,"o":2.317,"z":true,"u":"bourg-la-reine/villa-condorcet/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

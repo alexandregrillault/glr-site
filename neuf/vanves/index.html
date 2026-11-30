@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,80 +354,67 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Vanves</p>
   <h1>Immobilier neuf à Vanves</h1>
   <hr class="filet">
-  <p class="chapo">6 programmes de 3 promoteurs et 54 logements disponibles à Vanves (92170). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">6 programmes neufs, 54 logements disponibles à Vanves (92170).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>54</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>3</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:11%"></s></i><em>3</em></div><div class="barre"><span>T2</span><i><s style="width:63%"></s></i><em>17</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>27</em></div><div class="barre"><span>T4</span><i><s style="width:22%"></s></i><em>6</em></div><div class="barre"><span>T5+</span><i><s style="width:4%"></s></i><em>1</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2027</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Vanves</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3">
   <h3><a href="30-rue-d-issy/">30 Rue D&#39;Issy</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Corentin Celton (M12) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T3 · déjà livré · 6 min de Corentin Celton (M12)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T2">
   <h3><a href="graphykk/">Graphykk</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Vanves - Malakoff (ligne N) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T2 · déjà livré · 8 min de Vanves - Malakoff (ligne N)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T4">
   <h3><a href="art-chipel/">Art&#39;Chipel</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2026</dd><dt>Transport</dt><dd>Vanves - Malakoff (ligne N) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T4 · livraison 4e trim. 2026 · 6 min de Vanves - Malakoff (ligne N)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="terra-nova/">Terra Nova</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Vanves - Malakoff (ligne N) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">13 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2027 · 7 min de Vanves - Malakoff (ligne N)</p>
+  <div class="bas"><span class="dispo">13 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="alba/">Alba</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Vanves - Malakoff (ligne N) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">6 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 3e trim. 2028 · 6 min de Vanves - Malakoff (ligne N)</p>
+  <div class="bas"><span class="dispo">6 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="nora/">Nora</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Vanves - Malakoff (ligne N) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">30 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2028 · 6 min de Vanves - Malakoff (ligne N)</p>
+  <div class="bas"><span class="dispo">30 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Vanves : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Vanves">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Vanves en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>54</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>3</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:11%"></s></i><em>3</em></div><div class="barre"><span>T2</span><i><s style="width:63%"></s></i><em>17</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>27</em></div><div class="barre"><span>T4</span><i><s style="width:22%"></s></i><em>6</em></div><div class="barre"><span>T5+</span><i><s style="width:4%"></s></i><em>1</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2027</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Vanves">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -424,7 +424,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"vanves","villes":[{"v":"Vanves","s":"vanves","cp":"92170","i":"92075","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3013,48.8251],[2.2992,48.8235],[2.2977,48.8223],[2.2955,48.8203],[2.295,48.82],[2.2947,48.8198],[2.294,48.8194],[2.2934,48.8189],[2.2929,48.8187],[2.292,48.8182],[2.2909,48.8177],[2.2898,48.8172],[2.2891,48.8169],[2.289,48.8169],[2.288,48.8165],[2.286,48.8158],[2.2853,48.8156],[2.2847,48.8155],[2.2826,48.815],[2.2813,48.8148],[2.2782,48.8142],[2.2781,48.8148],[2.278,48.8149],[2.2772,48.8153],[2.2769,48.8153],[2.2761,48.815],[2.2745,48.8146],[2.2736,48.8145],[2.2729,48.8144],[2.2726,48.8144],[2.2729,48.8148],[2.2732,48.8152],[2.2734,48.8154],[2.2743,48.816],[2.275,48.8166],[2.276,48.8173],[2.2761,48.8173],[2.2771,48.8174],[2.2772,48.8175],[2.2782,48.8183],[2.2789,48.8186],[2.2795,48.8188],[2.2803,48.8194],[2.2807,48.8196],[2.2814,48.8201],[2.2819,48.8202],[2.2814,48.8211],[2.282,48.8213],[2.2816,48.8219],[2.2812,48.8226],[2.2811,48.8229],[2.2816,48.8231],[2.2813,48.8233],[2.281,48.8235],[2.2808,48.8244],[2.2808,48.8247],[2.28,48.8252],[2.2808,48.8256],[2.2805,48.8259],[2.2814,48.8264],[2.2823,48.8267],[2.283,48.8271],[2.2832,48.8271],[2.2835,48.8272],[2.2844,48.8275],[2.2846,48.8275],[2.2847,48.8274],[2.2849,48.8275],[2.2858,48.8274],[2.287,48.8275],[2.2879,48.8275],[2.2879,48.8276],[2.2866,48.8284],[2.2867,48.8285],[2.2878,48.8282],[2.2894,48.8283],[2.2902,48.828],[2.2922,48.8271],[2.3002,48.8254],[2.3013,48.8251]]]}},"r":"6 programmes · 54 logements disponibles","p":[{"n":"30 Rue D'Issy","s":"30-rue-d-issy","k":false,"a":48.823,"o":2.282,"z":false,"u":"vanves/30-rue-d-issy/","l":"Livré","d":"1 logement disponible"},{"n":"Graphykk","s":"graphykk","k":false,"a":48.818,"o":2.284,"z":false,"u":"vanves/graphykk/","l":"Livré","d":"1 logement disponible"},{"n":"Art'Chipel","s":"art-chipel","k":false,"a":48.818,"o":2.286,"z":false,"u":"vanves/art-chipel/","l":"4e trimestre 2026","d":"3 logements disponibles"},{"n":"Terra Nova","s":"terra-nova","k":false,"a":48.819,"o":2.285,"z":false,"u":"vanves/terra-nova/","l":"4e trimestre 2027","d":"13 logements disponibles"},{"n":"Alba","s":"alba","k":false,"a":48.817,"o":2.287,"z":false,"u":"vanves/alba/","l":"3e trimestre 2028","d":"6 logements disponibles"},{"n":"Nora","s":"nora","k":false,"a":48.819,"o":2.286,"z":true,"u":"vanves/nora/","l":"4e trimestre 2028","d":"30 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

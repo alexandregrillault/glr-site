@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,93 +354,77 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Arpajon</p>
   <h1>Immobilier neuf à Arpajon</h1>
   <hr class="filet">
-  <p class="chapo">7 programmes de 6 promoteurs et 57 logements disponibles à Arpajon (91290). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">7 programmes neufs, 57 logements disponibles à Arpajon (91290).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>7</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>57</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>6</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:4%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:26%"></s></i><em>7</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>27</em></div><div class="barre"><span>T4</span><i><s style="width:67%"></s></i><em>18</em></div><div class="barre"><span>T5+</span><i><s style="width:15%"></s></i><em>4</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>2028</span><i><s style="width:33%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Arpajon</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Arpajon est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Arpajon</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3">
   <h3><a href="l-ecrin-du-parc/">L’ Ecrin Du Parc</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Arpajon (RER C) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · déjà livré · 8 min de Arpajon (RER C)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="belvedere/">Belvedere</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Arpajon (RER C) · 18 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">14 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · déjà livré · 18 min de Arpajon (RER C)</p>
+  <div class="bas"><span class="dispo">14 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T5+">
   <h3><a href="belvedere-maisons/">Belvedere Maisons</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Arpajon (RER C) · 18 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T5+ · déjà livré · 18 min de Arpajon (RER C)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="place-du-marche/">Place Du Marche</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Arpajon (RER C) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">7 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 1er trim. 2027 · 10 min de Arpajon (RER C)</p>
+  <div class="bas"><span class="dispo">7 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="essen-tiel/">Essen&#39;tiel</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Arpajon (RER C) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">16 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 4e trim. 2027 · 17 min de Arpajon (RER C)</p>
+  <div class="bas"><span class="dispo">16 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3">
   <h3><a href="biosphere/">Biosphere</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e semestre 2027</dd><dt>Transport</dt><dd>Arpajon (RER C) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">7 logements disponibles</span></div>
+  <p class="meta">T3 · livraison 2e semestre 2027 · 17 min de Arpajon (RER C)</p>
+  <div class="bas"><span class="dispo">7 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T4">
   <h3><a href="gaia/">GAIA</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Arpajon (RER C) · 15 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">8 logements disponibles</span></div>
+  <p class="meta">T4 · livraison 4e trim. 2028 · 15 min de Arpajon (RER C)</p>
+  <div class="bas"><span class="dispo">8 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Arpajon : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Arpajon">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Arpajon en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>7</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>57</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:4%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:26%"></s></i><em>7</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>27</em></div><div class="barre"><span>T4</span><i><s style="width:67%"></s></i><em>18</em></div><div class="barre"><span>T5+</span><i><s style="width:15%"></s></i><em>4</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>2028</span><i><s style="width:33%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Arpajon est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Arpajon">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -437,7 +434,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"arpajon","villes":[{"v":"Arpajon","s":"arpajon","cp":"91290","i":"91021","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2415,48.5785],[2.2412,48.5783],[2.241,48.578],[2.2403,48.5752],[2.2381,48.5761],[2.2384,48.5765],[2.2385,48.5765],[2.2388,48.5767],[2.2395,48.5773],[2.2404,48.5778],[2.241,48.5785],[2.2406,48.5789],[2.2393,48.58],[2.2401,48.5804],[2.24,48.581],[2.239,48.5805],[2.2389,48.5806],[2.2388,48.5812],[2.2385,48.583],[2.2385,48.5831],[2.2376,48.5838],[2.2375,48.584],[2.2378,48.5841],[2.2376,48.5845],[2.237,48.5863],[2.237,48.5865],[2.2359,48.5866],[2.2346,48.5864],[2.2342,48.5863],[2.2342,48.5866],[2.2345,48.5872],[2.2348,48.5876],[2.2352,48.5882],[2.2356,48.5886],[2.2352,48.589],[2.2349,48.5889],[2.2344,48.5895],[2.2347,48.5897],[2.2351,48.59],[2.2354,48.5902],[2.2356,48.5902],[2.2359,48.5902],[2.2362,48.5903],[2.2366,48.5904],[2.2369,48.5904],[2.2374,48.5905],[2.2378,48.5907],[2.2381,48.5908],[2.2388,48.5907],[2.239,48.5907],[2.2398,48.5909],[2.2397,48.5911],[2.2393,48.5911],[2.2385,48.5912],[2.2383,48.5912],[2.2378,48.5927],[2.2376,48.5937],[2.2374,48.5947],[2.2372,48.5954],[2.2371,48.5959],[2.2368,48.5966],[2.2365,48.5969],[2.2364,48.5971],[2.2362,48.5973],[2.2353,48.5978],[2.2345,48.5982],[2.2352,48.5985],[2.2361,48.5991],[2.2362,48.5992],[2.2369,48.5996],[2.238,48.5999],[2.239,48.5997],[2.2391,48.5999],[2.2395,48.6001],[2.2403,48.6008],[2.2405,48.6009],[2.2403,48.601],[2.2403,48.6013],[2.2402,48.6017],[2.2401,48.602],[2.2399,48.6026],[2.2399,48.6027],[2.2409,48.6028],[2.2409,48.6034],[2.2426,48.6037],[2.2432,48.603],[2.2436,48.6028],[2.2441,48.602],[2.2445,48.6017],[2.2448,48.6014],[2.2455,48.6015],[2.2455,48.6013],[2.2457,48.6008],[2.246,48.6004],[2.2461,48.6002],[2.2461,48.6001],[2.2462,48.5999],[2.246,48.5996],[2.2453,48.5986],[2.2454,48.5985],[2.2458,48.5976],[2.2459,48.5971],[2.2478,48.5971],[2.2492,48.5965],[2.2496,48.5964],[2.2492,48.596],[2.25,48.5957],[2.2505,48.5954],[2.2506,48.5952],[2.2519,48.5942],[2.2508,48.5938],[2.2502,48.5936],[2.2505,48.5929],[2.2504,48.5928],[2.2505,48.5923],[2.251,48.5915],[2.2518,48.5917],[2.2527,48.5919],[2.2527,48.5915],[2.2529,48.5912],[2.2533,48.5905],[2.254,48.5906],[2.2542,48.5907],[2.2575,48.5914],[2.2577,48.5915],[2.2579,48.5911],[2.2579,48.5912],[2.2583,48.5906],[2.2582,48.5904],[2.2578,48.5902],[2.2573,48.5898],[2.2572,48.5897],[2.2572,48.5896],[2.2574,48.5892],[2.2576,48.5891],[2.257,48.5891],[2.2558,48.589],[2.2555,48.589],[2.255,48.589],[2.2548,48.5891],[2.2553,48.5881],[2.2548,48.5879],[2.2545,48.5878],[2.2541,48.5877],[2.2533,48.5877],[2.2525,48.5875],[2.2522,48.5875],[2.2518,48.5874],[2.2521,48.5871],[2.2525,48.5866],[2.2528,48.5863],[2.2518,48.5859],[2.2519,48.5857],[2.2512,48.5855],[2.2506,48.5853],[2.2497,48.5852],[2.2488,48.585],[2.2489,48.5844],[2.2489,48.5837],[2.249,48.5828],[2.2489,48.5821],[2.2489,48.5817],[2.2485,48.5815],[2.248,48.5812],[2.2476,48.581],[2.2469,48.5808],[2.2457,48.5803],[2.2443,48.5799],[2.2426,48.5793],[2.2425,48.5793],[2.2421,48.5789],[2.2419,48.5788],[2.2415,48.5785]]]}},"r":"7 programmes · 57 logements disponibles","p":[{"n":"L’ Ecrin Du Parc","s":"l-ecrin-du-parc","k":false,"a":48.59,"o":2.247,"z":false,"u":"arpajon/l-ecrin-du-parc/","l":"Livré","d":"2 logements disponibles"},{"n":"Belvedere","s":"belvedere","k":false,"a":48.599,"o":2.239,"z":false,"u":"arpajon/belvedere/","l":"Livré","d":"14 logements disponibles"},{"n":"Belvedere Maisons","s":"belvedere-maisons","k":false,"a":48.599,"o":2.239,"z":false,"u":"arpajon/belvedere-maisons/","l":"Livré","d":"3 logements disponibles"},{"n":"Place Du Marche","s":"place-du-marche","k":false,"a":48.589,"o":2.251,"z":false,"u":"arpajon/place-du-marche/","l":"1er trimestre 2027","d":"7 logements disponibles"},{"n":"Essen'tiel","s":"essen-tiel","k":false,"a":48.598,"o":2.241,"z":false,"u":"arpajon/essen-tiel/","l":"4e trimestre 2027","d":"16 logements disponibles"},{"n":"Biosphere","s":"biosphere","k":false,"a":48.598,"o":2.24,"z":false,"u":"arpajon/biosphere/","l":"2e semestre 2027","d":"7 logements disponibles"},{"n":"GAIA","s":"gaia","k":false,"a":48.597,"o":2.239,"z":false,"u":"arpajon/gaia/","l":"4e trimestre 2028","d":"8 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

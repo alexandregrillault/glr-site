@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,86 +354,72 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Villeneuve-Saint-Georges</p>
   <h1>Immobilier neuf à Villeneuve-Saint-Georges</h1>
   <hr class="filet">
-  <p class="chapo">6 programmes de 3 promoteurs et 27 logements disponibles à Villeneuve-Saint-Georges (94190). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">6 programmes neufs, 27 logements disponibles à Villeneuve-Saint-Georges (94190).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>27</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>15</em></div><div class="barre"><span>T3</span><i><s style="width:47%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:33%"></s></i><em>5</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:50%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Villeneuve-Saint-Georges</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Villeneuve-Saint-Georges est en zone A pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Villeneuve-Saint-Georges</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2">
   <h3><a href="les-jardins-saint-georges/">Les Jardins Saint-georges</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Villeneuve Triage (RER D) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T2 · 10 min de Villeneuve Triage (RER D)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T3">
   <h3><a href="village-en-seine-villeneuve-saint-georges/">Village en seine - Villeneuve-Saint-Georges</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Christophe Colomb (T9) · 13 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T3 · déjà livré · 13 min de Christophe Colomb (T9)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2">
   <h3><a href="villaneo-4/">Villaneo 4</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Villeneuve-Saint-Georges (RER D) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T2 · déjà livré · 10 min de Villeneuve-Saint-Georges (RER D)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T2 T4">
   <h3><a href="seinographic/">Seinographic</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Villeneuve Triage (RER D) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 1er trim. 2027 · 6 min de Villeneuve Triage (RER D)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2">
   <h3><a href="villa-guynemer/">Villa Guynemer</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2027</dd><dt>Transport</dt><dd>Villeneuve Triage (RER D) · 12 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T2 · livraison 2e trim. 2027 · 12 min de Villeneuve Triage (RER D)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="villa-nova/">Villa Nova</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Villeneuve Triage (RER D) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">20 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 3e trim. 2028 · 10 min de Villeneuve Triage (RER D)</p>
+  <div class="bas"><span class="dispo">20 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Villeneuve-Saint-Georges : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Villeneuve-Saint-Georges">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Villeneuve-Saint-Georges en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>27</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>15</em></div><div class="barre"><span>T3</span><i><s style="width:47%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:33%"></s></i><em>5</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:50%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Villeneuve-Saint-Georges est en zone A pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Villeneuve-Saint-Georges">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -430,7 +429,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"villeneuve-saint-georges","villes":[{"v":"Villeneuve-Saint-Georges","s":"villeneuve-saint-georges","cp":"94190","i":"94078","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.443,48.7206],[2.4425,48.7212],[2.4424,48.7214],[2.4424,48.7217],[2.4428,48.7222],[2.443,48.7224],[2.4434,48.7228],[2.4436,48.7244],[2.4429,48.7242],[2.4419,48.7239],[2.4407,48.7242],[2.4397,48.7253],[2.4413,48.7259],[2.4425,48.7265],[2.4428,48.7266],[2.4432,48.7269],[2.4435,48.7272],[2.4437,48.7275],[2.4441,48.7282],[2.4443,48.7288],[2.4446,48.7297],[2.4447,48.7304],[2.4448,48.731],[2.4449,48.7317],[2.4449,48.7324],[2.4449,48.733],[2.4449,48.7338],[2.4448,48.7343],[2.4448,48.7351],[2.4447,48.7358],[2.4445,48.7363],[2.4443,48.7367],[2.444,48.7373],[2.4437,48.7376],[2.4435,48.7379],[2.4431,48.7383],[2.4424,48.7389],[2.442,48.7392],[2.4414,48.7397],[2.4411,48.74],[2.4408,48.7402],[2.4403,48.7406],[2.4394,48.7416],[2.4392,48.7419],[2.4385,48.7427],[2.4384,48.743],[2.4375,48.7441],[2.4368,48.7449],[2.4366,48.7451],[2.4361,48.7457],[2.4357,48.746],[2.4351,48.7466],[2.4345,48.747],[2.4337,48.7475],[2.4328,48.7481],[2.4319,48.7486],[2.4302,48.7495],[2.4292,48.7501],[2.4286,48.7503],[2.4281,48.7506],[2.4275,48.7509],[2.4284,48.7514],[2.4285,48.7515],[2.4284,48.7519],[2.4286,48.7526],[2.4285,48.7527],[2.4284,48.753],[2.4278,48.7535],[2.4277,48.7536],[2.4275,48.7544],[2.4273,48.7546],[2.4272,48.7549],[2.4269,48.7553],[2.4263,48.7558],[2.426,48.7562],[2.4258,48.7565],[2.4257,48.7567],[2.4257,48.7571],[2.4285,48.7581],[2.4274,48.7597],[2.4266,48.7605],[2.4342,48.7634],[2.4369,48.7624],[2.4414,48.7612],[2.4423,48.7618],[2.4425,48.7619],[2.4444,48.7628],[2.4447,48.763],[2.4471,48.7621],[2.447,48.762],[2.4471,48.7619],[2.4473,48.7618],[2.4479,48.7616],[2.4482,48.7613],[2.4485,48.7609],[2.4491,48.7611],[2.4496,48.7605],[2.4499,48.7603],[2.4502,48.7599],[2.4504,48.7597],[2.4506,48.7595],[2.4509,48.759],[2.4512,48.7587],[2.4515,48.7583],[2.4518,48.758],[2.4519,48.7578],[2.4523,48.7573],[2.4534,48.7555],[2.4535,48.7551],[2.4536,48.7546],[2.4539,48.7538],[2.4543,48.7527],[2.4544,48.7526],[2.4545,48.7523],[2.4543,48.752],[2.4538,48.7519],[2.4538,48.7519],[2.4537,48.7509],[2.4536,48.7505],[2.4536,48.7505],[2.4533,48.7492],[2.4533,48.7491],[2.4569,48.7484],[2.4588,48.7481],[2.4602,48.748],[2.4607,48.7479],[2.462,48.7473],[2.4616,48.7469],[2.4609,48.7463],[2.4607,48.746],[2.4594,48.7446],[2.4594,48.7444],[2.4593,48.7439],[2.4591,48.7434],[2.459,48.7431],[2.4586,48.7426],[2.4581,48.742],[2.4577,48.7414],[2.4575,48.7411],[2.4573,48.7408],[2.4571,48.7401],[2.4573,48.7401],[2.4577,48.74],[2.4582,48.7398],[2.4587,48.7394],[2.4603,48.7387],[2.4605,48.7385],[2.4611,48.7381],[2.4612,48.738],[2.4623,48.7375],[2.4626,48.738],[2.4632,48.7388],[2.4636,48.7394],[2.464,48.7402],[2.4641,48.7406],[2.4644,48.7409],[2.4646,48.7412],[2.465,48.7415],[2.4653,48.7418],[2.4658,48.7419],[2.466,48.7417],[2.4673,48.7404],[2.4682,48.7396],[2.4685,48.7397],[2.4706,48.7379],[2.4719,48.7386],[2.4719,48.7385],[2.4719,48.7361],[2.4723,48.7349],[2.4728,48.7339],[2.4729,48.7335],[2.4728,48.7331],[2.4725,48.7326],[2.4723,48.7322],[2.4723,48.7318],[2.4723,48.7314],[2.4725,48.7311],[2.4728,48.7309],[2.4728,48.7299],[2.4728,48.7294],[2.4728,48.7276],[2.4728,48.7275],[2.4719,48.7276],[2.4716,48.7275],[2.4714,48.7275],[2.4708,48.7272],[2.4705,48.7271],[2.47,48.727],[2.4695,48.7269],[2.4683,48.7266],[2.4679,48.7266],[2.4676,48.7267],[2.4677,48.7282],[2.4668,48.7296],[2.4666,48.7296],[2.4658,48.7295],[2.4657,48.7295],[2.4655,48.729],[2.4653,48.7288],[2.465,48.7285],[2.4649,48.7283],[2.4649,48.7281],[2.4649,48.7272],[2.4633,48.7269],[2.4628,48.7263],[2.4616,48.7262],[2.4612,48.7261],[2.4603,48.726],[2.4602,48.7252],[2.4599,48.7238],[2.4578,48.724],[2.4564,48.724],[2.4561,48.7241],[2.4542,48.7247],[2.4534,48.7235],[2.4529,48.7236],[2.4525,48.7237],[2.4518,48.7231],[2.4527,48.7228],[2.453,48.7226],[2.4542,48.7224],[2.4553,48.7222],[2.4562,48.7221],[2.4563,48.7221],[2.4566,48.722],[2.4565,48.7217],[2.4562,48.7212],[2.4555,48.7214],[2.4546,48.7216],[2.4544,48.7213],[2.4543,48.7213],[2.4541,48.7208],[2.4544,48.7208],[2.4542,48.7205],[2.453,48.7206],[2.4525,48.7207],[2.4521,48.7208],[2.4525,48.7213],[2.4515,48.7218],[2.4514,48.7217],[2.4512,48.7217],[2.4506,48.7213],[2.4493,48.7225],[2.4485,48.7232],[2.4481,48.7231],[2.4482,48.7228],[2.4482,48.7223],[2.4483,48.7222],[2.4485,48.722],[2.4485,48.7218],[2.4484,48.7217],[2.4479,48.7208],[2.4478,48.7201],[2.448,48.7197],[2.4481,48.7193],[2.4483,48.719],[2.4484,48.7188],[2.4485,48.7186],[2.4485,48.7184],[2.4481,48.7178],[2.4483,48.7176],[2.4486,48.7175],[2.4494,48.7172],[2.4495,48.7171],[2.4495,48.7168],[2.4495,48.7167],[2.4496,48.7166],[2.4502,48.7163],[2.4506,48.716],[2.4506,48.7159],[2.4506,48.7158],[2.4504,48.7157],[2.4502,48.7155],[2.4502,48.7153],[2.4503,48.7152],[2.4508,48.715],[2.4511,48.7149],[2.451,48.7144],[2.4505,48.7145],[2.4493,48.7147],[2.4488,48.7148],[2.4484,48.7151],[2.4475,48.7158],[2.4463,48.7168],[2.4451,48.7182],[2.4445,48.719],[2.4441,48.7195],[2.4434,48.7207],[2.443,48.7206]]]}},"r":"6 programmes · 27 logements disponibles","p":[{"n":"Village en seine - Villeneuve-Saint-Georges","s":"village-en-seine-villeneuve-saint-georges","k":false,"a":48.753,"o":2.431,"z":false,"u":"villeneuve-saint-georges/village-en-seine-villeneuve-saint-georges/","l":"Livré","d":"2 logements disponibles"},{"n":"Villaneo 4","s":"villaneo-4","k":false,"a":48.724,"o":2.445,"z":false,"u":"villeneuve-saint-georges/villaneo-4/","l":"Livré","d":"1 logement disponible"},{"n":"Seinographic","s":"seinographic","k":false,"a":48.748,"o":2.436,"z":false,"u":"villeneuve-saint-georges/seinographic/","l":"1er trimestre 2027","d":"2 logements disponibles"},{"n":"Villa Guynemer","s":"villa-guynemer","k":false,"a":48.751,"o":2.447,"z":false,"u":"villeneuve-saint-georges/villa-guynemer/","l":"2e trimestre 2027","d":"1 logement disponible"},{"n":"Villa Nova","s":"villa-nova","k":false,"a":48.744,"o":2.449,"z":false,"u":"villeneuve-saint-georges/villa-nova/","l":"3e trimestre 2028","d":"20 logements disponibles"},{"n":"Les Jardins Saint-georges","s":"les-jardins-saint-georges","k":false,"a":48.751,"o":2.434,"z":false,"u":"villeneuve-saint-georges/les-jardins-saint-georges/","l":"","d":"1 logement disponible"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

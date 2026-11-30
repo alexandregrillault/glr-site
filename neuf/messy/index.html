@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,45 +354,42 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Messy</p>
   <h1>Immobilier neuf à Messy</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 1 logements disponibles à Messy (77410). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 1 logement disponible à Messy (77410).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>1</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Messy</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   
   <div class="liste">
 <article class="prog" data-typos="T3">
   <h3><a href="le-domaine-des-templiers/">Le Domaine Des Templiers</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T3 · livraison 3e trim. 2027</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Messy : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Messy">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Messy en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>1</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Messy">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -389,7 +399,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"messy","villes":[{"v":"Messy","s":"messy","cp":"77410","i":"77292","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.6721,48.9765],[2.6729,48.9768],[2.6732,48.977],[2.6735,48.9772],[2.674,48.9775],[2.6742,48.9776],[2.6744,48.9776],[2.6747,48.9776],[2.6752,48.9775],[2.6759,48.9772],[2.6768,48.9768],[2.6774,48.9765],[2.6783,48.976],[2.6802,48.9766],[2.6841,48.9777],[2.687,48.9785],[2.688,48.9789],[2.6897,48.9793],[2.6921,48.98],[2.6931,48.9803],[2.694,48.9804],[2.6965,48.9806],[2.6966,48.9793],[2.6966,48.9787],[2.6967,48.9782],[2.7014,48.9783],[2.7041,48.9785],[2.7041,48.978],[2.7061,48.978],[2.707,48.978],[2.7097,48.9781],[2.7106,48.9781],[2.7126,48.9781],[2.7135,48.9781],[2.7159,48.9782],[2.7169,48.9782],[2.7184,48.9782],[2.7193,48.9783],[2.7219,48.9783],[2.7228,48.9783],[2.7244,48.9784],[2.7276,48.9784],[2.7301,48.9784],[2.7316,48.9784],[2.7311,48.9764],[2.7317,48.9762],[2.7323,48.9761],[2.7338,48.9758],[2.7326,48.9729],[2.7361,48.9723],[2.734,48.9707],[2.7338,48.9707],[2.7321,48.9695],[2.7333,48.9689],[2.7329,48.9685],[2.7325,48.9684],[2.7324,48.9682],[2.7288,48.9652],[2.7253,48.9621],[2.7242,48.9611],[2.7234,48.9603],[2.7231,48.9602],[2.7221,48.9599],[2.7206,48.9594],[2.72,48.9591],[2.719,48.9587],[2.7185,48.9584],[2.718,48.958],[2.7172,48.9573],[2.7161,48.9566],[2.715,48.9559],[2.7135,48.9553],[2.7123,48.9548],[2.7113,48.9545],[2.7104,48.9543],[2.7091,48.9539],[2.7077,48.9539],[2.7074,48.9537],[2.707,48.9537],[2.705,48.9536],[2.7039,48.9536],[2.7022,48.9537],[2.7012,48.9537],[2.7006,48.9539],[2.7,48.9541],[2.6956,48.9551],[2.6951,48.9545],[2.6923,48.9553],[2.692,48.9552],[2.6907,48.9556],[2.6902,48.956],[2.6889,48.9562],[2.687,48.9524],[2.6873,48.9523],[2.6871,48.952],[2.6834,48.9525],[2.6829,48.9525],[2.6823,48.9525],[2.6823,48.9522],[2.6815,48.9522],[2.6812,48.9522],[2.6804,48.9522],[2.68,48.9522],[2.6793,48.9522],[2.6788,48.9522],[2.6781,48.9524],[2.6775,48.9526],[2.6769,48.9529],[2.6765,48.9532],[2.6764,48.9533],[2.6763,48.9536],[2.6762,48.9537],[2.676,48.9541],[2.6758,48.9545],[2.6755,48.9544],[2.6753,48.9543],[2.675,48.9544],[2.6749,48.9544],[2.6747,48.9545],[2.6748,48.9546],[2.675,48.9547],[2.675,48.9549],[2.6748,48.9549],[2.6749,48.9551],[2.6748,48.9552],[2.675,48.9553],[2.6752,48.9556],[2.6751,48.9557],[2.6753,48.956],[2.6753,48.9563],[2.6752,48.9564],[2.6751,48.9567],[2.6748,48.9567],[2.6746,48.9567],[2.6746,48.9567],[2.6746,48.9569],[2.6746,48.9574],[2.6746,48.9579],[2.6747,48.958],[2.6746,48.9582],[2.6746,48.9584],[2.6745,48.9585],[2.6746,48.9588],[2.6745,48.9589],[2.6746,48.959],[2.6745,48.9593],[2.6744,48.9595],[2.6743,48.9596],[2.6744,48.9598],[2.6742,48.9602],[2.6742,48.9606],[2.6742,48.961],[2.6744,48.9612],[2.6746,48.9613],[2.6746,48.9615],[2.6748,48.9615],[2.6749,48.9616],[2.675,48.9617],[2.6752,48.9618],[2.6755,48.9618],[2.6756,48.9617],[2.6758,48.9617],[2.676,48.9619],[2.6762,48.962],[2.6763,48.9622],[2.6765,48.9621],[2.6766,48.9622],[2.6768,48.9624],[2.677,48.9624],[2.6771,48.9626],[2.6772,48.9628],[2.6771,48.9628],[2.6772,48.963],[2.677,48.9631],[2.6772,48.9632],[2.6771,48.9634],[2.6773,48.9634],[2.6773,48.9635],[2.6776,48.9637],[2.6776,48.964],[2.6774,48.9641],[2.6773,48.9642],[2.6774,48.9643],[2.6771,48.9647],[2.6771,48.9648],[2.6769,48.9649],[2.6771,48.965],[2.6776,48.9654],[2.6778,48.9656],[2.6777,48.9658],[2.6774,48.9657],[2.677,48.9655],[2.6768,48.9653],[2.6766,48.9654],[2.6763,48.9656],[2.6761,48.9658],[2.6759,48.9659],[2.6758,48.9662],[2.6754,48.9664],[2.6754,48.9666],[2.6751,48.9668],[2.6751,48.9669],[2.6755,48.9671],[2.6756,48.9677],[2.6759,48.968],[2.6762,48.9679],[2.6765,48.9682],[2.6767,48.9684],[2.6769,48.9683],[2.6772,48.9683],[2.6774,48.9685],[2.6777,48.9686],[2.678,48.9689],[2.678,48.9691],[2.6779,48.9693],[2.6777,48.9693],[2.6774,48.9694],[2.6776,48.9695],[2.6775,48.9697],[2.6773,48.9697],[2.6773,48.9698],[2.677,48.9698],[2.677,48.9699],[2.6768,48.9701],[2.6768,48.9703],[2.6766,48.9703],[2.6763,48.9703],[2.6762,48.9704],[2.6759,48.9704],[2.6754,48.9705],[2.6752,48.9705],[2.6751,48.9705],[2.6749,48.9706],[2.6748,48.9706],[2.6746,48.9708],[2.6742,48.9708],[2.6741,48.9707],[2.6739,48.9704],[2.6738,48.9705],[2.6736,48.9706],[2.6734,48.9707],[2.6733,48.9709],[2.6733,48.9711],[2.6733,48.9713],[2.6734,48.9717],[2.6733,48.9719],[2.6733,48.9721],[2.6731,48.9729],[2.6732,48.973],[2.6748,48.9731],[2.6752,48.9732],[2.675,48.9734],[2.6758,48.9734],[2.676,48.9737],[2.6759,48.9737],[2.6756,48.9738],[2.6755,48.9741],[2.6751,48.9742],[2.6748,48.9744],[2.6745,48.9744],[2.6743,48.9744],[2.674,48.9749],[2.6736,48.9752],[2.6736,48.9754],[2.6735,48.9756],[2.6734,48.9757],[2.6729,48.9759],[2.6727,48.9759],[2.6725,48.9762],[2.6721,48.9765]]]}},"r":"1 programme · 1 logements disponibles","p":[{"n":"Le Domaine Des Templiers","s":"le-domaine-des-templiers","k":false,"a":48.968,"o":2.704,"z":false,"u":"messy/le-domaine-des-templiers/","l":"3e trimestre 2027","d":"1 logement disponible"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Domont</p>
   <h1>Immobilier neuf à Domont</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 3 logements disponibles à Domont (95330). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 3 logements disponibles à Domont (95330).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>3</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Domont</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Domont est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Domont</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3">
   <h3><a href="le-clos-longpre/">Le Clos Longpre</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Domont (ligne H) · 13 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 1er trim. 2027 · 13 min de Domont (ligne H)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Domont : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Domont">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Domont en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>3</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Domont est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Domont">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"domont","villes":[{"v":"Domont","s":"domont","cp":"95330","i":"95199","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2957,49.0272],[2.2965,49.0276],[2.2969,49.0278],[2.297,49.0279],[2.2973,49.0285],[2.2973,49.0286],[2.2964,49.0291],[2.2956,49.0295],[2.2946,49.03],[2.2937,49.0304],[2.2942,49.0309],[2.2949,49.0314],[2.295,49.0315],[2.2951,49.0317],[2.2953,49.0319],[2.2956,49.032],[2.2958,49.0321],[2.2973,49.0324],[2.2982,49.0331],[2.2984,49.0341],[2.2992,49.0351],[2.2994,49.035],[2.301,49.0341],[2.3011,49.0342],[2.3011,49.0343],[2.3012,49.0347],[2.3013,49.0352],[2.3015,49.0363],[2.3015,49.0366],[2.3015,49.0368],[2.3022,49.0369],[2.3029,49.037],[2.3043,49.0371],[2.3057,49.0372],[2.3061,49.0382],[2.3069,49.0388],[2.3073,49.0385],[2.3076,49.0383],[2.3084,49.0386],[2.3088,49.0389],[2.3092,49.0392],[2.3101,49.0399],[2.3103,49.04],[2.3109,49.0391],[2.3113,49.0385],[2.3119,49.0379],[2.3123,49.0374],[2.3125,49.0376],[2.3152,49.0393],[2.317,49.0405],[2.3177,49.0408],[2.3184,49.041],[2.319,49.0412],[2.3194,49.0415],[2.3202,49.0421],[2.3211,49.0429],[2.3213,49.043],[2.3218,49.0435],[2.3221,49.0437],[2.3228,49.044],[2.3231,49.0441],[2.3244,49.0446],[2.3248,49.0441],[2.3275,49.045],[2.3277,49.0447],[2.3291,49.0453],[2.3304,49.0465],[2.3308,49.0467],[2.3309,49.0468],[2.3314,49.0472],[2.3349,49.0452],[2.3342,49.0448],[2.3349,49.0444],[2.335,49.0445],[2.3355,49.0448],[2.3358,49.0449],[2.3372,49.0458],[2.3372,49.0455],[2.3373,49.0451],[2.3375,49.0449],[2.3382,49.0432],[2.3385,49.0426],[2.3387,49.0422],[2.3393,49.0408],[2.3398,49.0396],[2.3402,49.0384],[2.3409,49.0368],[2.3411,49.0363],[2.3413,49.0358],[2.3416,49.035],[2.342,49.034],[2.342,49.0339],[2.3426,49.034],[2.3433,49.0341],[2.3446,49.0337],[2.3447,49.0337],[2.3451,49.0337],[2.3459,49.0339],[2.3457,49.0329],[2.3462,49.0327],[2.3464,49.0326],[2.3467,49.0333],[2.3482,49.0327],[2.3492,49.0321],[2.3497,49.0318],[2.3504,49.0314],[2.3507,49.0312],[2.3517,49.0306],[2.3523,49.0301],[2.3528,49.0297],[2.3531,49.0294],[2.3532,49.0292],[2.3537,49.0282],[2.3537,49.0282],[2.3549,49.0268],[2.3547,49.0266],[2.3532,49.0261],[2.3527,49.0259],[2.3517,49.0257],[2.3507,49.0254],[2.3505,49.0254],[2.3503,49.0254],[2.3498,49.0253],[2.3487,49.025],[2.346,49.0243],[2.3462,49.024],[2.3459,49.0239],[2.3454,49.0237],[2.3453,49.0235],[2.3448,49.0235],[2.3444,49.0234],[2.3441,49.0233],[2.3439,49.0234],[2.343,49.0234],[2.3425,49.0234],[2.342,49.0233],[2.3413,49.0231],[2.3408,49.0229],[2.3405,49.0229],[2.3402,49.0228],[2.3394,49.0228],[2.3384,49.0226],[2.3379,49.0226],[2.3368,49.0226],[2.3364,49.0226],[2.3362,49.0226],[2.3353,49.0226],[2.3349,49.0226],[2.3345,49.0225],[2.3339,49.022],[2.3337,49.022],[2.3325,49.0218],[2.3316,49.0222],[2.3315,49.0222],[2.3301,49.0214],[2.3294,49.0216],[2.3291,49.0213],[2.3289,49.0213],[2.3281,49.0209],[2.3277,49.0207],[2.3275,49.0206],[2.3271,49.0202],[2.3262,49.0193],[2.3259,49.0191],[2.3255,49.0193],[2.3238,49.0202],[2.3235,49.0193],[2.3231,49.0184],[2.3227,49.018],[2.3224,49.0178],[2.3219,49.0173],[2.3217,49.017],[2.3214,49.0168],[2.3205,49.0164],[2.3201,49.0163],[2.3206,49.0156],[2.321,49.0147],[2.3214,49.014],[2.3213,49.0139],[2.3214,49.0137],[2.3214,49.0133],[2.3213,49.0128],[2.3217,49.0129],[2.3221,49.0123],[2.3219,49.0106],[2.3202,49.0108],[2.3201,49.011],[2.3197,49.0112],[2.3191,49.0115],[2.3187,49.0118],[2.3158,49.0111],[2.3158,49.0113],[2.3156,49.0121],[2.3156,49.0128],[2.3155,49.0131],[2.3154,49.0136],[2.3155,49.0138],[2.3151,49.0141],[2.3149,49.0143],[2.3145,49.0146],[2.3144,49.0147],[2.3141,49.0148],[2.3134,49.0148],[2.3127,49.0148],[2.3127,49.0157],[2.3127,49.0158],[2.3128,49.0162],[2.3131,49.0166],[2.3128,49.0166],[2.3116,49.0172],[2.3113,49.0174],[2.3102,49.0179],[2.3093,49.0183],[2.3085,49.0187],[2.3082,49.0189],[2.307,49.0194],[2.3056,49.0201],[2.3045,49.0206],[2.3041,49.0208],[2.3042,49.0228],[2.3051,49.0231],[2.305,49.0231],[2.3059,49.0234],[2.3058,49.0235],[2.3057,49.0237],[2.3057,49.0238],[2.3051,49.0239],[2.3045,49.024],[2.3039,49.024],[2.3026,49.0241],[2.3026,49.024],[2.3015,49.0241],[2.3001,49.0248],[2.2995,49.0251],[2.2957,49.0272]]]}},"r":"1 programme · 3 logements disponibles","p":[{"n":"Le Clos Longpre","s":"le-clos-longpre","k":false,"a":49.026,"o":2.329,"z":false,"u":"domont/le-clos-longpre/","l":"1er trimestre 2027","d":"3 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

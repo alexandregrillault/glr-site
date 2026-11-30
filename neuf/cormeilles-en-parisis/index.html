@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,93 +354,78 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Cormeilles-en-Parisis</p>
   <h1>Immobilier neuf à Cormeilles-en-Parisis</h1>
   <hr class="filet">
-  <p class="chapo">6 programmes de 2 promoteurs et 113 logements disponibles à Cormeilles-en-Parisis (95240). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">6 programmes neufs, 113 logements disponibles à Cormeilles-en-Parisis (95240).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>113</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>3</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:23%"></s></i><em>9</em></div><div class="barre"><span>T2</span><i><s style="width:93%"></s></i><em>37</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>40</em></div><div class="barre"><span>T4</span><i><s style="width:35%"></s></i><em>14</em></div><div class="barre"><span>T5+</span><i><s style="width:33%"></s></i><em>13</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2027</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Cormeilles-en-Parisis</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Cormeilles-en-Parisis est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Cormeilles-en-Parisis</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T2 T3">
   <h3><a href="cormeilles-en-parisis/">Cormeilles En Parisis</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>T0 0</dd><dt>Transport</dt><dd>Cormeilles-en-Parisis (ligne J) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">16 logements disponibles</span></div>
+  <p class="meta">T1 au T3 · livraison T0 0 · 3 min de Cormeilles-en-Parisis (ligne J)</p>
+  <div class="bas"><span class="dispo">16 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T5+">
   <h3><a href="l-escale/">L&#39;Escale</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Cormeilles-en-Parisis (ligne J) · 19 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · déjà livré · 19 min de Cormeilles-en-Parisis (ligne J)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1">
   <h3><a href="l-amiral/">L&#39;Amiral</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2026</dd><dt>Transport</dt><dd>Cormeilles-en-Parisis (ligne J) · 22 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T1 · livraison 4e trim. 2026 · 22 min de Cormeilles-en-Parisis (ligne J)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="l-asteria/">L&#39;Asteria</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Cormeilles-en-Parisis (ligne J) · 22 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">42 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2027 · 22 min de Cormeilles-en-Parisis (ligne J)</p>
+  <div class="bas"><span class="dispo">42 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="adequation/">Adéquation</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Cormeilles-en-Parisis (ligne J) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">43 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 2e trim. 2028 · 5 min de Cormeilles-en-Parisis (ligne J)</p>
+  <div class="bas"><span class="dispo">43 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T5+">
   <h3><a href="l-astrolabe/">L&#39;Astrolabe</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Cormeilles-en-Parisis (ligne J) · 21 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">9 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="l-archipel/">L&#39; Archipel</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Cormeilles-en-Parisis (ligne J) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T5+ · livraison 2e trim. 2028 · 21 min de Cormeilles-en-Parisis (ligne J)</p>
+  <div class="bas"><span class="dispo">9 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="l-archipel/">L&#39; Archipel</a></h3>
+  <p class="meta">8 min de Cormeilles-en-Parisis (ligne J)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Cormeilles-en-Parisis : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Cormeilles-en-Parisis">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Cormeilles-en-Parisis en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>113</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>3</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:23%"></s></i><em>9</em></div><div class="barre"><span>T2</span><i><s style="width:93%"></s></i><em>37</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>40</em></div><div class="barre"><span>T4</span><i><s style="width:35%"></s></i><em>14</em></div><div class="barre"><span>T5+</span><i><s style="width:33%"></s></i><em>13</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2027</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Cormeilles-en-Parisis est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Cormeilles-en-Parisis">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -437,7 +435,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"cormeilles-en-parisis","villes":[{"v":"Cormeilles-en-Parisis","s":"cormeilles-en-parisis","cp":"95240","i":"95176","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.1733,48.9535],[2.1745,48.9543],[2.1748,48.9546],[2.1755,48.9553],[2.1759,48.9558],[2.1764,48.9564],[2.1769,48.9571],[2.1775,48.9578],[2.1778,48.9583],[2.178,48.9588],[2.1781,48.959],[2.1782,48.9596],[2.1798,48.9592],[2.1806,48.959],[2.1808,48.9594],[2.181,48.9595],[2.1813,48.9597],[2.1815,48.9599],[2.1818,48.9603],[2.182,48.9606],[2.1822,48.9607],[2.1824,48.9612],[2.1828,48.9617],[2.1829,48.9619],[2.1831,48.9619],[2.184,48.9622],[2.1852,48.9629],[2.1856,48.9639],[2.1856,48.9641],[2.1856,48.9645],[2.1857,48.965],[2.1857,48.9652],[2.1856,48.9653],[2.1854,48.9654],[2.1854,48.9656],[2.1855,48.9658],[2.1858,48.9669],[2.1848,48.967],[2.1847,48.9672],[2.1848,48.968],[2.1848,48.9682],[2.1846,48.9684],[2.1843,48.9686],[2.1842,48.9687],[2.1839,48.9698],[2.1838,48.9701],[2.1838,48.9705],[2.1838,48.9709],[2.1836,48.9714],[2.1835,48.9715],[2.1836,48.9718],[2.1837,48.9721],[2.1839,48.9728],[2.1838,48.9734],[2.1839,48.9737],[2.1837,48.9741],[2.1835,48.9744],[2.1834,48.9747],[2.1832,48.9754],[2.1833,48.9754],[2.1837,48.9756],[2.183,48.9765],[2.1848,48.9771],[2.1845,48.9777],[2.1835,48.9792],[2.1845,48.9796],[2.1847,48.9796],[2.1851,48.9793],[2.1854,48.9793],[2.1863,48.9792],[2.1872,48.9794],[2.1876,48.9795],[2.188,48.9794],[2.1884,48.9795],[2.189,48.9795],[2.1892,48.9796],[2.1896,48.9797],[2.1892,48.98],[2.1889,48.9803],[2.189,48.9804],[2.1883,48.9808],[2.1878,48.9811],[2.1876,48.9813],[2.1882,48.9819],[2.1883,48.9822],[2.1885,48.9825],[2.1891,48.9833],[2.1891,48.9833],[2.1902,48.9836],[2.1907,48.9837],[2.1908,48.9835],[2.1911,48.9836],[2.191,48.9842],[2.1911,48.9843],[2.1913,48.9845],[2.1919,48.9846],[2.1923,48.9846],[2.1931,48.9846],[2.1932,48.9847],[2.1942,48.9847],[2.1949,48.9853],[2.1963,48.9853],[2.1977,48.9853],[2.1981,48.9855],[2.1985,48.9858],[2.1988,48.9861],[2.1989,48.9863],[2.1989,48.9866],[2.1987,48.987],[2.1984,48.9877],[2.1991,48.9877],[2.2003,48.9877],[2.2006,48.9884],[2.2008,48.9889],[2.2016,48.9904],[2.2022,48.9903],[2.2033,48.99],[2.2034,48.9899],[2.2044,48.9896],[2.2044,48.9893],[2.2041,48.9887],[2.204,48.9884],[2.2039,48.9875],[2.2039,48.9873],[2.2039,48.987],[2.2039,48.9868],[2.2038,48.9864],[2.2037,48.9863],[2.2036,48.986],[2.2034,48.9859],[2.2033,48.9859],[2.2032,48.9857],[2.203,48.9856],[2.203,48.9854],[2.2029,48.9852],[2.2031,48.9848],[2.2032,48.9846],[2.2032,48.9844],[2.2033,48.9842],[2.2038,48.9842],[2.2046,48.9841],[2.2063,48.9836],[2.2076,48.9833],[2.2088,48.9829],[2.2095,48.9825],[2.21,48.9832],[2.2107,48.9828],[2.2105,48.9826],[2.2113,48.9824],[2.2109,48.9821],[2.2116,48.9819],[2.2123,48.9818],[2.2133,48.9817],[2.2141,48.9815],[2.215,48.9812],[2.2159,48.9809],[2.2162,48.9807],[2.2164,48.9806],[2.2169,48.9803],[2.2173,48.9801],[2.2178,48.98],[2.2181,48.9798],[2.2187,48.9794],[2.2191,48.9792],[2.2194,48.9791],[2.2189,48.9789],[2.2189,48.9787],[2.2186,48.9787],[2.2185,48.9779],[2.2188,48.9779],[2.2189,48.9778],[2.219,48.9777],[2.2198,48.9775],[2.2196,48.9771],[2.2196,48.9769],[2.2193,48.977],[2.2189,48.9762],[2.2192,48.976],[2.2202,48.9755],[2.2209,48.9754],[2.2219,48.9756],[2.2227,48.9752],[2.2228,48.9755],[2.2237,48.9751],[2.2236,48.975],[2.2239,48.9747],[2.2241,48.9744],[2.2243,48.9741],[2.2246,48.974],[2.2249,48.9738],[2.2252,48.9736],[2.2256,48.9734],[2.226,48.9736],[2.2265,48.9739],[2.227,48.9737],[2.2274,48.9735],[2.2275,48.9734],[2.2276,48.9734],[2.2278,48.9734],[2.2281,48.9734],[2.2283,48.9733],[2.2287,48.973],[2.2288,48.9729],[2.2274,48.9722],[2.2274,48.9721],[2.2272,48.972],[2.2267,48.972],[2.2262,48.9717],[2.2261,48.9716],[2.2259,48.9713],[2.2257,48.971],[2.2254,48.9711],[2.2248,48.9715],[2.2246,48.9716],[2.2241,48.9719],[2.2235,48.9722],[2.2231,48.9723],[2.2227,48.9724],[2.2206,48.97],[2.2201,48.9701],[2.2195,48.9695],[2.2187,48.9689],[2.2185,48.969],[2.2178,48.9681],[2.2173,48.9676],[2.2149,48.9652],[2.2145,48.9648],[2.2135,48.9637],[2.2131,48.9639],[2.2128,48.9641],[2.2115,48.9647],[2.2112,48.9645],[2.2109,48.9643],[2.2103,48.9637],[2.2099,48.9633],[2.2092,48.9627],[2.2088,48.9623],[2.2083,48.9619],[2.2078,48.9614],[2.2069,48.9606],[2.2065,48.9603],[2.2057,48.9593],[2.2052,48.9587],[2.2052,48.9586],[2.205,48.9584],[2.2044,48.958],[2.2039,48.9574],[2.2033,48.9566],[2.2045,48.9561],[2.2049,48.956],[2.2053,48.956],[2.2055,48.9541],[2.2056,48.9532],[2.2057,48.9521],[2.2058,48.9507],[2.2059,48.9504],[2.2059,48.9499],[2.2055,48.9499],[2.2048,48.9499],[2.2011,48.9503],[2.2006,48.9504],[2.2004,48.9497],[2.199,48.9498],[2.1976,48.95],[2.1963,48.9501],[2.1944,48.9504],[2.194,48.9505],[2.1938,48.9506],[2.1932,48.9506],[2.1927,48.9506],[2.1919,48.9505],[2.1913,48.9504],[2.1908,48.9504],[2.1898,48.9504],[2.1897,48.9505],[2.1902,48.9517],[2.1902,48.9518],[2.188,48.9523],[2.1866,48.9527],[2.1856,48.9529],[2.1851,48.953],[2.184,48.9533],[2.1838,48.9531],[2.1817,48.9536],[2.1779,48.9546],[2.1772,48.9537],[2.1769,48.9534],[2.1763,48.9527],[2.1758,48.9522],[2.1757,48.9521],[2.1751,48.9524],[2.1752,48.9524],[2.1733,48.9535]]]}},"r":"6 programmes · 113 logements disponibles","p":[{"n":"L'Escale","s":"l-escale","k":false,"a":48.958,"o":2.18,"z":false,"u":"cormeilles-en-parisis/l-escale/","l":"Livré","d":"2 logements disponibles"},{"n":"L'Amiral","s":"l-amiral","k":false,"a":48.956,"o":2.179,"z":false,"u":"cormeilles-en-parisis/l-amiral/","l":"4e trimestre 2026","d":"1 logement disponible"},{"n":"L'Asteria","s":"l-asteria","k":false,"a":48.956,"o":2.179,"z":false,"u":"cormeilles-en-parisis/l-asteria/","l":"4e trimestre 2027","d":"42 logements disponibles"},{"n":"Adéquation","s":"adequation","k":false,"a":48.967,"o":2.198,"z":false,"u":"cormeilles-en-parisis/adequation/","l":"2e trimestre 2028","d":"43 logements disponibles"},{"n":"L'Astrolabe","s":"l-astrolabe","k":false,"a":48.957,"o":2.18,"z":false,"u":"cormeilles-en-parisis/l-astrolabe/","l":"2e trimestre 2028","d":"9 logements disponibles"},{"n":"Cormeilles En Parisis","s":"cormeilles-en-parisis","k":false,"a":48.969,"o":2.191,"z":false,"u":"cormeilles-en-parisis/cormeilles-en-parisis/","l":"T0 0","d":"16 logements disponibles"},{"n":"L' Archipel","s":"l-archipel","k":true,"a":48.97,"o":2.201,"z":true,"u":"cormeilles-en-parisis/l-archipel/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

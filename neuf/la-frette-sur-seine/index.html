@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,45 +354,42 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › La Frette-sur-Seine</p>
   <h1>Immobilier neuf à La Frette-sur-Seine</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 3 logements disponibles à La Frette-sur-Seine (95530). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 3 logements disponibles à La Frette-sur-Seine (95530).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>3</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>0</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à La Frette-sur-Seine</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3">
   <h3><a href="villa-daubigny/">Villa Daubigny</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>La Frette - Montigny (ligne J) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · déjà livré · 2 min de La Frette - Montigny (ligne J)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à La Frette-sur-Seine : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20La%20Frette-sur-Seine">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à La Frette-sur-Seine en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>3</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>0</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20La%20Frette-sur-Seine">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -389,7 +399,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"la-frette-sur-seine","villes":[{"v":"La Frette-sur-Seine","s":"la-frette-sur-seine","cp":"95530","i":"95257","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.1782,48.9596],[2.1783,48.9599],[2.1783,48.9607],[2.1783,48.9612],[2.1781,48.9624],[2.1781,48.9633],[2.1782,48.9639],[2.1785,48.9649],[2.1788,48.9657],[2.1791,48.9661],[2.1785,48.9663],[2.178,48.9665],[2.1778,48.9666],[2.1775,48.9669],[2.1773,48.9672],[2.1772,48.9675],[2.1771,48.9678],[2.1772,48.968],[2.1771,48.9685],[2.1769,48.9689],[2.1768,48.969],[2.1764,48.9695],[2.1761,48.97],[2.1756,48.9713],[2.1755,48.9717],[2.1755,48.972],[2.1755,48.9723],[2.1756,48.9729],[2.1753,48.9736],[2.1747,48.9741],[2.1743,48.9745],[2.1738,48.975],[2.1732,48.9756],[2.1726,48.9761],[2.1716,48.9771],[2.1706,48.9782],[2.1705,48.9784],[2.1704,48.9784],[2.17,48.9786],[2.1695,48.9788],[2.1689,48.9791],[2.1683,48.9795],[2.1667,48.9805],[2.1663,48.9808],[2.166,48.9811],[2.1684,48.9829],[2.169,48.9834],[2.1695,48.9838],[2.1698,48.9841],[2.1701,48.9843],[2.1704,48.9844],[2.1708,48.9847],[2.1717,48.9852],[2.1722,48.9855],[2.1721,48.9856],[2.1725,48.9859],[2.1723,48.986],[2.1725,48.9861],[2.1728,48.9861],[2.1731,48.9862],[2.1737,48.9863],[2.1738,48.9863],[2.1738,48.9866],[2.1741,48.9866],[2.1745,48.9865],[2.1756,48.9863],[2.1762,48.9862],[2.1777,48.9859],[2.1786,48.9858],[2.179,48.9857],[2.1816,48.9846],[2.1818,48.9845],[2.1818,48.9828],[2.1818,48.9823],[2.1819,48.982],[2.182,48.9815],[2.1822,48.9811],[2.1825,48.9806],[2.1831,48.9798],[2.1835,48.9792],[2.1845,48.9777],[2.1848,48.9771],[2.183,48.9765],[2.1837,48.9756],[2.1833,48.9754],[2.1832,48.9754],[2.1834,48.9747],[2.1835,48.9744],[2.1837,48.9741],[2.1839,48.9737],[2.1838,48.9734],[2.1839,48.9728],[2.1837,48.9721],[2.1836,48.9718],[2.1835,48.9715],[2.1836,48.9714],[2.1838,48.9709],[2.1838,48.9705],[2.1838,48.9701],[2.1839,48.9698],[2.1842,48.9687],[2.1843,48.9686],[2.1846,48.9684],[2.1848,48.9682],[2.1848,48.968],[2.1847,48.9672],[2.1848,48.967],[2.1858,48.9669],[2.1855,48.9658],[2.1854,48.9656],[2.1854,48.9654],[2.1856,48.9653],[2.1857,48.9652],[2.1857,48.965],[2.1856,48.9645],[2.1856,48.9641],[2.1856,48.9639],[2.1852,48.9629],[2.184,48.9622],[2.1831,48.9619],[2.1829,48.9619],[2.1828,48.9617],[2.1824,48.9612],[2.1822,48.9607],[2.182,48.9606],[2.1818,48.9603],[2.1815,48.9599],[2.1813,48.9597],[2.181,48.9595],[2.1808,48.9594],[2.1806,48.959],[2.1798,48.9592],[2.1782,48.9596]]]}},"r":"1 programme · 3 logements disponibles","p":[{"n":"Villa Daubigny","s":"villa-daubigny","k":false,"a":48.981,"o":2.181,"z":false,"u":"la-frette-sur-seine/villa-daubigny/","l":"Livré","d":"3 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

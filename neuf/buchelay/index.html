@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Buchelay</p>
   <h1>Immobilier neuf à Buchelay</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 36 logements disponibles à Buchelay (78200). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 36 logements disponibles à Buchelay (78200).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>36</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:67%"></s></i><em>12</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>18</em></div><div class="barre"><span>T4</span><i><s style="width:33%"></s></i><em>6</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Buchelay</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Buchelay est en zone A pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Buchelay</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="lysea/">Lyséa</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">36 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 2e trim. 2028</p>
+  <div class="bas"><span class="dispo">36 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Buchelay : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Buchelay">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Buchelay en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>36</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:67%"></s></i><em>12</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>18</em></div><div class="barre"><span>T4</span><i><s style="width:33%"></s></i><em>6</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Buchelay est en zone A pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Buchelay">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"buchelay","villes":[{"v":"Buchelay","s":"buchelay","cp":"78200","i":"78118","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[1.6662,48.9706],[1.6659,48.9706],[1.6641,48.9699],[1.6637,48.9698],[1.6634,48.97],[1.6631,48.9702],[1.663,48.9703],[1.6628,48.9706],[1.6626,48.9709],[1.6622,48.9716],[1.6621,48.972],[1.662,48.9724],[1.6616,48.9733],[1.6615,48.9736],[1.6615,48.974],[1.6614,48.9745],[1.6614,48.9749],[1.6613,48.9752],[1.6612,48.9754],[1.661,48.9756],[1.6605,48.9761],[1.6598,48.9766],[1.6593,48.977],[1.6586,48.9774],[1.6576,48.9778],[1.6562,48.9784],[1.6559,48.9785],[1.6555,48.9788],[1.6552,48.9793],[1.6551,48.9794],[1.6551,48.9795],[1.6553,48.98],[1.6553,48.9801],[1.6553,48.9802],[1.6553,48.9809],[1.6553,48.9812],[1.6551,48.9816],[1.655,48.9818],[1.6548,48.982],[1.6545,48.9821],[1.6558,48.9825],[1.6558,48.9825],[1.6569,48.9839],[1.6576,48.9847],[1.6585,48.9859],[1.6595,48.9876],[1.6599,48.9881],[1.6599,48.9882],[1.6603,48.9888],[1.6609,48.9896],[1.661,48.9898],[1.6633,48.9941],[1.664,48.9949],[1.6667,48.9962],[1.6689,48.9956],[1.6712,48.9952],[1.6716,48.9951],[1.6721,48.995],[1.6725,48.9949],[1.6729,48.9949],[1.6731,48.9951],[1.6733,48.9951],[1.6758,48.9944],[1.6778,48.9939],[1.6783,48.9937],[1.6785,48.9935],[1.6788,48.9936],[1.6794,48.9934],[1.68,48.9931],[1.6809,48.9927],[1.6824,48.992],[1.6826,48.992],[1.6837,48.9917],[1.6851,48.9912],[1.6855,48.9912],[1.6865,48.9908],[1.6868,48.9906],[1.6882,48.9902],[1.689,48.99],[1.6893,48.9901],[1.6898,48.99],[1.6907,48.9895],[1.6913,48.9892],[1.6915,48.9892],[1.6918,48.9892],[1.6921,48.9892],[1.6927,48.9892],[1.6929,48.9891],[1.6957,48.9887],[1.6965,48.9884],[1.6971,48.9887],[1.6987,48.9889],[1.7032,48.9894],[1.7015,48.9884],[1.7004,48.9878],[1.7002,48.9876],[1.6976,48.9859],[1.6971,48.9863],[1.697,48.9865],[1.6967,48.9868],[1.6959,48.9874],[1.6953,48.9865],[1.6955,48.9863],[1.6961,48.9859],[1.6966,48.9856],[1.6963,48.9856],[1.696,48.9853],[1.6954,48.9848],[1.6952,48.9846],[1.6945,48.984],[1.6941,48.9837],[1.6941,48.9836],[1.6937,48.9834],[1.6934,48.9833],[1.6928,48.9829],[1.6924,48.9831],[1.6923,48.983],[1.6918,48.9825],[1.6918,48.9825],[1.691,48.9817],[1.6903,48.9818],[1.6902,48.9816],[1.6896,48.9808],[1.6886,48.9807],[1.6866,48.9806],[1.6862,48.9792],[1.686,48.9786],[1.6847,48.9786],[1.6844,48.9787],[1.6841,48.9786],[1.6835,48.9787],[1.6832,48.9786],[1.6819,48.9783],[1.6815,48.9782],[1.6808,48.9782],[1.6797,48.9782],[1.6784,48.9773],[1.6779,48.9772],[1.6772,48.977],[1.6771,48.977],[1.6765,48.9766],[1.6762,48.9765],[1.6759,48.9762],[1.6754,48.976],[1.6744,48.9755],[1.6737,48.9752],[1.6726,48.9748],[1.6724,48.9747],[1.6722,48.9747],[1.6715,48.9751],[1.6714,48.9752],[1.6697,48.9742],[1.6677,48.9708],[1.667,48.9707],[1.6666,48.9711],[1.6664,48.971],[1.6662,48.9706]]]}},"r":"1 programme · 36 logements disponibles","p":[{"n":"Lyséa","s":"lysea","k":false,"a":48.979,"o":1.671,"z":false,"u":"buchelay/lysea/","l":"2e trimestre 2028","d":"36 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

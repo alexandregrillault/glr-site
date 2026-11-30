@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,65 +354,58 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Chaville</p>
   <h1>Immobilier neuf à Chaville</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 37 logements disponibles à Chaville (92370). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 37 logements disponibles à Chaville (92370).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>37</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:14%"></s></i><em>3</em></div><div class="barre"><span>T2</span><i><s style="width:19%"></s></i><em>4</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>21</em></div><div class="barre"><span>T4</span><i><s style="width:33%"></s></i><em>7</em></div><div class="barre"><span>T5+</span><i><s style="width:10%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Chaville</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Chaville est en zone A bis pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Chaville</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T3 T4">
   <h3><a href="coeur-chaville/">Coeur Chaville</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Chaville Rive Droite (ligne U) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">9 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 2e trim. 2028 · 5 min de Chaville Rive Droite (ligne U)</p>
+  <div class="bas"><span class="dispo">9 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="les-terrasses-du-coteau/">Les Terrasses Du Coteau</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Chaville Rive Droite (ligne U) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">28 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="cote-foret/">Côté Forêt</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Chaville Rive Droite (ligne U) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T5+ · livraison 1er trim. 2029 · 4 min de Chaville Rive Droite (ligne U)</p>
+  <div class="bas"><span class="dispo">28 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="cote-foret/">Côté Forêt</a></h3>
+  <p class="meta">6 min de Chaville Rive Droite (ligne U)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Chaville : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chaville">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Chaville en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>37</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:14%"></s></i><em>3</em></div><div class="barre"><span>T2</span><i><s style="width:19%"></s></i><em>4</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>21</em></div><div class="barre"><span>T4</span><i><s style="width:33%"></s></i><em>7</em></div><div class="barre"><span>T5+</span><i><s style="width:10%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Chaville est en zone A bis pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chaville">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -409,7 +415,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"chaville","villes":[{"v":"Chaville","s":"chaville","cp":"92370","i":"92022","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.1785,48.8149],[2.1801,48.8148],[2.1807,48.8147],[2.1811,48.8147],[2.1813,48.8147],[2.1818,48.8149],[2.1821,48.815],[2.1828,48.8154],[2.183,48.8155],[2.1846,48.8155],[2.1846,48.8155],[2.1875,48.8157],[2.1875,48.8157],[2.1898,48.8158],[2.1897,48.8161],[2.19,48.8164],[2.1896,48.8167],[2.1896,48.8167],[2.1901,48.8167],[2.1909,48.817],[2.191,48.8169],[2.1915,48.817],[2.1917,48.8169],[2.1922,48.8172],[2.1927,48.8175],[2.1933,48.8178],[2.1937,48.8182],[2.1939,48.8183],[2.1945,48.8185],[2.1948,48.8186],[2.195,48.8189],[2.1958,48.8194],[2.1962,48.8197],[2.1965,48.8199],[2.197,48.8201],[2.1972,48.8203],[2.1975,48.8207],[2.1977,48.8208],[2.1979,48.8209],[2.1989,48.8202],[2.1995,48.8198],[2.1996,48.8197],[2.2003,48.8191],[2.1988,48.8183],[2.1982,48.8181],[2.1985,48.8178],[2.1986,48.8178],[2.199,48.8173],[2.1992,48.8172],[2.1995,48.8171],[2.1991,48.8166],[2.199,48.8165],[2.1979,48.816],[2.1972,48.8158],[2.1967,48.8151],[2.204,48.8103],[2.2055,48.8093],[2.2056,48.8092],[2.206,48.8089],[2.2045,48.8027],[2.2042,48.8026],[2.204,48.8025],[2.204,48.8023],[2.2043,48.8021],[2.2046,48.8021],[2.2047,48.8021],[2.206,48.7999],[2.2048,48.7995],[2.2041,48.7991],[2.2026,48.7984],[2.1987,48.7985],[2.1986,48.7985],[2.1984,48.7986],[2.1974,48.7981],[2.1965,48.7976],[2.1952,48.7975],[2.1947,48.7975],[2.1931,48.7974],[2.1924,48.7974],[2.1914,48.7974],[2.1894,48.7973],[2.1867,48.7973],[2.1858,48.7973],[2.1829,48.7972],[2.1835,48.7977],[2.1849,48.799],[2.1856,48.7995],[2.1858,48.7998],[2.1867,48.8005],[2.187,48.8007],[2.1864,48.8009],[2.1859,48.801],[2.1856,48.8011],[2.1852,48.801],[2.1849,48.801],[2.184,48.8009],[2.1835,48.8008],[2.1826,48.8006],[2.1825,48.8007],[2.182,48.8006],[2.1804,48.8045],[2.1805,48.8047],[2.1804,48.8048],[2.1831,48.8053],[2.1819,48.8062],[2.182,48.8062],[2.1816,48.8067],[2.1816,48.8067],[2.1804,48.8081],[2.1804,48.8082],[2.1796,48.8088],[2.1795,48.8088],[2.1786,48.8096],[2.1782,48.8094],[2.1776,48.8099],[2.1773,48.81],[2.1773,48.8101],[2.1774,48.8102],[2.1764,48.8109],[2.1764,48.811],[2.1766,48.8116],[2.1764,48.8117],[2.1761,48.8118],[2.176,48.8119],[2.1759,48.812],[2.1759,48.8126],[2.1759,48.8128],[2.1762,48.813],[2.1763,48.8133],[2.1767,48.8138],[2.1767,48.814],[2.1785,48.8149]]]}},"r":"2 programmes · 37 logements disponibles","p":[{"n":"Coeur Chaville","s":"coeur-chaville","k":false,"a":48.809,"o":2.187,"z":false,"u":"chaville/coeur-chaville/","l":"2e trimestre 2028","d":"9 logements disponibles"},{"n":"Les Terrasses Du Coteau","s":"les-terrasses-du-coteau","k":false,"a":48.812,"o":2.192,"z":false,"u":"chaville/les-terrasses-du-coteau/","l":"1er trimestre 2029","d":"28 logements disponibles"},{"n":"Côté Forêt","s":"cote-foret","k":true,"a":48.809,"o":2.191,"z":true,"u":"chaville/cote-foret/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

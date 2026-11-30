@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,45 +354,42 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Noisy-le-Roi</p>
   <h1>Immobilier neuf à Noisy-le-Roi</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 51 logements disponibles à Noisy-le-Roi (78590). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 51 logements disponibles à Noisy-le-Roi (78590).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>51</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:7%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:50%"></s></i><em>14</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>28</em></div><div class="barre"><span>T4</span><i><s style="width:25%"></s></i><em>7</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Noisy-le-Roi</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="plaine-horizon/">Plaine Horizon</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Noisy-le-Roi (T13) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">51 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2028 · 2 min de Noisy-le-Roi (T13)</p>
+  <div class="bas"><span class="dispo">51 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Noisy-le-Roi : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Noisy-le-Roi">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Noisy-le-Roi en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>51</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:7%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:50%"></s></i><em>14</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>28</em></div><div class="barre"><span>T4</span><i><s style="width:25%"></s></i><em>7</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Noisy-le-Roi">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -389,7 +399,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"noisy-le-roi","villes":[{"v":"Noisy-le-Roi","s":"noisy-le-roi","cp":"78590","i":"78455","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.0594,48.8294],[2.058,48.8297],[2.0549,48.8303],[2.0536,48.8306],[2.0528,48.8307],[2.0527,48.8307],[2.0539,48.8318],[2.0531,48.8321],[2.0533,48.8324],[2.053,48.8324],[2.0528,48.8325],[2.0527,48.8326],[2.0524,48.8328],[2.0522,48.8331],[2.0523,48.8334],[2.0525,48.8338],[2.0529,48.8345],[2.0526,48.8346],[2.0533,48.836],[2.0534,48.8363],[2.0534,48.8369],[2.0529,48.837],[2.0499,48.8381],[2.0475,48.8393],[2.0472,48.839],[2.0452,48.8401],[2.0446,48.8397],[2.0434,48.8404],[2.0439,48.8407],[2.0419,48.842],[2.0417,48.843],[2.0412,48.8438],[2.0411,48.8441],[2.0403,48.8441],[2.0397,48.8439],[2.0393,48.8439],[2.0386,48.8437],[2.0379,48.8434],[2.037,48.8441],[2.0352,48.8446],[2.0363,48.8465],[2.0376,48.8483],[2.0382,48.849],[2.0386,48.8496],[2.0389,48.85],[2.0393,48.8503],[2.04,48.851],[2.0406,48.8515],[2.0407,48.8516],[2.0407,48.8517],[2.0402,48.8522],[2.0409,48.8525],[2.0414,48.8528],[2.0415,48.8529],[2.0417,48.8536],[2.0419,48.8552],[2.042,48.8554],[2.0419,48.856],[2.0421,48.8566],[2.0429,48.8578],[2.0409,48.8585],[2.0417,48.8595],[2.0421,48.8596],[2.0418,48.86],[2.0413,48.8603],[2.0409,48.8605],[2.0416,48.8618],[2.0417,48.8618],[2.0423,48.8616],[2.043,48.8615],[2.0436,48.8614],[2.0437,48.8621],[2.0438,48.8624],[2.0438,48.8638],[2.0449,48.8632],[2.0454,48.8629],[2.0468,48.8622],[2.0474,48.8618],[2.0482,48.8614],[2.0489,48.861],[2.0496,48.8607],[2.0503,48.8603],[2.0507,48.8601],[2.0514,48.8596],[2.0524,48.8592],[2.0527,48.859],[2.0543,48.8581],[2.0553,48.8576],[2.0568,48.8567],[2.0583,48.8559],[2.0592,48.8554],[2.0601,48.8549],[2.0603,48.8548],[2.061,48.8548],[2.0646,48.8547],[2.0696,48.8546],[2.0689,48.8519],[2.0688,48.8518],[2.0676,48.8473],[2.0671,48.8456],[2.0672,48.8455],[2.0675,48.8455],[2.0675,48.8454],[2.0674,48.8449],[2.0686,48.8449],[2.0687,48.8448],[2.0693,48.8448],[2.0701,48.8447],[2.071,48.8446],[2.0717,48.8445],[2.0732,48.8444],[2.0731,48.8442],[2.0732,48.844],[2.0722,48.8432],[2.072,48.8429],[2.0715,48.8416],[2.0717,48.8416],[2.0727,48.8416],[2.0726,48.8408],[2.0728,48.8405],[2.0727,48.8389],[2.0726,48.8388],[2.0724,48.8387],[2.0725,48.8385],[2.0722,48.8381],[2.0722,48.837],[2.0715,48.8371],[2.071,48.8371],[2.0705,48.8362],[2.07,48.8363],[2.0679,48.8368],[2.0675,48.8361],[2.0675,48.8361],[2.067,48.835],[2.0668,48.8351],[2.0666,48.8347],[2.0656,48.835],[2.0652,48.8344],[2.0646,48.8332],[2.0645,48.8328],[2.0643,48.8321],[2.0639,48.8321],[2.0629,48.8321],[2.0619,48.8321],[2.0609,48.832],[2.0594,48.832],[2.0593,48.832],[2.0589,48.8306],[2.0588,48.8304],[2.0593,48.8303],[2.0597,48.8302],[2.0594,48.8294]]]}},"r":"1 programme · 51 logements disponibles","p":[{"n":"Plaine Horizon","s":"plaine-horizon","k":false,"a":48.842,"o":2.059,"z":false,"u":"noisy-le-roi/plaine-horizon/","l":"4e trimestre 2028","d":"51 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,72 +354,63 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Chilly-Mazarin</p>
   <h1>Immobilier neuf à Chilly-Mazarin</h1>
   <hr class="filet">
-  <p class="chapo">3 programmes de 3 promoteurs et 21 logements disponibles à Chilly-Mazarin (91380). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">3 programmes neufs, 21 logements disponibles à Chilly-Mazarin (91380).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>21</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:71%"></s></i><em>5</em></div><div class="barre"><span>T2</span><i><s style="width:86%"></s></i><em>6</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:43%"></s></i><em>3</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:50%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Chilly-Mazarin</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Chilly-Mazarin est en zone A pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Chilly-Mazarin</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T3">
   <h3><a href="les-balcons-de-chilly/">Les Balcons De Chilly</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Chilly-Mazarin (T12) · 13 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T1 au T3 · livraison 1er trim. 2027 · 13 min de Chilly-Mazarin (T12)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="le-verger-d-effiat/">Le Verger D&#39;Effiat</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2027</dd><dt>Transport</dt><dd>Chilly-Mazarin (T12) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">7 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 2e trim. 2027 · 9 min de Chilly-Mazarin (T12)</p>
+  <div class="bas"><span class="dispo">7 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="only-one/">Only One</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e semestre 2028</dd><dt>Transport</dt><dd>Chilly-Mazarin (T12) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">12 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="dernieres-opportunites-a-chilly-mazarin/">Dernières opportunités à Chilly-Mazarin !</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Chilly-Mazarin (T12) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T4 · livraison 2e semestre 2028 · 10 min de Chilly-Mazarin (T12)</p>
+  <div class="bas"><span class="dispo">12 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="dernieres-opportunites-a-chilly-mazarin/">Dernières opportunités à Chilly-Mazarin !</a></h3>
+  <p class="meta">7 min de Chilly-Mazarin (T12)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Chilly-Mazarin : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chilly-Mazarin">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Chilly-Mazarin en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>21</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:71%"></s></i><em>5</em></div><div class="barre"><span>T2</span><i><s style="width:86%"></s></i><em>6</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:43%"></s></i><em>3</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:50%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Chilly-Mazarin est en zone A pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chilly-Mazarin">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -416,7 +420,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"chilly-mazarin","villes":[{"v":"Chilly-Mazarin","s":"chilly-mazarin","cp":"91380","i":"91161","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3015,48.7198],[2.3047,48.7194],[2.3047,48.7196],[2.3082,48.7191],[2.3082,48.7193],[2.3085,48.7207],[2.3086,48.721],[2.3088,48.7221],[2.3092,48.722],[2.3109,48.7219],[2.3109,48.722],[2.3113,48.722],[2.3123,48.7219],[2.313,48.7218],[2.3137,48.7217],[2.3137,48.7216],[2.317,48.7213],[2.3174,48.7212],[2.3186,48.7212],[2.3208,48.721],[2.3208,48.7211],[2.322,48.7211],[2.3239,48.7209],[2.3239,48.7208],[2.3236,48.7182],[2.3239,48.7184],[2.3239,48.7179],[2.324,48.7177],[2.324,48.7174],[2.324,48.7167],[2.3239,48.7157],[2.3238,48.7155],[2.3239,48.715],[2.324,48.7145],[2.3241,48.7141],[2.3242,48.7136],[2.3243,48.7131],[2.3243,48.7126],[2.3244,48.7123],[2.3246,48.7116],[2.3247,48.7114],[2.3249,48.711],[2.3252,48.7102],[2.3255,48.7092],[2.3256,48.7089],[2.3259,48.7082],[2.3262,48.7075],[2.3264,48.7069],[2.3267,48.7066],[2.3269,48.7064],[2.3266,48.7061],[2.3264,48.7059],[2.3264,48.7058],[2.326,48.7054],[2.3258,48.7052],[2.3251,48.7045],[2.3246,48.7041],[2.3244,48.7039],[2.3241,48.7036],[2.3239,48.7034],[2.3234,48.703],[2.3236,48.7029],[2.3229,48.7023],[2.3231,48.7023],[2.3224,48.7017],[2.3222,48.7014],[2.3203,48.6995],[2.3206,48.6994],[2.3212,48.6991],[2.3223,48.6986],[2.3227,48.6984],[2.3235,48.6983],[2.3231,48.6977],[2.323,48.6976],[2.3225,48.6969],[2.3223,48.6966],[2.3222,48.6965],[2.3214,48.6956],[2.3213,48.6954],[2.3212,48.6951],[2.3209,48.6946],[2.3208,48.6945],[2.3206,48.6943],[2.3204,48.6943],[2.32,48.6943],[2.3198,48.6942],[2.3191,48.6939],[2.3187,48.6936],[2.3182,48.6934],[2.3176,48.6931],[2.3174,48.6931],[2.3172,48.6929],[2.317,48.6926],[2.3163,48.6924],[2.3162,48.6922],[2.3161,48.6921],[2.3161,48.6916],[2.316,48.6913],[2.3158,48.6911],[2.3159,48.6907],[2.3158,48.6903],[2.3159,48.6897],[2.3159,48.6893],[2.316,48.689],[2.3161,48.6885],[2.3161,48.6883],[2.3161,48.6882],[2.3158,48.6883],[2.3156,48.6885],[2.3153,48.6888],[2.3151,48.6889],[2.3149,48.6889],[2.3146,48.689],[2.3142,48.6892],[2.3139,48.6893],[2.3134,48.6894],[2.3129,48.6895],[2.3123,48.6896],[2.312,48.6897],[2.3117,48.6898],[2.311,48.6901],[2.3105,48.6904],[2.3106,48.6906],[2.3105,48.6907],[2.3102,48.6907],[2.3101,48.6906],[2.3097,48.6908],[2.3093,48.6909],[2.3088,48.6912],[2.3082,48.6913],[2.308,48.6913],[2.3068,48.692],[2.306,48.6925],[2.3056,48.6928],[2.3055,48.693],[2.3055,48.6934],[2.3054,48.6938],[2.3054,48.6942],[2.3054,48.6944],[2.3059,48.6947],[2.3062,48.6951],[2.3065,48.6954],[2.3069,48.696],[2.3068,48.6961],[2.3067,48.6964],[2.3064,48.6965],[2.3052,48.6971],[2.3045,48.6973],[2.3039,48.6976],[2.3032,48.6979],[2.3022,48.6983],[2.302,48.6984],[2.3013,48.6986],[2.3022,48.7004],[2.3029,48.7016],[2.304,48.7016],[2.304,48.7021],[2.3041,48.7024],[2.3042,48.7025],[2.3042,48.703],[2.3043,48.7034],[2.3043,48.7038],[2.3041,48.7042],[2.3038,48.7044],[2.3037,48.7047],[2.3036,48.705],[2.3036,48.7054],[2.3022,48.7055],[2.3024,48.7068],[2.3009,48.7069],[2.3008,48.7064],[2.3008,48.7061],[2.3004,48.7048],[2.3004,48.7047],[2.3002,48.7044],[2.3,48.7042],[2.2989,48.7042],[2.2972,48.7042],[2.2968,48.7041],[2.2964,48.7042],[2.2958,48.7043],[2.2945,48.7047],[2.294,48.7048],[2.2941,48.705],[2.2945,48.706],[2.2945,48.706],[2.2949,48.7073],[2.2945,48.7074],[2.2948,48.7081],[2.2947,48.7081],[2.2949,48.7085],[2.2953,48.7092],[2.2962,48.7108],[2.2947,48.7111],[2.2937,48.7112],[2.2939,48.7119],[2.2944,48.7119],[2.2947,48.7126],[2.2954,48.7139],[2.2958,48.7148],[2.2961,48.7154],[2.2967,48.7153],[2.2968,48.7157],[2.297,48.7161],[2.2971,48.716],[2.2972,48.7164],[2.2986,48.7161],[2.3,48.7159],[2.3001,48.7159],[2.3004,48.7166],[2.3007,48.7173],[2.3011,48.7185],[2.3015,48.7197],[2.3015,48.7198]]]}},"r":"3 programmes · 21 logements disponibles","p":[{"n":"Les Balcons De Chilly","s":"les-balcons-de-chilly","k":false,"a":48.709,"o":2.313,"z":false,"u":"chilly-mazarin/les-balcons-de-chilly/","l":"1er trimestre 2027","d":"2 logements disponibles"},{"n":"Le Verger D'Effiat","s":"le-verger-d-effiat","k":false,"a":48.705,"o":2.314,"z":false,"u":"chilly-mazarin/le-verger-d-effiat/","l":"2e trimestre 2027","d":"7 logements disponibles"},{"n":"Only One","s":"only-one","k":false,"a":48.707,"o":2.312,"z":true,"u":"chilly-mazarin/only-one/","l":"2e semestre 2028","d":"12 logements disponibles"},{"n":"Dernières opportunités à Chilly-Mazarin !","s":"dernieres-opportunites-a-chilly-mazarin","k":true,"a":48.705,"o":2.31,"z":true,"u":"chilly-mazarin/dernieres-opportunites-a-chilly-mazarin/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

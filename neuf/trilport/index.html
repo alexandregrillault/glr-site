@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Trilport</p>
   <h1>Immobilier neuf à Trilport</h1>
   <hr class="filet">
-  <p class="chapo">1 programme et 28 logements disponibles à Trilport (77470). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 28 logements disponibles à Trilport (77470).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>28</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>5</b><span>types de logements</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:90%"></s></i><em>9</em></div><div class="barre"><span>T3</span><i><s style="width:90%"></s></i><em>9</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Trilport</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Trilport est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Trilport</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="arcadia-trilport/">Arcadia - TRILPORT</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Trilport (ligne P) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">28 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2028 · 3 min de Trilport (ligne P)</p>
+  <div class="bas"><span class="dispo">28 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Trilport : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Trilport">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Trilport en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>28</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:90%"></s></i><em>9</em></div><div class="barre"><span>T3</span><i><s style="width:90%"></s></i><em>9</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Trilport est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Trilport">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"trilport","villes":[{"v":"Trilport","s":"trilport","cp":"77470","i":"77475","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.9709,48.9417],[2.9695,48.9413],[2.9693,48.9413],[2.9684,48.9427],[2.9677,48.9425],[2.9682,48.9417],[2.9676,48.9417],[2.9673,48.9416],[2.9671,48.942],[2.9661,48.9436],[2.9659,48.9435],[2.9654,48.9439],[2.9648,48.9445],[2.9641,48.9441],[2.9632,48.945],[2.9626,48.9447],[2.9624,48.945],[2.9619,48.9448],[2.9614,48.9451],[2.9596,48.9445],[2.959,48.9443],[2.9584,48.9448],[2.9581,48.945],[2.9577,48.9454],[2.9569,48.9463],[2.9566,48.9467],[2.9566,48.9466],[2.9556,48.9465],[2.9535,48.9462],[2.9534,48.9468],[2.9514,48.9464],[2.951,48.947],[2.9499,48.9467],[2.9499,48.9467],[2.9494,48.9466],[2.9493,48.9467],[2.9486,48.9466],[2.948,48.9476],[2.9473,48.9486],[2.9471,48.9485],[2.947,48.9487],[2.9441,48.9481],[2.94,48.9474],[2.9396,48.9474],[2.9392,48.9475],[2.9379,48.9478],[2.9362,48.9482],[2.9363,48.9484],[2.9366,48.9486],[2.937,48.9488],[2.936,48.9494],[2.935,48.95],[2.937,48.9512],[2.9376,48.9516],[2.9382,48.952],[2.9387,48.9523],[2.9392,48.9528],[2.9396,48.9533],[2.9402,48.9541],[2.9406,48.9546],[2.9418,48.9553],[2.9424,48.9556],[2.9428,48.9558],[2.9433,48.9562],[2.9434,48.9562],[2.9436,48.9567],[2.9438,48.957],[2.9441,48.9576],[2.9441,48.9577],[2.9442,48.9579],[2.9443,48.9583],[2.9444,48.9587],[2.9445,48.959],[2.9446,48.9599],[2.9446,48.9603],[2.9446,48.9615],[2.9445,48.9623],[2.9443,48.9635],[2.9442,48.9639],[2.9441,48.9648],[2.9438,48.9657],[2.9436,48.9664],[2.9433,48.9672],[2.943,48.9679],[2.9427,48.9685],[2.9422,48.9694],[2.9419,48.97],[2.9418,48.9704],[2.9413,48.9715],[2.9411,48.9721],[2.9409,48.9725],[2.9406,48.9729],[2.9404,48.9734],[2.9403,48.9736],[2.9417,48.9738],[2.9436,48.974],[2.9453,48.9742],[2.9464,48.9741],[2.9473,48.9739],[2.9476,48.974],[2.9509,48.9741],[2.9567,48.9743],[2.957,48.9743],[2.9567,48.975],[2.9566,48.9753],[2.9608,48.9742],[2.9622,48.9738],[2.9675,48.9723],[2.969,48.9719],[2.9704,48.9716],[2.972,48.9711],[2.9748,48.9704],[2.9768,48.9698],[2.9791,48.9692],[2.9848,48.9676],[2.9911,48.966],[2.9928,48.9655],[2.9942,48.9652],[2.9943,48.9651],[2.9946,48.9648],[2.9948,48.9646],[2.9953,48.9643],[2.9954,48.964],[2.9954,48.9638],[2.9955,48.9636],[2.9957,48.9635],[2.996,48.9633],[2.9961,48.9632],[2.9963,48.9626],[2.9965,48.9621],[2.9967,48.962],[2.997,48.9617],[2.9971,48.9615],[2.9973,48.9612],[2.9972,48.9609],[2.9972,48.9606],[2.9972,48.9597],[2.9972,48.9592],[2.9971,48.9592],[2.9971,48.9588],[2.9972,48.958],[2.9971,48.9576],[2.9966,48.9563],[2.9965,48.9558],[2.9962,48.955],[2.9959,48.9541],[2.9957,48.9537],[2.9954,48.9534],[2.9953,48.9532],[2.9951,48.9529],[2.9951,48.9529],[2.9951,48.9524],[2.9951,48.952],[2.995,48.9515],[2.9948,48.9512],[2.9946,48.9507],[2.9945,48.9504],[2.9944,48.9501],[2.9944,48.9499],[2.9938,48.9492],[2.9936,48.9488],[2.9929,48.9481],[2.9924,48.9477],[2.9925,48.9476],[2.9923,48.9474],[2.9906,48.948],[2.9884,48.9486],[2.9862,48.9493],[2.9842,48.95],[2.984,48.9499],[2.9817,48.9484],[2.9797,48.9471],[2.9774,48.9457],[2.9771,48.9455],[2.977,48.9454],[2.9769,48.9455],[2.9759,48.9454],[2.9757,48.9456],[2.9754,48.9457],[2.9752,48.9456],[2.9761,48.9445],[2.9757,48.9443],[2.9764,48.9437],[2.9753,48.9432],[2.9751,48.9435],[2.9737,48.9434],[2.9739,48.9427],[2.973,48.9427],[2.973,48.9429],[2.9729,48.9434],[2.9729,48.9435],[2.9724,48.9434],[2.9723,48.9433],[2.9724,48.9429],[2.9707,48.9422],[2.9709,48.9417]]]}},"r":"1 programme · 28 logements disponibles","p":[{"n":"Arcadia - TRILPORT","s":"arcadia-trilport","k":false,"a":48.959,"o":2.952,"z":false,"u":"trilport/arcadia-trilport/","l":"4e trimestre 2028","d":"28 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

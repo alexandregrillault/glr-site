@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,100 +354,83 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Chennevières-sur-Marne</p>
   <h1>Immobilier neuf à Chennevières-sur-Marne</h1>
   <hr class="filet">
-  <p class="chapo">7 programmes de 3 promoteurs et 77 logements disponibles à Chennevières-sur-Marne (94430). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">7 programmes neufs, 77 logements disponibles à Chennevières-sur-Marne (94430).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>7</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>77</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:18%"></s></i><em>7</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>38</em></div><div class="barre"><span>T3</span><i><s style="width:63%"></s></i><em>24</em></div><div class="barre"><span>T4</span><i><s style="width:21%"></s></i><em>8</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>4</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Chennevières-sur-Marne</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Chennevières-sur-Marne est en zone A pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Chennevières-sur-Marne</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T4">
   <h3><a href="les-demeures-des-coteaux/">Les Demeures des Coteaux</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>La Varenne - Chennevières (RER A) · 15 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T4 · déjà livré · 15 min de La Varenne - Chennevières (RER A)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3">
   <h3><a href="opportunity/">Opportunity</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd></dl>
-  <div class="puces"><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T3 · déjà livré</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1 T3 T4">
   <h3><a href="l-opaline/">L&#39;Opaline</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 1er trim. 2027</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="l-oree-chennevieres-sur-marne/">L&#39;Orée - Chennevières-sur-Marne</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Villiers-sur-Marne - Le Plessis-Trévise (RER E) · 36 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">14 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 1er trim. 2028 · 36 min de Villiers-sur-Marne - Le Plessis-Trévise (RER E)</p>
+  <div class="bas"><span class="dispo">14 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3">
   <h3><a href="le-discovery/">Le Discovery</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er semestre 2028</dd><dt>Transport</dt><dd>Villiers-sur-Marne - Le Plessis-Trévise (RER E) · 31 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">18 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 1er semestre 2028 · 31 min de Villiers-sur-Marne - Le Plessis-Trévise (RER E)</p>
+  <div class="bas"><span class="dispo">18 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="l-atrium/">L&#39;Atrium</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Villiers-sur-Marne - Le Plessis-Trévise (RER E) · 30 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">24 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2028 · 30 min de Villiers-sur-Marne - Le Plessis-Trévise (RER E)</p>
+  <div class="bas"><span class="dispo">24 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2">
   <h3><a href="la-vicomte/">La Vicomté</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e semestre 2028</dd><dt>Transport</dt><dd>Villiers-sur-Marne - Le Plessis-Trévise (RER E) · 31 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">15 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="65-coeuilly/">65 Coeuilly</a></h3>
-  
-  
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T2 · livraison 2e semestre 2028 · 31 min de Villiers-sur-Marne - Le Plessis-Trévise (RER E)</p>
+  <div class="bas"><span class="dispo">15 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="65-coeuilly/">65 Coeuilly</a></h3>
+  
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Chennevières-sur-Marne : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chennevi%C3%A8res-sur-Marne">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Chennevières-sur-Marne en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>7</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>77</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:18%"></s></i><em>7</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>38</em></div><div class="barre"><span>T3</span><i><s style="width:63%"></s></i><em>24</em></div><div class="barre"><span>T4</span><i><s style="width:21%"></s></i><em>8</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>4</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Chennevières-sur-Marne est en zone A pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chennevi%C3%A8res-sur-Marne">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -444,7 +440,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"chennevieres-sur-marne","villes":[{"v":"Chennevières-sur-Marne","s":"chennevieres-sur-marne","cp":"94430","i":"94019","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.5585,48.8076],[2.5586,48.8075],[2.5589,48.8067],[2.5588,48.8066],[2.559,48.8064],[2.5592,48.806],[2.5593,48.8058],[2.5594,48.8057],[2.5598,48.805],[2.5587,48.8049],[2.5577,48.8047],[2.5581,48.8036],[2.5598,48.8039],[2.561,48.8042],[2.5634,48.8046],[2.5648,48.8049],[2.5665,48.8052],[2.5692,48.8032],[2.571,48.8021],[2.571,48.8018],[2.5712,48.8006],[2.5712,48.8001],[2.5712,48.7995],[2.5715,48.7989],[2.5696,48.7981],[2.5685,48.7976],[2.5674,48.7972],[2.5674,48.7973],[2.5655,48.7966],[2.5641,48.796],[2.563,48.7955],[2.5605,48.7945],[2.5592,48.7939],[2.5579,48.7932],[2.5572,48.7929],[2.5561,48.7925],[2.5557,48.7923],[2.5554,48.792],[2.5544,48.7927],[2.5551,48.7935],[2.5558,48.7944],[2.5542,48.7947],[2.5541,48.7947],[2.5535,48.7953],[2.5535,48.7956],[2.5534,48.7956],[2.5534,48.7965],[2.5534,48.7968],[2.5533,48.798],[2.5534,48.7983],[2.55,48.7978],[2.5491,48.7978],[2.5475,48.7975],[2.5474,48.7975],[2.5482,48.797],[2.5476,48.7969],[2.5477,48.7965],[2.5472,48.7949],[2.5468,48.7937],[2.5465,48.7929],[2.5459,48.7907],[2.5444,48.7907],[2.5425,48.7911],[2.5411,48.7913],[2.5401,48.7913],[2.5398,48.7913],[2.5393,48.7913],[2.539,48.7912],[2.5381,48.7913],[2.5374,48.7914],[2.533,48.7921],[2.5327,48.7921],[2.5325,48.792],[2.5323,48.7915],[2.5323,48.7913],[2.5317,48.7898],[2.5314,48.7888],[2.5311,48.788],[2.5309,48.7876],[2.5306,48.7868],[2.5305,48.7868],[2.5288,48.786],[2.5286,48.7859],[2.5275,48.785],[2.5257,48.7836],[2.5255,48.7836],[2.5249,48.7839],[2.5224,48.782],[2.5199,48.7835],[2.5201,48.7837],[2.5195,48.7839],[2.519,48.7842],[2.5184,48.7845],[2.5181,48.7847],[2.5186,48.7851],[2.5179,48.7855],[2.5181,48.7856],[2.5176,48.786],[2.517,48.7864],[2.5177,48.7868],[2.5184,48.7872],[2.519,48.7876],[2.5196,48.7881],[2.5201,48.7886],[2.5205,48.789],[2.5208,48.7894],[2.5212,48.79],[2.5216,48.7906],[2.5219,48.7913],[2.522,48.7913],[2.5224,48.792],[2.5227,48.7927],[2.5227,48.7931],[2.523,48.7939],[2.523,48.7943],[2.5233,48.795],[2.5235,48.7957],[2.5235,48.7961],[2.5235,48.7964],[2.5235,48.7966],[2.5234,48.7976],[2.5232,48.798],[2.5231,48.7987],[2.5231,48.7987],[2.5232,48.7989],[2.5232,48.7994],[2.5232,48.7996],[2.5231,48.7997],[2.523,48.8001],[2.523,48.8001],[2.5229,48.8015],[2.5229,48.8021],[2.5229,48.8023],[2.5226,48.8032],[2.5223,48.8042],[2.5242,48.8046],[2.5248,48.8047],[2.5249,48.8046],[2.5253,48.8047],[2.5262,48.8048],[2.526,48.8051],[2.526,48.8056],[2.5258,48.8059],[2.5255,48.8063],[2.5253,48.8066],[2.525,48.8068],[2.5257,48.8071],[2.526,48.807],[2.5263,48.8067],[2.5265,48.8064],[2.5267,48.8063],[2.5268,48.8061],[2.527,48.8056],[2.5271,48.8052],[2.5281,48.8052],[2.5288,48.8053],[2.5289,48.8056],[2.5289,48.8062],[2.5301,48.8061],[2.5302,48.806],[2.5327,48.806],[2.5331,48.806],[2.5333,48.8058],[2.5338,48.8059],[2.5347,48.8061],[2.5353,48.8063],[2.5359,48.8059],[2.5368,48.8059],[2.5373,48.806],[2.5394,48.806],[2.5396,48.8061],[2.5408,48.806],[2.5416,48.8059],[2.5427,48.8058],[2.5433,48.8057],[2.5435,48.8063],[2.5439,48.8061],[2.5444,48.8059],[2.5447,48.8057],[2.5451,48.8055],[2.5452,48.8053],[2.5453,48.805],[2.5455,48.8049],[2.5457,48.8047],[2.5468,48.8042],[2.5471,48.804],[2.5477,48.8038],[2.5482,48.8037],[2.5493,48.8035],[2.551,48.8032],[2.5512,48.8033],[2.5523,48.8039],[2.5527,48.8041],[2.554,48.8049],[2.5542,48.806],[2.5542,48.8064],[2.5541,48.8067],[2.554,48.8069],[2.5538,48.8073],[2.5538,48.8075],[2.5538,48.8076],[2.5542,48.8081],[2.5546,48.8081],[2.5548,48.8081],[2.5561,48.8079],[2.5566,48.8078],[2.5577,48.8076],[2.5582,48.8075],[2.5585,48.8076]]]}},"r":"7 programmes · 77 logements disponibles","p":[{"n":"Les Demeures des Coteaux","s":"les-demeures-des-coteaux","k":false,"a":48.792,"o":2.529,"z":false,"u":"chennevieres-sur-marne/les-demeures-des-coteaux/","l":"Livré","d":"2 logements disponibles"},{"n":"Opportunity","s":"opportunity","k":false,"a":48.8,"o":2.544,"z":false,"u":"chennevieres-sur-marne/opportunity/","l":"Livré","d":"1 logement disponible"},{"n":"L'Opaline","s":"l-opaline","k":false,"a":48.791,"o":2.555,"z":false,"u":"chennevieres-sur-marne/l-opaline/","l":"1er trimestre 2027","d":"3 logements disponibles"},{"n":"L'Orée - Chennevières-sur-Marne","s":"l-oree-chennevieres-sur-marne","k":false,"a":48.8,"o":2.559,"z":false,"u":"chennevieres-sur-marne/l-oree-chennevieres-sur-marne/","l":"1er trimestre 2028","d":"14 logements disponibles"},{"n":"Le Discovery","s":"le-discovery","k":false,"a":48.801,"o":2.541,"z":false,"u":"chennevieres-sur-marne/le-discovery/","l":"1er semestre 2028","d":"18 logements disponibles"},{"n":"L'Atrium","s":"l-atrium","k":false,"a":48.802,"o":2.54,"z":false,"u":"chennevieres-sur-marne/l-atrium/","l":"4e trimestre 2028","d":"24 logements disponibles"},{"n":"La Vicomté","s":"la-vicomte","k":false,"a":48.801,"o":2.541,"z":false,"u":"chennevieres-sur-marne/la-vicomte/","l":"2e semestre 2028","d":"15 logements disponibles"},{"n":"65 Coeuilly","s":"65-coeuilly","k":true,"a":48.795,"o":2.544,"z":true,"u":"chennevieres-sur-marne/65-coeuilly/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

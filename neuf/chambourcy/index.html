@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Chambourcy</p>
   <h1>Immobilier neuf à Chambourcy</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 31 logements disponibles à Chambourcy (78240). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 31 logements disponibles à Chambourcy (78240).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>31</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:73%"></s></i><em>8</em></div><div class="barre"><span>T3</span><i><s style="width:55%"></s></i><em>6</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>11</em></div><div class="barre"><span>T5+</span><i><s style="width:55%"></s></i><em>6</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Chambourcy</h2>
-  <div class="bloc guide">
-    
-    
-    
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Chambourcy</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="la-porte-de-chambourcy/">La Porte de Chambourcy</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2026</dd><dt>Transport</dt><dd>Fourqueux - Bel Air (T13) · 29 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">31 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 4e trim. 2026 · 29 min de Fourqueux - Bel Air (T13)</p>
+  <div class="bas"><span class="dispo">31 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Chambourcy : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chambourcy">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Chambourcy en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>31</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:73%"></s></i><em>8</em></div><div class="barre"><span>T3</span><i><s style="width:55%"></s></i><em>6</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>11</em></div><div class="barre"><span>T5+</span><i><s style="width:55%"></s></i><em>6</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Chambourcy">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"chambourcy","villes":[{"v":"Chambourcy","s":"chambourcy","cp":"78240","i":"78133","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[1.9984,48.8914],[1.9986,48.8914],[1.9989,48.8915],[1.9995,48.8917],[2.0001,48.892],[2.0004,48.8922],[2.0008,48.8923],[2.0013,48.8924],[2.0016,48.8924],[2.0018,48.8926],[2.0018,48.8927],[2.002,48.893],[2.002,48.8933],[2.0022,48.8932],[2.0025,48.893],[2.0027,48.893],[2.0033,48.8931],[2.0036,48.8931],[2.0039,48.8934],[2.0039,48.8935],[2.0043,48.8939],[2.0046,48.894],[2.0051,48.8941],[2.0058,48.8941],[2.0066,48.8942],[2.0073,48.8944],[2.0074,48.8945],[2.008,48.8947],[2.0084,48.8949],[2.0086,48.8951],[2.0088,48.8952],[2.0092,48.8954],[2.0098,48.8956],[2.0106,48.8959],[2.0113,48.8959],[2.0116,48.896],[2.0123,48.8962],[2.0126,48.8963],[2.0128,48.8962],[2.0131,48.8961],[2.0137,48.8958],[2.0145,48.8954],[2.0151,48.895],[2.016,48.8944],[2.0161,48.8944],[2.0168,48.8941],[2.017,48.8939],[2.0176,48.8934],[2.0179,48.8932],[2.0181,48.8931],[2.0185,48.893],[2.0188,48.893],[2.0196,48.8931],[2.0201,48.8931],[2.0209,48.8929],[2.0216,48.8928],[2.0219,48.8928],[2.0224,48.8931],[2.0228,48.8934],[2.0242,48.8939],[2.0246,48.894],[2.025,48.8941],[2.0257,48.8942],[2.0264,48.8944],[2.0271,48.8947],[2.0276,48.8949],[2.0281,48.8952],[2.0274,48.8966],[2.0264,48.8973],[2.0273,48.8978],[2.0278,48.898],[2.0288,48.8983],[2.0292,48.8985],[2.0294,48.8989],[2.0297,48.8994],[2.0297,48.8994],[2.0299,48.8999],[2.03,48.9001],[2.0301,48.9004],[2.0301,48.9007],[2.03,48.9011],[2.0299,48.9019],[2.03,48.9023],[2.0299,48.9026],[2.03,48.9027],[2.0299,48.903],[2.0298,48.9032],[2.0294,48.904],[2.0287,48.904],[2.0287,48.9042],[2.0281,48.9042],[2.0281,48.9052],[2.0282,48.9055],[2.0284,48.9058],[2.0274,48.9058],[2.0273,48.907],[2.0273,48.9084],[2.027,48.9084],[2.0274,48.9094],[2.0278,48.9094],[2.0278,48.9094],[2.0282,48.91],[2.029,48.9116],[2.0293,48.9121],[2.0271,48.9126],[2.0273,48.9129],[2.0282,48.9138],[2.0287,48.9145],[2.0287,48.9147],[2.029,48.9152],[2.0292,48.9154],[2.0296,48.9159],[2.0297,48.916],[2.0306,48.9169],[2.0308,48.917],[2.033,48.9167],[2.0338,48.9166],[2.0348,48.9166],[2.0364,48.9167],[2.0372,48.9166],[2.0397,48.9165],[2.0396,48.917],[2.0401,48.9167],[2.0409,48.9163],[2.0414,48.9159],[2.0422,48.9153],[2.0424,48.915],[2.0433,48.9144],[2.0441,48.9138],[2.0444,48.9136],[2.0448,48.9134],[2.0453,48.913],[2.0457,48.9128],[2.046,48.9126],[2.0474,48.9116],[2.0475,48.9114],[2.0478,48.9112],[2.0481,48.911],[2.0495,48.9099],[2.0503,48.9092],[2.0512,48.9086],[2.0524,48.9078],[2.0526,48.9077],[2.0529,48.9075],[2.0533,48.9073],[2.0538,48.9071],[2.0536,48.9062],[2.0533,48.9054],[2.0532,48.9051],[2.0542,48.9047],[2.055,48.9044],[2.0544,48.9035],[2.0534,48.9017],[2.0531,48.9012],[2.0526,48.9006],[2.0523,48.8997],[2.0523,48.8994],[2.0535,48.8987],[2.0544,48.8977],[2.0543,48.8975],[2.0539,48.8977],[2.0526,48.8967],[2.0518,48.8961],[2.0511,48.8956],[2.051,48.8955],[2.0507,48.8953],[2.0504,48.8951],[2.05,48.8947],[2.0498,48.8943],[2.0497,48.8941],[2.0499,48.8939],[2.0498,48.8935],[2.0497,48.8931],[2.0497,48.8925],[2.0499,48.892],[2.05,48.8915],[2.05,48.8914],[2.0497,48.8914],[2.0477,48.892],[2.0469,48.8922],[2.0462,48.8924],[2.0456,48.8914],[2.0445,48.8896],[2.044,48.8888],[2.0435,48.8879],[2.043,48.8872],[2.0426,48.8865],[2.0421,48.8857],[2.0414,48.8845],[2.0412,48.884],[2.0404,48.8828],[2.0398,48.8818],[2.0394,48.8813],[2.0385,48.8798],[2.0377,48.8783],[2.0372,48.8776],[2.029,48.88],[2.0242,48.8814],[2.0218,48.8821],[2.0212,48.8823],[2.0204,48.8825],[2.02,48.8826],[2.0189,48.8829],[2.0178,48.8833],[2.0165,48.8838],[2.0156,48.8843],[2.0151,48.8845],[2.0131,48.8851],[2.0105,48.8863],[2.0101,48.8864],[2.009,48.8868],[2.0065,48.8879],[2.0054,48.8883],[2.0022,48.8897],[1.9984,48.8914]]]}},"r":"1 programme · 31 logements disponibles","p":[{"n":"La Porte de Chambourcy","s":"la-porte-de-chambourcy","k":false,"a":48.902,"o":2.042,"z":true,"u":"chambourcy/la-porte-de-chambourcy/","l":"4e trimestre 2026","d":"31 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

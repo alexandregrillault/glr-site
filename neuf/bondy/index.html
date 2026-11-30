@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,58 +354,53 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Bondy</p>
   <h1>Immobilier neuf à Bondy</h1>
   <hr class="filet">
-  <p class="chapo">1 programme et 23 logements disponibles à Bondy (93140). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 23 logements disponibles à Bondy (93140).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>23</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>5</b><span>types de logements</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:10%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:40%"></s></i><em>4</em></div><div class="barre"><span>T3</span><i><s style="width:80%"></s></i><em>8</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Bondy</h2>
-  <div class="bloc guide">
-    
-    
-    
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Bondy</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="les-reflets-de-l-ourcq/">Les Reflets De L&#39;ourcq</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Pont de Bondy (T1) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">23 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="villa-des-lauriers/">Villa des Lauriers</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Pont de Bondy (T1) · 14 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2028 · 8 min de Pont de Bondy (T1)</p>
+  <div class="bas"><span class="dispo">23 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="villa-des-lauriers/">Villa des Lauriers</a></h3>
+  <p class="meta">14 min de Pont de Bondy (T1)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Bondy : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bondy">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Bondy en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>23</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:10%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:40%"></s></i><em>4</em></div><div class="barre"><span>T3</span><i><s style="width:80%"></s></i><em>8</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bondy">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -402,7 +410,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"bondy","villes":[{"v":"Bondy","s":"bondy","cp":"93140","i":"93010","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4744,48.9184],[2.4751,48.9186],[2.4761,48.9189],[2.476,48.9191],[2.477,48.9202],[2.4795,48.9199],[2.4794,48.9197],[2.4794,48.9187],[2.4794,48.9184],[2.4805,48.9183],[2.4822,48.9181],[2.4823,48.9185],[2.4853,48.9178],[2.4861,48.9187],[2.4869,48.9187],[2.4887,48.9186],[2.4887,48.9186],[2.4891,48.9182],[2.4896,48.9179],[2.4903,48.9175],[2.4904,48.9175],[2.4913,48.9174],[2.4914,48.9174],[2.4919,48.9169],[2.4922,48.916],[2.4918,48.9147],[2.4916,48.914],[2.4914,48.9134],[2.4914,48.913],[2.4912,48.912],[2.4912,48.9115],[2.4912,48.9113],[2.4912,48.9107],[2.4911,48.9101],[2.491,48.9098],[2.4906,48.9092],[2.4905,48.909],[2.4923,48.9079],[2.4923,48.9076],[2.4902,48.9073],[2.4903,48.9069],[2.4909,48.9069],[2.4913,48.9069],[2.4937,48.9073],[2.4937,48.9057],[2.4941,48.9057],[2.4973,48.9058],[2.4973,48.9055],[2.4972,48.9051],[2.4971,48.9047],[2.4975,48.9047],[2.4993,48.9047],[2.4993,48.9048],[2.4999,48.9046],[2.4997,48.9039],[2.4994,48.9029],[2.4992,48.902],[2.4993,48.902],[2.4995,48.902],[2.499,48.9008],[2.4989,48.9008],[2.4988,48.9004],[2.4987,48.9002],[2.4985,48.8996],[2.4979,48.8997],[2.4972,48.8997],[2.4966,48.8984],[2.4964,48.8984],[2.496,48.8982],[2.4958,48.898],[2.4955,48.8978],[2.4961,48.8975],[2.4958,48.8971],[2.4956,48.8967],[2.4957,48.8967],[2.4983,48.8961],[2.5002,48.8957],[2.4994,48.8947],[2.4985,48.8937],[2.4981,48.8931],[2.4978,48.8925],[2.4977,48.8922],[2.4971,48.8911],[2.4972,48.8911],[2.4982,48.8909],[2.4981,48.8901],[2.4977,48.8902],[2.4972,48.89],[2.4971,48.8899],[2.4966,48.8896],[2.4961,48.8895],[2.4959,48.8894],[2.4955,48.8893],[2.495,48.8895],[2.4921,48.8902],[2.4919,48.8903],[2.4911,48.8909],[2.4899,48.8884],[2.4899,48.8883],[2.488,48.8884],[2.4874,48.8884],[2.487,48.8871],[2.487,48.887],[2.4864,48.8871],[2.4832,48.8876],[2.4823,48.8878],[2.4809,48.888],[2.4803,48.8882],[2.4796,48.8885],[2.4789,48.8887],[2.4779,48.8892],[2.4776,48.889],[2.4774,48.8888],[2.477,48.8888],[2.4766,48.8888],[2.4753,48.8888],[2.4747,48.8889],[2.4723,48.889],[2.4717,48.889],[2.4713,48.8891],[2.4713,48.8892],[2.4715,48.8895],[2.4719,48.8901],[2.4722,48.8909],[2.4723,48.8913],[2.4725,48.8922],[2.4727,48.8928],[2.4734,48.8936],[2.4735,48.8937],[2.4737,48.8941],[2.4745,48.8951],[2.4737,48.8953],[2.4729,48.8955],[2.4728,48.8956],[2.4729,48.8957],[2.4738,48.897],[2.4746,48.8981],[2.474,48.8983],[2.4691,48.8995],[2.4692,48.8999],[2.4695,48.9008],[2.4697,48.9012],[2.47,48.9019],[2.4705,48.9026],[2.4707,48.903],[2.4707,48.9036],[2.4707,48.9039],[2.4702,48.905],[2.4709,48.9051],[2.4714,48.907],[2.4715,48.9076],[2.4716,48.9077],[2.4722,48.908],[2.4723,48.9081],[2.4729,48.9089],[2.4732,48.9093],[2.4736,48.9098],[2.4741,48.9104],[2.4747,48.9112],[2.475,48.9116],[2.4759,48.9124],[2.476,48.9125],[2.4762,48.9129],[2.4762,48.9132],[2.476,48.9135],[2.4758,48.914],[2.4757,48.9142],[2.4757,48.9149],[2.4755,48.9159],[2.4755,48.9164],[2.4754,48.917],[2.4755,48.9171],[2.4757,48.9173],[2.4755,48.9175],[2.4744,48.9183],[2.4744,48.9184]]]}},"r":"1 programme · 23 logements disponibles","p":[{"n":"Les Reflets De L'ourcq","s":"les-reflets-de-l-ourcq","k":false,"a":48.908,"o":2.476,"z":false,"u":"bondy/les-reflets-de-l-ourcq/","l":"4e trimestre 2028","d":"23 logements disponibles"},{"n":"Villa des Lauriers","s":"villa-des-lauriers","k":true,"a":48.904,"o":2.485,"z":true,"u":"bondy/villa-des-lauriers/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

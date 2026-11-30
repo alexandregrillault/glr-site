@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,72 +354,63 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Pantin</p>
   <h1>Immobilier neuf à Pantin</h1>
   <hr class="filet">
-  <p class="chapo">3 programmes de 3 promoteurs et 42 logements disponibles à Pantin (93500). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">3 programmes neufs, 42 logements disponibles à Pantin (93500).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>42</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:11%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:32%"></s></i><em>6</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>19</em></div><div class="barre"><span>T4</span><i><s style="width:79%"></s></i><em>15</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2029</span><i><s style="width:50%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Pantin</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Pantin est en zone A bis pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Pantin</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3 T4">
   <h3><a href="symbiose/">Symbiose</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Fort d&#39;Aubervilliers (M7) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">14 logements disponibles</span></div>
+  <p class="meta">T3 au T4 · livraison 2e trim. 2028 · 7 min de Fort d&#39;Aubervilliers (M7)</p>
+  <div class="bas"><span class="dispo">14 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="les-jardins-kleber/">Les Jardins Kléber</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Église de Pantin (M5) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">12 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 2e trim. 2028 · 9 min de Église de Pantin (M5)</p>
+  <div class="bas"><span class="dispo">12 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="ateliers-gambetta-mehul/">Ateliers Gambetta Mehul</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Église de Pantin (M5) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">16 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="promenade-nodier/">Promenade Nodier</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Pantin (RER E) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T4 · livraison 1er trim. 2029 · 6 min de Église de Pantin (M5)</p>
+  <div class="bas"><span class="dispo">16 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="promenade-nodier/">Promenade Nodier</a></h3>
+  <p class="meta">9 min de Pantin (RER E)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Pantin : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Pantin">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Pantin en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>3</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>42</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:11%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:32%"></s></i><em>6</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>19</em></div><div class="barre"><span>T4</span><i><s style="width:79%"></s></i><em>15</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2029</span><i><s style="width:50%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Pantin est en zone A bis pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Pantin">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -416,7 +420,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"pantin","villes":[{"v":"Pantin","s":"pantin","cp":"93500","i":"93055","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4277,48.8959],[2.4272,48.8943],[2.4268,48.8932],[2.4266,48.8929],[2.4262,48.8929],[2.4261,48.893],[2.4256,48.893],[2.4254,48.8931],[2.4253,48.8928],[2.4252,48.8921],[2.4243,48.8922],[2.4241,48.8916],[2.4245,48.8915],[2.4244,48.891],[2.424,48.891],[2.4238,48.8905],[2.4225,48.8891],[2.4227,48.889],[2.4224,48.8876],[2.4217,48.8873],[2.4215,48.8871],[2.4214,48.887],[2.4209,48.8867],[2.4206,48.8866],[2.4202,48.8868],[2.4201,48.8865],[2.4197,48.8861],[2.4194,48.8857],[2.4187,48.8848],[2.4173,48.884],[2.417,48.8842],[2.4171,48.8843],[2.417,48.8845],[2.4157,48.8842],[2.4155,48.8841],[2.415,48.8837],[2.4146,48.8834],[2.413,48.8831],[2.4131,48.8836],[2.4127,48.8835],[2.4117,48.8832],[2.4115,48.8832],[2.4116,48.8834],[2.4116,48.8838],[2.4114,48.884],[2.4114,48.8843],[2.4111,48.8849],[2.4105,48.8846],[2.4103,48.8852],[2.4101,48.8857],[2.41,48.8861],[2.41,48.8865],[2.41,48.8872],[2.4103,48.8873],[2.4102,48.8883],[2.4101,48.8891],[2.4093,48.889],[2.4092,48.8888],[2.4089,48.8887],[2.4074,48.8884],[2.4062,48.8883],[2.4051,48.8883],[2.4037,48.8884],[2.4025,48.8885],[2.4015,48.8886],[2.4017,48.8896],[2.4007,48.8896],[2.4,48.8896],[2.3989,48.8895],[2.3989,48.8897],[2.3982,48.8926],[2.398,48.8935],[2.3979,48.8939],[2.3977,48.8946],[2.3976,48.8947],[2.3969,48.8959],[2.3956,48.8982],[2.3955,48.8983],[2.3934,48.8994],[2.3928,48.8998],[2.3924,48.9],[2.3918,48.9004],[2.3908,48.9009],[2.3906,48.9009],[2.3893,48.9012],[2.3895,48.9013],[2.3903,48.902],[2.3911,48.9027],[2.3932,48.9047],[2.3945,48.9059],[2.3963,48.9076],[2.398,48.9091],[2.3988,48.9099],[2.4004,48.9113],[2.4029,48.9099],[2.4061,48.9085],[2.4083,48.9081],[2.4101,48.9099],[2.4115,48.9113],[2.4113,48.9114],[2.4107,48.9118],[2.4102,48.9121],[2.4096,48.9125],[2.4092,48.9128],[2.4075,48.9139],[2.4056,48.9145],[2.4044,48.915],[2.4076,48.918],[2.4085,48.9177],[2.4091,48.9174],[2.4093,48.9172],[2.4101,48.9166],[2.4103,48.9165],[2.4109,48.9163],[2.4125,48.9157],[2.4129,48.9155],[2.4129,48.9154],[2.4132,48.9143],[2.4133,48.9138],[2.4134,48.9136],[2.4136,48.9134],[2.4139,48.9132],[2.414,48.913],[2.4142,48.9127],[2.4144,48.9124],[2.4152,48.9121],[2.4153,48.912],[2.415,48.9116],[2.4146,48.9111],[2.4141,48.9106],[2.413,48.9097],[2.413,48.9097],[2.4146,48.9089],[2.414,48.9084],[2.4134,48.9079],[2.4128,48.9073],[2.4122,48.9068],[2.4116,48.9062],[2.4134,48.9054],[2.4152,48.9046],[2.4166,48.9038],[2.4174,48.9036],[2.4177,48.9034],[2.4181,48.9032],[2.4198,48.9025],[2.4213,48.9021],[2.422,48.9008],[2.4242,48.8967],[2.424,48.8952],[2.4256,48.8955],[2.4277,48.8959]]]}},"r":"3 programmes · 42 logements disponibles","p":[{"n":"Symbiose","s":"symbiose","k":false,"a":48.911,"o":2.4,"z":false,"u":"pantin/symbiose/","l":"2e trimestre 2028","d":"14 logements disponibles"},{"n":"Les Jardins Kléber","s":"les-jardins-kleber","k":false,"a":48.887,"o":2.41,"z":false,"u":"pantin/les-jardins-kleber/","l":"2e trimestre 2028","d":"12 logements disponibles"},{"n":"Ateliers Gambetta Mehul","s":"ateliers-gambetta-mehul","k":false,"a":48.889,"o":2.411,"z":false,"u":"pantin/ateliers-gambetta-mehul/","l":"1er trimestre 2029","d":"16 logements disponibles"},{"n":"Promenade Nodier","s":"promenade-nodier","k":true,"a":48.901,"o":2.409,"z":true,"u":"pantin/promenade-nodier/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

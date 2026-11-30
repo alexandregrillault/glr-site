@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Arnouville</p>
   <h1>Immobilier neuf à Arnouville</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 25 logements disponibles à Arnouville (95400). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 25 logements disponibles à Arnouville (95400).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>25</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:9%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:27%"></s></i><em>3</em></div><div class="barre"><span>T3</span><i><s style="width:82%"></s></i><em>9</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>11</em></div><div class="barre"><span>T5+</span><i><s style="width:9%"></s></i><em>1</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Arnouville</h2>
-  <div class="bloc guide">
-    
-    
-    
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Arnouville</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="villa-camilla/">Villa Camilla</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Villiers-le-Bel - Gonesse - Arnouville (RER D) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">25 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2028 · 4 min de Villiers-le-Bel - Gonesse - Arnouville (RER D)</p>
+  <div class="bas"><span class="dispo">25 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Arnouville : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Arnouville">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Arnouville en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>25</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:9%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:27%"></s></i><em>3</em></div><div class="barre"><span>T3</span><i><s style="width:82%"></s></i><em>9</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>11</em></div><div class="barre"><span>T5+</span><i><s style="width:9%"></s></i><em>1</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Arnouville">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"arnouville","villes":[{"v":"Arnouville","s":"arnouville","cp":"95400","i":"95019","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4324,48.9801],[2.4324,48.9799],[2.4322,48.9798],[2.4317,48.9795],[2.4309,48.9789],[2.4305,48.9788],[2.4291,48.9783],[2.4272,48.9776],[2.4268,48.9774],[2.4259,48.9771],[2.4252,48.9768],[2.4252,48.976],[2.425,48.9755],[2.4248,48.9752],[2.4248,48.9749],[2.4245,48.9749],[2.4242,48.9749],[2.4239,48.9752],[2.4235,48.9753],[2.4233,48.9755],[2.423,48.9758],[2.4226,48.9761],[2.4224,48.9763],[2.4223,48.9764],[2.4212,48.9766],[2.4212,48.9768],[2.4211,48.9769],[2.4211,48.9771],[2.4205,48.9773],[2.4197,48.9775],[2.4194,48.9776],[2.419,48.9778],[2.4187,48.9778],[2.4182,48.978],[2.4182,48.9778],[2.4178,48.9778],[2.4176,48.978],[2.4177,48.9781],[2.4166,48.9785],[2.4175,48.9799],[2.4174,48.9799],[2.4175,48.9801],[2.4172,48.9802],[2.4168,48.9805],[2.4162,48.9807],[2.4156,48.9809],[2.4152,48.9809],[2.4145,48.981],[2.414,48.981],[2.4131,48.981],[2.4123,48.9809],[2.41,48.9813],[2.4099,48.9814],[2.4088,48.9819],[2.4082,48.9822],[2.4076,48.9823],[2.4074,48.9826],[2.4072,48.9828],[2.4044,48.9829],[2.4041,48.983],[2.4039,48.9822],[2.4014,48.9827],[2.4018,48.9848],[2.4011,48.9848],[2.4017,48.9857],[2.4019,48.9861],[2.4023,48.9866],[2.4033,48.988],[2.4035,48.988],[2.4046,48.989],[2.4048,48.9889],[2.4057,48.9898],[2.4063,48.9895],[2.4071,48.9905],[2.4077,48.9913],[2.4082,48.9919],[2.4082,48.9919],[2.4093,48.9937],[2.4099,48.9935],[2.4101,48.9938],[2.411,48.9937],[2.4119,48.9936],[2.412,48.9938],[2.4127,48.9938],[2.4138,48.9938],[2.414,48.995],[2.414,48.9952],[2.415,48.9952],[2.4156,48.9952],[2.415,48.9965],[2.4145,48.998],[2.4146,48.9981],[2.4164,48.9982],[2.4165,48.9986],[2.417,48.9984],[2.4204,48.9963],[2.4222,48.9945],[2.4212,48.9943],[2.4218,48.9931],[2.4226,48.9932],[2.4231,48.9925],[2.4233,48.9921],[2.4241,48.9898],[2.4245,48.9887],[2.4249,48.9882],[2.4253,48.9876],[2.4255,48.9874],[2.426,48.9868],[2.4266,48.986],[2.4269,48.9854],[2.4273,48.9854],[2.4296,48.9837],[2.4302,48.9832],[2.4306,48.9829],[2.4308,48.9826],[2.4311,48.9822],[2.4312,48.982],[2.4319,48.9809],[2.4323,48.9803],[2.4324,48.9801]]]}},"r":"1 programme · 25 logements disponibles","p":[{"n":"Villa Camilla","s":"villa-camilla","k":false,"a":48.996,"o":2.416,"z":false,"u":"arnouville/villa-camilla/","l":"4e trimestre 2028","d":"25 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

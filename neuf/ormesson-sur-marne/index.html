@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,52 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Ormesson-sur-Marne</p>
   <h1>Immobilier neuf à Ormesson-sur-Marne</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 25 logements disponibles à Ormesson-sur-Marne (94490). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 25 logements disponibles à Ormesson-sur-Marne (94490).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>25</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:10%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:40%"></s></i><em>4</em></div><div class="barre"><span>T3</span><i><s style="width:90%"></s></i><em>9</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T5+</span><i><s style="width:10%"></s></i><em>1</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Ormesson-sur-Marne</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="horizon/">Horizon</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Sucy - Bonneuil (RER A) · 18 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">15 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2028 · 18 min de Sucy - Bonneuil (RER A)</p>
+  <div class="bas"><span class="dispo">15 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="essencia/">Essencia</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">10 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 1er trim. 2029</p>
+  <div class="bas"><span class="dispo">10 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Ormesson-sur-Marne : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Ormesson-sur-Marne">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Ormesson-sur-Marne en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>25</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:10%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:40%"></s></i><em>4</em></div><div class="barre"><span>T3</span><i><s style="width:90%"></s></i><em>9</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T5+</span><i><s style="width:10%"></s></i><em>1</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Ormesson-sur-Marne">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -396,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"ormesson-sur-marne","villes":[{"v":"Ormesson-sur-Marne","s":"ormesson-sur-marne","cp":"94490","i":"94055","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.5619,48.7879],[2.5615,48.7877],[2.5607,48.7875],[2.5595,48.7871],[2.559,48.787],[2.5581,48.7867],[2.5575,48.7865],[2.5571,48.7863],[2.5567,48.786],[2.5561,48.7853],[2.5551,48.7844],[2.5546,48.784],[2.5542,48.7836],[2.5538,48.7833],[2.5535,48.7833],[2.5525,48.7832],[2.5518,48.7831],[2.5511,48.7829],[2.5504,48.7828],[2.5497,48.7823],[2.5495,48.7823],[2.5481,48.7824],[2.5477,48.7824],[2.5469,48.7824],[2.546,48.7823],[2.5456,48.7823],[2.5449,48.7825],[2.5446,48.7825],[2.5409,48.781],[2.5408,48.7807],[2.5407,48.7805],[2.5403,48.7802],[2.5401,48.78],[2.5397,48.7798],[2.5393,48.7797],[2.5391,48.7796],[2.5391,48.7794],[2.5389,48.7793],[2.5384,48.779],[2.5383,48.779],[2.5379,48.7788],[2.5379,48.7787],[2.5378,48.7785],[2.538,48.7784],[2.538,48.7783],[2.5375,48.7781],[2.5365,48.7774],[2.5364,48.7773],[2.5361,48.7771],[2.5355,48.777],[2.5351,48.777],[2.535,48.7769],[2.5347,48.777],[2.5346,48.7771],[2.534,48.777],[2.5333,48.777],[2.5329,48.7769],[2.5327,48.7769],[2.5326,48.7768],[2.5324,48.7768],[2.5323,48.7769],[2.532,48.7768],[2.532,48.7767],[2.5317,48.7766],[2.5314,48.7767],[2.5313,48.7767],[2.5312,48.7765],[2.5311,48.7766],[2.531,48.7766],[2.531,48.7765],[2.5309,48.7764],[2.5308,48.7765],[2.5305,48.7765],[2.5306,48.7768],[2.5304,48.777],[2.5304,48.7771],[2.5302,48.7771],[2.5299,48.7773],[2.5302,48.7773],[2.5299,48.7775],[2.5297,48.7774],[2.5296,48.7774],[2.5297,48.7776],[2.5294,48.7776],[2.5295,48.7777],[2.5295,48.7778],[2.5297,48.7779],[2.5297,48.778],[2.5294,48.7781],[2.5293,48.7781],[2.5292,48.7782],[2.529,48.7781],[2.5287,48.7782],[2.5285,48.7781],[2.5283,48.7782],[2.5282,48.7782],[2.5279,48.7781],[2.5276,48.7781],[2.5275,48.7779],[2.5273,48.7777],[2.5273,48.7776],[2.5272,48.7774],[2.5273,48.7773],[2.527,48.7772],[2.5268,48.7771],[2.5261,48.777],[2.5256,48.7769],[2.5252,48.7769],[2.5247,48.7769],[2.524,48.7768],[2.5237,48.7767],[2.5233,48.7768],[2.5229,48.7769],[2.5225,48.7769],[2.522,48.7769],[2.5212,48.7768],[2.5204,48.7768],[2.5203,48.7769],[2.5205,48.777],[2.5206,48.7772],[2.5209,48.7776],[2.5211,48.7778],[2.5219,48.7787],[2.5222,48.7791],[2.5226,48.7796],[2.5199,48.7808],[2.5197,48.7809],[2.5158,48.7809],[2.5147,48.7809],[2.5124,48.7809],[2.5123,48.7809],[2.5124,48.7812],[2.5127,48.7814],[2.515,48.7832],[2.5152,48.7833],[2.5153,48.7836],[2.5154,48.7838],[2.5156,48.7839],[2.5162,48.7841],[2.5165,48.7844],[2.5176,48.7852],[2.5179,48.7855],[2.5186,48.7851],[2.5181,48.7847],[2.5184,48.7845],[2.519,48.7842],[2.5195,48.7839],[2.5201,48.7837],[2.5199,48.7835],[2.5224,48.782],[2.5249,48.7839],[2.5255,48.7836],[2.5257,48.7836],[2.5275,48.785],[2.5286,48.7859],[2.5288,48.786],[2.5305,48.7868],[2.5306,48.7868],[2.5309,48.7876],[2.5311,48.788],[2.5314,48.7888],[2.5317,48.7898],[2.5323,48.7913],[2.5323,48.7915],[2.5325,48.792],[2.5327,48.7921],[2.533,48.7921],[2.5374,48.7914],[2.5381,48.7913],[2.539,48.7912],[2.5393,48.7913],[2.5398,48.7913],[2.5401,48.7913],[2.5411,48.7913],[2.5425,48.7911],[2.5444,48.7907],[2.5459,48.7907],[2.5465,48.7929],[2.5468,48.7937],[2.5472,48.7949],[2.5477,48.7965],[2.5476,48.7969],[2.5482,48.797],[2.5474,48.7975],[2.5475,48.7975],[2.5491,48.7978],[2.55,48.7978],[2.5534,48.7983],[2.5533,48.798],[2.5534,48.7968],[2.5534,48.7965],[2.5534,48.7956],[2.5535,48.7956],[2.5535,48.7953],[2.5541,48.7947],[2.5542,48.7947],[2.5558,48.7944],[2.5551,48.7935],[2.5544,48.7927],[2.5554,48.792],[2.5556,48.7918],[2.556,48.7916],[2.5567,48.7911],[2.5571,48.7908],[2.5579,48.7903],[2.5585,48.79],[2.5601,48.7894],[2.5604,48.7892],[2.5609,48.7889],[2.5614,48.7885],[2.5616,48.7882],[2.5619,48.7879]]]}},"r":"2 programmes · 25 logements disponibles","p":[{"n":"Horizon","s":"horizon","k":false,"a":48.781,"o":2.52,"z":false,"u":"ormesson-sur-marne/horizon/","l":"4e trimestre 2028","d":"15 logements disponibles"},{"n":"Essencia","s":"essencia","k":false,"a":48.791,"o":2.549,"z":false,"u":"ormesson-sur-marne/essencia/","l":"1er trimestre 2029","d":"10 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

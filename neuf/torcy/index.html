@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,66 +354,58 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Torcy</p>
   <h1>Immobilier neuf à Torcy</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 24 logements disponibles à Torcy (77200). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 24 logements disponibles à Torcy (77200).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>24</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:8%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:54%"></s></i><em>7</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>13</em></div><div class="barre"><span>T4</span><i><s style="width:23%"></s></i><em>3</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Torcy</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T4">
   <h3><a href="reflet-marne/">Reflet Marne</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Torcy (RER A) · 21 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · déjà livré · 21 min de Torcy (RER A)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="marne-sens/">Marne &amp; Sens</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Vaires - Torcy (ligne P) · 26 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">22 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="les-jardins-d-aragon/">Les Jardins d&#39;Aragon</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Torcy (RER A) · 21 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="plaine-nature/">Plaine Nature</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Torcy (RER A) · 21 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2028 · 26 min de Vaires - Torcy (ligne P)</p>
+  <div class="bas"><span class="dispo">22 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="les-jardins-d-aragon/">Les Jardins d&#39;Aragon</a></h3>
+  <p class="meta">21 min de Torcy (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="plaine-nature/">Plaine Nature</a></h3>
+  <p class="meta">21 min de Torcy (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Torcy : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Torcy">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Torcy en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>24</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:8%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:54%"></s></i><em>7</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>13</em></div><div class="barre"><span>T4</span><i><s style="width:23%"></s></i><em>3</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Torcy">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -410,7 +415,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"torcy","villes":[{"v":"Torcy","s":"torcy","cp":"77200","i":"77468","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.6658,48.8323],[2.6649,48.8323],[2.6616,48.8324],[2.6603,48.8324],[2.6588,48.8324],[2.6579,48.8324],[2.6579,48.8329],[2.6569,48.8341],[2.6567,48.8342],[2.6558,48.8353],[2.6557,48.8354],[2.6556,48.8356],[2.6555,48.8357],[2.6556,48.8359],[2.6552,48.8362],[2.6548,48.8364],[2.6547,48.8364],[2.6541,48.8368],[2.6538,48.8371],[2.6536,48.8372],[2.6533,48.8371],[2.6533,48.8373],[2.6532,48.8374],[2.653,48.8373],[2.6529,48.8372],[2.6527,48.8372],[2.6527,48.8373],[2.6523,48.8373],[2.6521,48.8377],[2.6516,48.8381],[2.6512,48.8382],[2.6501,48.8381],[2.65,48.8389],[2.6491,48.8388],[2.6486,48.8416],[2.6486,48.8419],[2.6485,48.842],[2.6481,48.8422],[2.6457,48.8426],[2.6454,48.8428],[2.6411,48.8431],[2.6399,48.8432],[2.6394,48.8434],[2.6382,48.8451],[2.638,48.8454],[2.6376,48.8457],[2.6365,48.847],[2.6341,48.848],[2.633,48.8485],[2.6328,48.8488],[2.6319,48.8501],[2.6321,48.8505],[2.6321,48.8507],[2.6315,48.8512],[2.6299,48.8518],[2.6296,48.8523],[2.6295,48.8527],[2.6294,48.8533],[2.6292,48.8538],[2.6291,48.854],[2.6291,48.8556],[2.6295,48.857],[2.6295,48.8574],[2.6308,48.8574],[2.6321,48.8574],[2.6337,48.8574],[2.6354,48.8574],[2.6359,48.8575],[2.6366,48.8576],[2.6373,48.8578],[2.6382,48.8582],[2.6388,48.8585],[2.639,48.8587],[2.6393,48.8589],[2.6396,48.8594],[2.6398,48.8596],[2.6403,48.86],[2.6405,48.8601],[2.6409,48.8603],[2.6417,48.8608],[2.6422,48.8612],[2.6428,48.8616],[2.6433,48.8619],[2.6437,48.862],[2.6444,48.8622],[2.6449,48.8624],[2.6454,48.8627],[2.6459,48.863],[2.6464,48.8634],[2.6468,48.8637],[2.647,48.864],[2.6477,48.8648],[2.6479,48.865],[2.6483,48.8655],[2.6485,48.8658],[2.6489,48.8661],[2.6494,48.8666],[2.6507,48.8677],[2.6513,48.8683],[2.6514,48.8685],[2.6516,48.8688],[2.6519,48.8691],[2.6523,48.8693],[2.6529,48.8699],[2.6534,48.8702],[2.6537,48.8704],[2.6543,48.8708],[2.6554,48.8713],[2.6563,48.8716],[2.6573,48.872],[2.6584,48.8724],[2.659,48.8727],[2.6595,48.8729],[2.6602,48.8733],[2.6606,48.8736],[2.661,48.874],[2.6611,48.8741],[2.6613,48.8743],[2.6617,48.8745],[2.6621,48.8742],[2.6622,48.874],[2.6634,48.8702],[2.6646,48.8661],[2.6648,48.8654],[2.6655,48.863],[2.6657,48.8625],[2.6661,48.8613],[2.6659,48.8614],[2.6655,48.8613],[2.6648,48.8613],[2.664,48.8611],[2.6634,48.8605],[2.663,48.8601],[2.6629,48.8599],[2.6633,48.8589],[2.6634,48.8586],[2.6635,48.8578],[2.6635,48.8576],[2.6634,48.8564],[2.6633,48.8563],[2.6623,48.856],[2.662,48.8559],[2.6618,48.8555],[2.6619,48.8542],[2.6619,48.8541],[2.6625,48.8539],[2.6632,48.8538],[2.6637,48.8537],[2.6634,48.8536],[2.663,48.8528],[2.6629,48.8526],[2.6627,48.8523],[2.6628,48.8522],[2.663,48.8521],[2.6631,48.8519],[2.6631,48.8518],[2.663,48.8509],[2.663,48.8508],[2.6627,48.8506],[2.6626,48.8504],[2.6626,48.8501],[2.6623,48.8501],[2.6626,48.8491],[2.6626,48.8487],[2.6623,48.8478],[2.6615,48.8471],[2.6604,48.8466],[2.6597,48.8465],[2.6606,48.8433],[2.6588,48.8431],[2.6586,48.843],[2.6585,48.8429],[2.6588,48.8417],[2.659,48.8418],[2.6591,48.8414],[2.659,48.8413],[2.6591,48.841],[2.6579,48.8409],[2.658,48.8405],[2.6581,48.8403],[2.658,48.8397],[2.658,48.8394],[2.6582,48.839],[2.6585,48.8384],[2.6591,48.8377],[2.6599,48.8367],[2.6601,48.8364],[2.6604,48.8357],[2.6606,48.8352],[2.6607,48.835],[2.661,48.8346],[2.6611,48.8343],[2.6615,48.8339],[2.6617,48.8336],[2.6623,48.8331],[2.6626,48.8328],[2.6627,48.8328],[2.6641,48.8334],[2.6646,48.8337],[2.6647,48.8337],[2.6658,48.8323]]]}},"r":"2 programmes · 24 logements disponibles","p":[{"n":"Reflet Marne","s":"reflet-marne","k":false,"a":48.853,"o":2.648,"z":true,"u":"torcy/reflet-marne/","l":"Livré","d":"2 logements disponibles"},{"n":"Marne & Sens","s":"marne-sens","k":false,"a":48.859,"o":2.649,"z":false,"u":"torcy/marne-sens/","l":"4e trimestre 2028","d":"22 logements disponibles"},{"n":"Les Jardins d'Aragon","s":"les-jardins-d-aragon","k":true,"a":48.853,"o":2.648,"z":true,"u":"torcy/les-jardins-d-aragon/","l":"","d":"Grille sur demande"},{"n":"Plaine Nature","s":"plaine-nature","k":true,"a":48.853,"o":2.648,"z":true,"u":"torcy/plaine-nature/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

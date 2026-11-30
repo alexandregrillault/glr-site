@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,107 +354,88 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Villejuif</p>
   <h1>Immobilier neuf à Villejuif</h1>
   <hr class="filet">
-  <p class="chapo">7 programmes de 3 promoteurs et 139 logements disponibles à Villejuif (94800). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">7 programmes neufs, 139 logements disponibles à Villejuif (94800).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>7</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>139</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>3</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:1%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:32%"></s></i><em>24</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>76</em></div><div class="barre"><span>T4</span><i><s style="width:47%"></s></i><em>36</em></div><div class="barre"><span>T5+</span><i><s style="width:3%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Villejuif</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Villejuif est en zone A bis pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Villejuif</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T4">
   <h3><a href="very-cosy/">Very Cosy</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Villejuif - Gustave Roussy (M14) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T4 · déjà livré · 5 min de Villejuif - Gustave Roussy (M14)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T4">
   <h3><a href="les-jardins-d-aragon/">Les Jardins d&#39;Aragon</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2027</dd><dt>Transport</dt><dd>Villejuif Louis Aragon (T7) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T4 · livraison 2e trim. 2027 · 2 min de Villejuif Louis Aragon (T7)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1 T3 T4">
   <h3><a href="impulsion-villejuif/">Impulsion - Villejuif</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Villejuif Louis Aragon (M7) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">9 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2027 · 5 min de Villejuif Louis Aragon (M7)</p>
+  <div class="bas"><span class="dispo">9 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3 T4">
   <h3><a href="167-aragon/">167 Aragon</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Villejuif Louis Aragon (M7) · 1 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">22 logements disponibles</span></div>
+  <p class="meta">T3 au T4 · livraison 2e trim. 2028 · 1 min de Villejuif Louis Aragon (M7)</p>
+  <div class="bas"><span class="dispo">22 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3 T4">
   <h3><a href="villa-gabriella/">Villa Gabriella</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Villejuif - Gustave Roussy (M14) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">8 logements disponibles</span></div>
+  <p class="meta">T3 au T4 · livraison 4e trim. 2028 · 9 min de Villejuif - Gustave Roussy (M14)</p>
+  <div class="bas"><span class="dispo">8 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="astralia-villejuif/">Astralia - Villejuif</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2029</dd><dt>Transport</dt><dd>Villejuif - Gustave Roussy (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">61 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 2e trim. 2029 · 2 min de Villejuif - Gustave Roussy (M14)</p>
+  <div class="bas"><span class="dispo">61 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="terrasses-lamartine/">Terrasses Lamartine</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2029</dd><dt>Transport</dt><dd>Lamartine (T7) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">37 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="le-saint-roch/">Le Saint Roch</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Paul Vaillant Couturier (M7) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="promenade-lamartine-brs/">Promenade Lamartine - BRS</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Paul Vaillant Couturier (M7) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T5+ · livraison 2e trim. 2029 · 5 min de Lamartine (T7)</p>
+  <div class="bas"><span class="dispo">37 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="le-saint-roch/">Le Saint Roch</a></h3>
+  <p class="meta">9 min de Paul Vaillant Couturier (M7)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="promenade-lamartine-brs/">Promenade Lamartine - BRS</a></h3>
+  <p class="meta">9 min de Paul Vaillant Couturier (M7)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Villejuif : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Villejuif">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Villejuif en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>7</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>139</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>3</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:1%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:32%"></s></i><em>24</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>76</em></div><div class="barre"><span>T4</span><i><s style="width:47%"></s></i><em>36</em></div><div class="barre"><span>T5+</span><i><s style="width:3%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Villejuif est en zone A bis pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Villejuif">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -451,7 +445,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"villejuif","villes":[{"v":"Villejuif","s":"villejuif","cp":"94800","i":"94076","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3712,48.804],[2.3715,48.8037],[2.3722,48.8032],[2.3731,48.8025],[2.3717,48.8017],[2.3712,48.8015],[2.3699,48.8008],[2.3709,48.7997],[2.3698,48.7992],[2.37,48.7989],[2.372,48.7972],[2.3716,48.797],[2.3703,48.7965],[2.3708,48.7959],[2.3719,48.7942],[2.3721,48.7935],[2.3726,48.7928],[2.3737,48.7917],[2.3738,48.7915],[2.3738,48.7915],[2.3737,48.7914],[2.3742,48.7907],[2.3748,48.7901],[2.3744,48.79],[2.3742,48.79],[2.3752,48.7887],[2.3753,48.7886],[2.3765,48.7872],[2.3769,48.7866],[2.3768,48.7866],[2.3756,48.7861],[2.3746,48.7856],[2.3745,48.7856],[2.3731,48.7845],[2.373,48.7844],[2.3722,48.7838],[2.3719,48.7836],[2.3707,48.783],[2.3695,48.7824],[2.37,48.7818],[2.3709,48.7807],[2.3706,48.7806],[2.3674,48.7794],[2.3674,48.7797],[2.3673,48.7809],[2.3666,48.7808],[2.3648,48.7805],[2.3634,48.7801],[2.3611,48.7795],[2.36,48.7792],[2.3592,48.7791],[2.3593,48.779],[2.3581,48.7787],[2.3579,48.7792],[2.3549,48.7788],[2.3538,48.7796],[2.353,48.7803],[2.3535,48.7805],[2.3526,48.781],[2.3505,48.781],[2.3497,48.7818],[2.3475,48.7822],[2.3482,48.784],[2.3476,48.784],[2.3477,48.7845],[2.3478,48.7849],[2.3455,48.7853],[2.3447,48.7855],[2.3455,48.7879],[2.3462,48.7896],[2.3449,48.7904],[2.3442,48.7907],[2.3442,48.791],[2.3443,48.7913],[2.3447,48.793],[2.3449,48.7939],[2.345,48.7943],[2.345,48.7947],[2.345,48.7951],[2.3449,48.7955],[2.3447,48.7961],[2.3446,48.7964],[2.3443,48.797],[2.3438,48.7977],[2.3444,48.7973],[2.3452,48.7969],[2.346,48.7971],[2.3452,48.7978],[2.3459,48.798],[2.347,48.7983],[2.3477,48.7987],[2.3474,48.7988],[2.3477,48.799],[2.3473,48.7992],[2.3461,48.7996],[2.3476,48.8013],[2.3478,48.8015],[2.3485,48.8011],[2.3493,48.8013],[2.3507,48.8018],[2.3511,48.802],[2.3508,48.8023],[2.3526,48.803],[2.353,48.8032],[2.3541,48.8024],[2.3549,48.8029],[2.3555,48.8032],[2.3564,48.803],[2.3568,48.8035],[2.3582,48.8032],[2.3596,48.803],[2.3596,48.8031],[2.3588,48.804],[2.3587,48.804],[2.3587,48.8042],[2.3585,48.8049],[2.3584,48.8055],[2.3583,48.8056],[2.3581,48.806],[2.359,48.8065],[2.3601,48.8069],[2.3614,48.8074],[2.3621,48.8068],[2.3628,48.8071],[2.3631,48.8072],[2.3632,48.8071],[2.3645,48.8074],[2.365,48.8075],[2.3655,48.8076],[2.3672,48.8081],[2.3679,48.8074],[2.3684,48.8068],[2.3698,48.8054],[2.37,48.8053],[2.3704,48.805],[2.3703,48.805],[2.3706,48.8046],[2.3712,48.804]]]}},"r":"7 programmes · 139 logements disponibles","p":[{"n":"Very Cosy","s":"very-cosy","k":false,"a":48.795,"o":2.354,"z":false,"u":"villejuif/very-cosy/","l":"Livré","d":"1 logement disponible"},{"n":"Les Jardins d'Aragon","s":"les-jardins-d-aragon","k":false,"a":48.787,"o":2.366,"z":false,"u":"villejuif/les-jardins-d-aragon/","l":"2e trimestre 2027","d":"1 logement disponible"},{"n":"Impulsion - Villejuif","s":"impulsion-villejuif","k":false,"a":48.791,"o":2.369,"z":false,"u":"villejuif/impulsion-villejuif/","l":"4e trimestre 2027","d":"9 logements disponibles"},{"n":"167 Aragon","s":"167-aragon","k":false,"a":48.788,"o":2.369,"z":false,"u":"villejuif/167-aragon/","l":"2e trimestre 2028","d":"22 logements disponibles"},{"n":"Villa Gabriella","s":"villa-gabriella","k":false,"a":48.794,"o":2.358,"z":false,"u":"villejuif/villa-gabriella/","l":"4e trimestre 2028","d":"8 logements disponibles"},{"n":"Astralia - Villejuif","s":"astralia-villejuif","k":false,"a":48.793,"o":2.348,"z":false,"u":"villejuif/astralia-villejuif/","l":"2e trimestre 2029","d":"61 logements disponibles"},{"n":"Terrasses Lamartine","s":"terrasses-lamartine","k":false,"a":48.781,"o":2.363,"z":false,"u":"villejuif/terrasses-lamartine/","l":"2e trimestre 2029","d":"37 logements disponibles"},{"n":"Le Saint Roch","s":"le-saint-roch","k":true,"a":48.793,"o":2.36,"z":true,"u":"villejuif/le-saint-roch/","l":"","d":"Grille sur demande"},{"n":"Promenade Lamartine - BRS","s":"promenade-lamartine-brs","k":true,"a":48.793,"o":2.36,"z":true,"u":"villejuif/promenade-lamartine-brs/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

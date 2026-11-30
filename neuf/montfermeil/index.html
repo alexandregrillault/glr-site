@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,86 +354,73 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Montfermeil</p>
   <h1>Immobilier neuf à Montfermeil</h1>
   <hr class="filet">
-  <p class="chapo">5 programmes de 3 promoteurs et 158 logements disponibles à Montfermeil (93370). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">5 programmes neufs, 158 logements disponibles à Montfermeil (93370).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>5</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>158</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>3</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:1%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:39%"></s></i><em>38</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>98</em></div><div class="barre"><span>T4</span><i><s style="width:21%"></s></i><em>21</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Montfermeil</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Montfermeil est en zone A pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Montfermeil</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3">
   <h3><a href="les-jardins-d-adele/">Les Jardins d&#39;Adèle</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Arboretum (T4) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T3 · déjà livré · 4 min de Arboretum (T4)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="residence-albert-mourlan/">Résidence Albert Mourlan</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Hôpital Intercommunal / Collège Pablo Picasso (T4) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">7 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 3e trim. 2027 · 4 min de Hôpital Intercommunal / Collège Pablo Picasso (T4)</p>
+  <div class="bas"><span class="dispo">7 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="villa-muriers/">Villa Muriers</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e semestre 2027</dd><dt>Transport</dt><dd>Notre-Dame-des-Anges (T4) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">11 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 2e semestre 2027 · 4 min de Notre-Dame-des-Anges (T4)</p>
+  <div class="bas"><span class="dispo">11 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="domaine-angelis/">Domaine Angelis</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e semestre 2028</dd><dt>Transport</dt><dd>Arboretum (T4) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">70 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 2e semestre 2028 · 4 min de Arboretum (T4)</p>
+  <div class="bas"><span class="dispo">70 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="les-jardins-de-la-chatellenie/">Les Jardins de la Chatellenie</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Les Pavillons-sous-Bois (T4) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">68 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="le-clos-des-arts/">Le Clos des Arts</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Hôpital Intercommunal / Collège Pablo Picasso (T4) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2028 · 5 min des Pavillons-sous-Bois (T4)</p>
+  <div class="bas"><span class="dispo">68 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="le-clos-des-arts/">Le Clos des Arts</a></h3>
+  <p class="meta">6 min de Hôpital Intercommunal / Collège Pablo Picasso (T4)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Montfermeil : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Montfermeil">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Montfermeil en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>5</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>158</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:1%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:39%"></s></i><em>38</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>98</em></div><div class="barre"><span>T4</span><i><s style="width:21%"></s></i><em>21</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Montfermeil est en zone A pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Montfermeil">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -430,7 +430,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"montfermeil","villes":[{"v":"Montfermeil","s":"montfermeil","cp":"93370","i":"93047","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.5914,48.9071],[2.5913,48.9068],[2.5908,48.9066],[2.5893,48.9064],[2.5891,48.9055],[2.5875,48.9055],[2.5864,48.9051],[2.5856,48.9047],[2.5848,48.904],[2.5841,48.9034],[2.5845,48.903],[2.5844,48.9028],[2.5849,48.9024],[2.5847,48.9022],[2.5853,48.9018],[2.5854,48.9016],[2.5854,48.9016],[2.5856,48.9014],[2.5864,48.9008],[2.5877,48.8996],[2.5886,48.899],[2.5891,48.8987],[2.5891,48.8986],[2.5887,48.8985],[2.5878,48.8983],[2.587,48.898],[2.5876,48.8973],[2.5878,48.8968],[2.588,48.8961],[2.588,48.896],[2.5875,48.8961],[2.5867,48.8962],[2.5868,48.896],[2.5871,48.8953],[2.5871,48.8951],[2.5871,48.8949],[2.587,48.8945],[2.587,48.8942],[2.587,48.894],[2.5867,48.8939],[2.5861,48.8938],[2.5857,48.8938],[2.5853,48.8938],[2.5851,48.8939],[2.5846,48.8943],[2.5842,48.8946],[2.5839,48.8948],[2.5827,48.8944],[2.5827,48.8943],[2.582,48.894],[2.582,48.8941],[2.5809,48.8938],[2.5785,48.8934],[2.5783,48.8934],[2.5771,48.8928],[2.5766,48.8922],[2.5758,48.8926],[2.5757,48.8924],[2.5747,48.8928],[2.5745,48.8925],[2.574,48.8927],[2.5737,48.8925],[2.5734,48.8923],[2.5731,48.8921],[2.5727,48.8923],[2.5723,48.8925],[2.5715,48.8918],[2.5712,48.8916],[2.5711,48.8915],[2.5709,48.8914],[2.5711,48.8912],[2.5709,48.8911],[2.5707,48.891],[2.5704,48.8908],[2.5706,48.8907],[2.5702,48.8904],[2.5693,48.8906],[2.5691,48.8908],[2.5688,48.8909],[2.5684,48.891],[2.5677,48.8904],[2.5675,48.8905],[2.5676,48.8906],[2.5673,48.8907],[2.5671,48.8908],[2.5668,48.891],[2.5665,48.8907],[2.5664,48.8905],[2.5661,48.8903],[2.5658,48.8902],[2.5653,48.89],[2.5649,48.8902],[2.5646,48.89],[2.5644,48.8898],[2.5649,48.8896],[2.5647,48.8895],[2.5646,48.8893],[2.5642,48.8892],[2.5641,48.8891],[2.5632,48.8894],[2.5632,48.8894],[2.5628,48.8897],[2.5625,48.8894],[2.5623,48.8891],[2.5621,48.8888],[2.5614,48.8888],[2.5616,48.8886],[2.5617,48.8882],[2.5617,48.888],[2.5616,48.8877],[2.5615,48.8875],[2.5612,48.8874],[2.5603,48.8873],[2.5599,48.8869],[2.5596,48.8863],[2.5595,48.8862],[2.5594,48.8857],[2.5593,48.8854],[2.5592,48.8852],[2.559,48.8849],[2.5587,48.8846],[2.558,48.8849],[2.5579,48.8849],[2.558,48.8855],[2.5576,48.8853],[2.5568,48.8853],[2.5568,48.8851],[2.5552,48.885],[2.5552,48.8852],[2.5549,48.8852],[2.5542,48.8851],[2.5524,48.8849],[2.5515,48.8849],[2.55,48.8848],[2.5499,48.8852],[2.5495,48.8856],[2.5497,48.8864],[2.5495,48.8872],[2.5472,48.8874],[2.5471,48.8877],[2.5473,48.888],[2.5475,48.8883],[2.5481,48.8891],[2.549,48.8903],[2.5485,48.8904],[2.5474,48.8908],[2.5475,48.8909],[2.5467,48.8912],[2.547,48.8915],[2.5477,48.8923],[2.5468,48.8927],[2.5469,48.8928],[2.5465,48.8933],[2.547,48.8944],[2.5471,48.8946],[2.5477,48.8958],[2.5447,48.8961],[2.5444,48.8959],[2.5442,48.8962],[2.545,48.8971],[2.5464,48.8986],[2.5462,48.8987],[2.5462,48.8989],[2.5463,48.8991],[2.5468,48.899],[2.547,48.8993],[2.5472,48.8994],[2.5476,48.9],[2.5478,48.9004],[2.548,48.9006],[2.5486,48.9015],[2.5487,48.9017],[2.549,48.9019],[2.5502,48.9018],[2.5509,48.902],[2.5512,48.902],[2.5516,48.902],[2.5518,48.902],[2.5525,48.9023],[2.5562,48.9041],[2.559,48.9054],[2.5652,48.9084],[2.5653,48.9083],[2.5658,48.9081],[2.5707,48.9076],[2.571,48.9076],[2.5718,48.9077],[2.5721,48.9078],[2.5751,48.9071],[2.5764,48.9068],[2.5775,48.9065],[2.5778,48.9067],[2.5783,48.9071],[2.5785,48.9072],[2.5789,48.9081],[2.5791,48.9083],[2.5806,48.9087],[2.5816,48.909],[2.5832,48.9098],[2.5839,48.9106],[2.584,48.9106],[2.5846,48.9103],[2.5849,48.9102],[2.5865,48.9094],[2.5883,48.9085],[2.5886,48.9085],[2.5887,48.9084],[2.5889,48.9082],[2.5914,48.9071]]]}},"r":"5 programmes · 158 logements disponibles","p":[{"n":"Les Jardins d'Adèle","s":"les-jardins-d-adele","k":false,"a":48.9,"o":2.562,"z":false,"u":"montfermeil/les-jardins-d-adele/","l":"Livré","d":"2 logements disponibles"},{"n":"Résidence Albert Mourlan","s":"residence-albert-mourlan","k":false,"a":48.902,"o":2.567,"z":false,"u":"montfermeil/residence-albert-mourlan/","l":"3e trimestre 2027","d":"7 logements disponibles"},{"n":"Villa Muriers","s":"villa-muriers","k":false,"a":48.899,"o":2.559,"z":false,"u":"montfermeil/villa-muriers/","l":"2e semestre 2027","d":"11 logements disponibles"},{"n":"Domaine Angelis","s":"domaine-angelis","k":false,"a":48.899,"o":2.558,"z":false,"u":"montfermeil/domaine-angelis/","l":"2e semestre 2028","d":"70 logements disponibles"},{"n":"Les Jardins de la Chatellenie","s":"les-jardins-de-la-chatellenie","k":false,"a":48.901,"o":2.517,"z":false,"u":"montfermeil/les-jardins-de-la-chatellenie/","l":"4e trimestre 2028","d":"68 logements disponibles"},{"n":"Le Clos des Arts","s":"le-clos-des-arts","k":true,"a":48.898,"o":2.568,"z":true,"u":"montfermeil/le-clos-des-arts/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,65 +354,58 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Suresnes</p>
   <h1>Immobilier neuf à Suresnes</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 9 logements disponibles à Suresnes (92150). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 9 logements disponibles à Suresnes (92150).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>9</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:67%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>T4</span><i><s style="width:67%"></s></i><em>2</em></div><div class="barre"><span>T5+</span><i><s style="width:67%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Suresnes</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Suresnes est en zone A bis pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Suresnes</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="metamorphose/">Metamorphose</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Belvédère (T2) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">7 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · déjà livré · 9 min de Belvédère (T2)</p>
+  <div class="bas"><span class="dispo">7 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T5+">
   <h3><a href="horizon/">Horizon</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Suresnes - Longchamp (T2) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T5+</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="canopee/">Canopée</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Suresnes Mont Valérien (ligne L) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T5+ · livraison 3e trim. 2027 · 8 min de Suresnes - Longchamp (T2)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="canopee/">Canopée</a></h3>
+  <p class="meta">3 min de Suresnes Mont Valérien (ligne L)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Suresnes : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Suresnes">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Suresnes en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>9</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:67%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>T4</span><i><s style="width:67%"></s></i><em>2</em></div><div class="barre"><span>T5+</span><i><s style="width:67%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Suresnes est en zone A bis pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Suresnes">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -409,7 +415,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"suresnes","villes":[{"v":"Suresnes","s":"suresnes","cp":"92150","i":"92073","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2317,48.8691],[2.2314,48.8687],[2.2307,48.8681],[2.2302,48.8675],[2.2298,48.8671],[2.2284,48.8654],[2.2281,48.8649],[2.2277,48.8638],[2.2274,48.8628],[2.2272,48.8624],[2.227,48.862],[2.226,48.86],[2.2257,48.8594],[2.224,48.8596],[2.2225,48.8598],[2.2215,48.86],[2.2202,48.8599],[2.2188,48.8598],[2.2171,48.8598],[2.2166,48.8598],[2.2159,48.8598],[2.2153,48.8597],[2.215,48.8596],[2.2145,48.8595],[2.2141,48.8594],[2.2137,48.8593],[2.2137,48.8595],[2.2134,48.8601],[2.2126,48.8617],[2.2111,48.8612],[2.2106,48.8611],[2.21,48.861],[2.2082,48.8607],[2.2062,48.8603],[2.2058,48.8603],[2.2053,48.8603],[2.2036,48.8606],[2.2032,48.8607],[2.202,48.8609],[2.2003,48.8613],[2.1998,48.8614],[2.2002,48.8623],[2.2007,48.8634],[2.2018,48.8656],[2.2021,48.8662],[2.2032,48.8656],[2.2036,48.8654],[2.2046,48.8651],[2.205,48.865],[2.2065,48.8648],[2.2072,48.8646],[2.2078,48.8644],[2.2082,48.8651],[2.2083,48.8653],[2.2086,48.8661],[2.2087,48.8663],[2.2091,48.8671],[2.2094,48.867],[2.21,48.8668],[2.2104,48.8668],[2.2114,48.8667],[2.2114,48.8668],[2.2112,48.8679],[2.2112,48.8682],[2.2112,48.8686],[2.2113,48.8689],[2.2116,48.8693],[2.2118,48.8695],[2.2122,48.8698],[2.2123,48.8699],[2.2132,48.8706],[2.2129,48.8705],[2.211,48.87],[2.2108,48.87],[2.2099,48.871],[2.2093,48.8717],[2.2087,48.8719],[2.2083,48.8725],[2.2068,48.8737],[2.2078,48.8742],[2.2087,48.8748],[2.2101,48.8755],[2.2105,48.8759],[2.2108,48.8765],[2.2107,48.8767],[2.2108,48.8773],[2.2114,48.8772],[2.2116,48.8773],[2.2119,48.877],[2.2131,48.8764],[2.2146,48.8765],[2.2148,48.8766],[2.216,48.8767],[2.2166,48.8768],[2.2169,48.877],[2.2163,48.8775],[2.2162,48.8777],[2.2162,48.8778],[2.2163,48.8779],[2.2164,48.8781],[2.2178,48.879],[2.2193,48.88],[2.22,48.8804],[2.2202,48.8806],[2.2209,48.881],[2.2236,48.8828],[2.2253,48.8818],[2.2264,48.8812],[2.2266,48.8811],[2.2272,48.881],[2.2293,48.8804],[2.2299,48.8802],[2.2305,48.8799],[2.2306,48.8799],[2.2316,48.8799],[2.2333,48.8798],[2.2355,48.8797],[2.2364,48.8796],[2.2339,48.8776],[2.2337,48.8773],[2.2319,48.8759],[2.2345,48.8746],[2.2368,48.8735],[2.2347,48.8718],[2.2324,48.8697],[2.2317,48.8691]]]}},"r":"2 programmes · 9 logements disponibles","p":[{"n":"Metamorphose","s":"metamorphose","k":false,"a":48.873,"o":2.234,"z":false,"u":"suresnes/metamorphose/","l":"Livré","d":"7 logements disponibles"},{"n":"Horizon","s":"horizon","k":false,"a":48.864,"o":2.217,"z":false,"u":"suresnes/horizon/","l":"3e trimestre 2027","d":"2 logements disponibles"},{"n":"Canopée","s":"canopee","k":true,"a":48.871,"o":2.218,"z":true,"u":"suresnes/canopee/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

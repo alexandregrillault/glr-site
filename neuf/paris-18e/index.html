@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,100 +354,83 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Paris 18e</p>
   <h1>Immobilier neuf à Paris 18e</h1>
   <hr class="filet">
-  <p class="chapo">6 programmes de 4 promoteurs et 82 logements disponibles à Paris 18e (75018). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">6 programmes neufs, 82 logements disponibles à Paris 18e (75018).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>82</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>4</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:46%"></s></i><em>11</em></div><div class="barre"><span>T2</span><i><s style="width:75%"></s></i><em>18</em></div><div class="barre"><span>T3</span><i><s style="width:75%"></s></i><em>18</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>24</em></div><div class="barre"><span>T5+</span><i><s style="width:46%"></s></i><em>11</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>2029</span><i><s style="width:33%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Paris 18e</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Paris 18e est en zone A bis pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Paris 18e</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T5+">
   <h3><a href="impulsion/">Impulsion</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Porte de La Chapelle (M12) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · 3 min de Porte de La Chapelle (M12)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T5+">
   <h3><a href="atelier-versigny/">Atelier Versigny</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Simplon (M4) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T5+ · déjà livré · 4 min de Simplon (M4)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1 T3 T4 T5+">
   <h3><a href="les-terrasses-championnet/">Les Terrasses Championnet</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Simplon (M4) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">13 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 1er trim. 2028 · 4 min de Simplon (M4)</p>
+  <div class="bas"><span class="dispo">13 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="rive-de-parc/">Rive de Parc</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Colette Besson (T3b) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">28 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 2e trim. 2028 · 4 min de Colette Besson (T3b)</p>
+  <div class="bas"><span class="dispo">28 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="esprit-montmartre/">Esprit Montmartre</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Château Rouge (M4) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">15 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2028 · 3 min de Château Rouge (M4)</p>
+  <div class="bas"><span class="dispo">15 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="ateliers-dollfus/">Ateliers Dollfus</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2029</dd><dt>Transport</dt><dd>Porte de Saint-Ouen (T3b) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">22 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="les-penthouses-championnet/">Les Penthouses Championnet</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Châtelet (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="paris-18/">Paris 18</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Châtelet (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T1 au T5+ · livraison 3e trim. 2029 · 4 min de Porte de Saint-Ouen (T3b)</p>
+  <div class="bas"><span class="dispo">22 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="les-penthouses-championnet/">Les Penthouses Championnet</a></h3>
+  <p class="meta">2 min de Châtelet (M14)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="paris-18/">Paris 18</a></h3>
+  <p class="meta">2 min de Châtelet (M14)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Paris 18e : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Paris%2018e">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Paris 18e en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>82</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:46%"></s></i><em>11</em></div><div class="barre"><span>T2</span><i><s style="width:75%"></s></i><em>18</em></div><div class="barre"><span>T3</span><i><s style="width:75%"></s></i><em>18</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>24</em></div><div class="barre"><span>T5+</span><i><s style="width:46%"></s></i><em>11</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>2029</span><i><s style="width:33%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Paris 18e est en zone A bis pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Paris%2018e">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -444,7 +440,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"paris-18e","villes":[{"v":"Paris 18e","s":"paris-18e","cp":"75018","i":"75118","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.352,48.9015],[2.3552,48.9015],[2.3656,48.9018],[2.368,48.9018],[2.3691,48.9018],[2.3703,48.9018],[2.3702,48.9016],[2.3702,48.9011],[2.3703,48.9009],[2.3703,48.9006],[2.3703,48.9003],[2.3703,48.8997],[2.3703,48.8989],[2.3703,48.8985],[2.3704,48.8974],[2.3704,48.8969],[2.3705,48.8966],[2.3712,48.896],[2.3713,48.8958],[2.3718,48.8954],[2.3706,48.8947],[2.3705,48.8946],[2.3702,48.8942],[2.37,48.894],[2.3699,48.8936],[2.3695,48.8929],[2.3687,48.891],[2.3681,48.8897],[2.368,48.8896],[2.3676,48.8886],[2.3673,48.8879],[2.3671,48.8875],[2.3668,48.8866],[2.3666,48.8864],[2.3658,48.8855],[2.3648,48.8845],[2.3647,48.8844],[2.3643,48.8844],[2.3625,48.8844],[2.3599,48.8844],[2.359,48.8844],[2.3584,48.8844],[2.3563,48.8842],[2.3534,48.884],[2.3511,48.8838],[2.3498,48.8838],[2.3495,48.8837],[2.3472,48.8835],[2.3469,48.8834],[2.3429,48.8826],[2.3398,48.882],[2.3374,48.8824],[2.3326,48.8838],[2.3309,48.8842],[2.3295,48.8846],[2.3281,48.8837],[2.3279,48.8836],[2.3274,48.8835],[2.3273,48.8839],[2.3266,48.8854],[2.326,48.8866],[2.3259,48.8867],[2.3256,48.8875],[2.3256,48.8875],[2.3259,48.8884],[2.3263,48.8896],[2.3266,48.8904],[2.327,48.8916],[2.3283,48.8954],[2.3285,48.8962],[2.3291,48.8981],[2.3295,48.899],[2.3299,48.9002],[2.3301,48.901],[2.332,48.9011],[2.3379,48.9012],[2.3398,48.9012],[2.345,48.9013],[2.352,48.9015]]]}},"r":"6 programmes · 82 logements disponibles","p":[{"n":"Atelier Versigny","s":"atelier-versigny","k":false,"a":48.895,"o":2.344,"z":false,"u":"paris-18e/atelier-versigny/","l":"Livré","d":"1 logement disponible"},{"n":"Les Terrasses Championnet","s":"les-terrasses-championnet","k":false,"a":48.895,"o":2.351,"z":false,"u":"paris-18e/les-terrasses-championnet/","l":"1er trimestre 2028","d":"13 logements disponibles"},{"n":"Rive de Parc","s":"rive-de-parc","k":false,"a":48.896,"o":2.363,"z":false,"u":"paris-18e/rive-de-parc/","l":"2e trimestre 2028","d":"28 logements disponibles"},{"n":"Esprit Montmartre","s":"esprit-montmartre","k":false,"a":48.886,"o":2.346,"z":false,"u":"paris-18e/esprit-montmartre/","l":"4e trimestre 2028","d":"15 logements disponibles"},{"n":"Ateliers Dollfus","s":"ateliers-dollfus","k":false,"a":48.897,"o":2.333,"z":false,"u":"paris-18e/ateliers-dollfus/","l":"3e trimestre 2029","d":"22 logements disponibles"},{"n":"Impulsion","s":"impulsion","k":false,"a":48.895,"o":2.358,"z":false,"u":"paris-18e/impulsion/","l":"","d":"3 logements disponibles"},{"n":"Les Penthouses Championnet","s":"les-penthouses-championnet","k":true,"a":48.859,"o":2.347,"z":true,"u":"paris-18e/les-penthouses-championnet/","l":"","d":"Grille sur demande"},{"n":"Paris 18","s":"paris-18","k":true,"a":48.859,"o":2.347,"z":true,"u":"paris-18e/paris-18/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

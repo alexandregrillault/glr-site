@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,58 +354,52 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Le Kremlin-Bicêtre</p>
   <h1>Immobilier neuf à Le Kremlin-Bicêtre</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 7 logements disponibles à Le Kremlin-Bicêtre (94270). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 7 logements disponibles à Le Kremlin-Bicêtre (94270).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>7</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>4</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Le Kremlin-Bicêtre</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Le Kremlin-Bicêtre est en zone A bis pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Le Kremlin-Bicêtre</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T4">
   <h3><a href="coeur-jaures/">Coeur Jaures</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Le Kremlin - Bicêtre (M7) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T4 · déjà livré · 7 min du Kremlin - Bicêtre (M7)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="karactere/">Karactere</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2027</dd><dt>Transport</dt><dd>Le Kremlin - Bicêtre (M7) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">6 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 2e trim. 2027 · 6 min du Kremlin - Bicêtre (M7)</p>
+  <div class="bas"><span class="dispo">6 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Le Kremlin-Bicêtre : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Le%20Kremlin-Bic%C3%AAtre">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Le Kremlin-Bicêtre en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>7</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>4</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Le Kremlin-Bicêtre est en zone A bis pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Le%20Kremlin-Bic%C3%AAtre">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -402,7 +409,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"le-kremlin-bicetre","villes":[{"v":"Le Kremlin-Bicêtre","s":"le-kremlin-bicetre","cp":"94270","i":"94043","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3478,48.8015],[2.3475,48.8016],[2.3475,48.8017],[2.3462,48.8021],[2.3464,48.8023],[2.3441,48.8032],[2.3439,48.8033],[2.3441,48.8039],[2.3442,48.8042],[2.3445,48.8047],[2.345,48.8054],[2.3467,48.8073],[2.349,48.8096],[2.3498,48.8105],[2.3503,48.811],[2.3507,48.8113],[2.3513,48.8117],[2.3523,48.8122],[2.3536,48.8129],[2.354,48.8131],[2.3544,48.8134],[2.3546,48.8137],[2.3553,48.8144],[2.3556,48.8147],[2.3562,48.8156],[2.3561,48.8158],[2.3562,48.8159],[2.3569,48.816],[2.3602,48.8161],[2.3633,48.8161],[2.3642,48.8164],[2.3645,48.8159],[2.3648,48.8156],[2.3646,48.8155],[2.3646,48.8153],[2.3647,48.8151],[2.3645,48.8151],[2.3647,48.8147],[2.3651,48.8141],[2.365,48.814],[2.3662,48.8119],[2.3651,48.8116],[2.3646,48.8114],[2.3642,48.8112],[2.3643,48.8111],[2.3655,48.8092],[2.3654,48.8092],[2.3679,48.8089],[2.3682,48.8085],[2.3672,48.8081],[2.3672,48.8081],[2.3655,48.8076],[2.365,48.8075],[2.3645,48.8074],[2.3632,48.8071],[2.3631,48.8072],[2.3628,48.8071],[2.3621,48.8068],[2.3614,48.8074],[2.3601,48.8069],[2.359,48.8065],[2.3581,48.806],[2.3583,48.8056],[2.3584,48.8055],[2.3585,48.8049],[2.3587,48.8042],[2.3587,48.804],[2.3588,48.804],[2.3596,48.8031],[2.3596,48.803],[2.3582,48.8032],[2.3568,48.8035],[2.3564,48.803],[2.3555,48.8032],[2.3549,48.8029],[2.3541,48.8024],[2.353,48.8032],[2.3526,48.803],[2.3508,48.8023],[2.3511,48.802],[2.3507,48.8018],[2.3493,48.8013],[2.3485,48.8011],[2.3478,48.8015]]]}},"r":"2 programmes · 7 logements disponibles","p":[{"n":"Coeur Jaures","s":"coeur-jaures","k":false,"a":48.812,"o":2.356,"z":false,"u":"le-kremlin-bicetre/coeur-jaures/","l":"Livré","d":"1 logement disponible"},{"n":"Karactere","s":"karactere","k":false,"a":48.814,"o":2.361,"z":false,"u":"le-kremlin-bicetre/karactere/","l":"2e trimestre 2027","d":"6 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

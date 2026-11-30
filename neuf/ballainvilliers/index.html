@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Ballainvilliers</p>
   <h1>Immobilier neuf à Ballainvilliers</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 18 logements disponibles à Ballainvilliers (91160). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 18 logements disponibles à Ballainvilliers (91160).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>18</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T3</span><i><s style="width:70%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:10%"></s></i><em>1</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Ballainvilliers</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Ballainvilliers est en zone A pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Ballainvilliers</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="symbiose/">Symbiose</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Gravigny-Balizy (T12) · 24 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">18 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 2e trim. 2028 · 24 min de Gravigny-Balizy (T12)</p>
+  <div class="bas"><span class="dispo">18 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Ballainvilliers : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Ballainvilliers">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Ballainvilliers en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>18</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T3</span><i><s style="width:70%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:10%"></s></i><em>1</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Ballainvilliers est en zone A pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Ballainvilliers">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"ballainvilliers","villes":[{"v":"Ballainvilliers","s":"ballainvilliers","cp":"91160","i":"91044","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2761,48.6604],[2.2798,48.67],[2.2799,48.6703],[2.2793,48.6705],[2.2786,48.6705],[2.2778,48.6705],[2.2776,48.6705],[2.2771,48.6706],[2.2771,48.671],[2.2785,48.671],[2.2785,48.6713],[2.2787,48.672],[2.2788,48.6724],[2.279,48.6733],[2.2791,48.6735],[2.2794,48.6735],[2.2794,48.6737],[2.2795,48.674],[2.2798,48.6752],[2.2799,48.6753],[2.2801,48.6759],[2.28,48.6763],[2.2801,48.677],[2.2803,48.6779],[2.2804,48.6784],[2.2809,48.6797],[2.281,48.6798],[2.2812,48.6805],[2.2809,48.6806],[2.2813,48.6811],[2.2816,48.6817],[2.2818,48.6819],[2.283,48.6833],[2.2833,48.6835],[2.2835,48.6836],[2.2842,48.6841],[2.2847,48.6844],[2.285,48.6846],[2.2853,48.6849],[2.2855,48.6851],[2.2857,48.6852],[2.286,48.6861],[2.2863,48.686],[2.2865,48.6859],[2.288,48.6848],[2.2882,48.6847],[2.289,48.6842],[2.2895,48.685],[2.2903,48.6844],[2.2908,48.6841],[2.2914,48.6837],[2.2916,48.6836],[2.2916,48.6835],[2.2921,48.6831],[2.2924,48.6834],[2.2952,48.6813],[2.2963,48.6822],[2.2991,48.6811],[2.3,48.6807],[2.2996,48.6801],[2.2995,48.6798],[2.2994,48.6794],[2.2993,48.6791],[2.2994,48.6789],[2.2997,48.6787],[2.3,48.6789],[2.3001,48.6789],[2.3003,48.6788],[2.3005,48.6788],[2.3007,48.6787],[2.301,48.6787],[2.3013,48.6788],[2.3016,48.6788],[2.3018,48.6785],[2.302,48.6785],[2.3024,48.6784],[2.3026,48.6786],[2.3027,48.6786],[2.3028,48.6787],[2.3031,48.6787],[2.3037,48.6787],[2.3046,48.6786],[2.3048,48.6785],[2.3049,48.6785],[2.3053,48.6783],[2.3057,48.678],[2.3059,48.6778],[2.3059,48.6777],[2.3051,48.6766],[2.3043,48.6755],[2.304,48.6751],[2.3036,48.6746],[2.3034,48.6743],[2.303,48.6736],[2.3026,48.6732],[2.3022,48.6726],[2.302,48.6723],[2.3016,48.6724],[2.3005,48.6728],[2.2998,48.673],[2.2997,48.6729],[2.2997,48.6724],[2.2998,48.6719],[2.2999,48.6717],[2.3003,48.6708],[2.3006,48.6703],[2.3002,48.6699],[2.2969,48.6658],[2.2965,48.6654],[2.2961,48.665],[2.296,48.6649],[2.2953,48.6652],[2.2947,48.6654],[2.2943,48.6649],[2.2941,48.6648],[2.2939,48.6645],[2.2936,48.6636],[2.2934,48.6627],[2.2934,48.6622],[2.2933,48.6616],[2.2932,48.6608],[2.293,48.6604],[2.293,48.6602],[2.2927,48.6599],[2.2925,48.6596],[2.2922,48.659],[2.2916,48.6578],[2.2916,48.6577],[2.2914,48.6576],[2.2913,48.6576],[2.2902,48.6577],[2.2896,48.6576],[2.2892,48.6576],[2.2888,48.6576],[2.2884,48.6577],[2.2867,48.6582],[2.2851,48.6587],[2.2848,48.6588],[2.2833,48.6592],[2.283,48.6593],[2.2826,48.6595],[2.2824,48.6595],[2.2809,48.6597],[2.2804,48.6597],[2.279,48.66],[2.2784,48.6602],[2.2777,48.6602],[2.2775,48.6603],[2.2761,48.6604]]]}},"r":"1 programme · 18 logements disponibles","p":[{"n":"Symbiose","s":"symbiose","k":false,"a":48.676,"o":2.296,"z":false,"u":"ballainvilliers/symbiose/","l":"2e trimestre 2028","d":"18 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

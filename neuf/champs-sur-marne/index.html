@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,65 +354,58 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Champs-sur-Marne</p>
   <h1>Immobilier neuf à Champs-sur-Marne</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 25 logements disponibles à Champs-sur-Marne (77420). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 25 logements disponibles à Champs-sur-Marne (77420).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>25</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:33%"></s></i><em>5</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>15</em></div><div class="barre"><span>T4</span><i><s style="width:13%"></s></i><em>2</em></div><div class="barre"><span>T5+</span><i><s style="width:20%"></s></i><em>3</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Champs-sur-Marne</h2>
-  <div class="bloc guide">
-    
-    
-    
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Champs-sur-Marne</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3">
   <h3><a href="l-ecrin-des-champs/">L&#39;Ecrin des Champs</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Noisiel (RER A) · 19 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">4 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 3e trim. 2027 · 19 min de Noisiel (RER A)</p>
+  <div class="bas"><span class="dispo">4 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="la-clef-des-champs/">La Clef des Champs</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Noisy - Champs (RER A) · 13 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">21 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="arborea/">Arborea</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Noisy - Champs (RER A) · 15 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T5+ · livraison 2e trim. 2028 · 13 min de Noisy - Champs (RER A)</p>
+  <div class="bas"><span class="dispo">21 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="arborea/">Arborea</a></h3>
+  <p class="meta">15 min de Noisy - Champs (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Champs-sur-Marne : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Champs-sur-Marne">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Champs-sur-Marne en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>25</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:33%"></s></i><em>5</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>15</em></div><div class="barre"><span>T4</span><i><s style="width:13%"></s></i><em>2</em></div><div class="barre"><span>T5+</span><i><s style="width:20%"></s></i><em>3</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Champs-sur-Marne">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -409,7 +415,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"champs-sur-marne","villes":[{"v":"Champs-sur-Marne","s":"champs-sur-marne","cp":"77420","i":"77083","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.5875,48.865],[2.5882,48.865],[2.5892,48.865],[2.5903,48.8653],[2.5908,48.8654],[2.5914,48.8656],[2.5928,48.8658],[2.5936,48.866],[2.5959,48.8664],[2.5974,48.8666],[2.5981,48.8667],[2.5985,48.8666],[2.5996,48.8664],[2.5994,48.8661],[2.5997,48.8659],[2.6004,48.8655],[2.6006,48.8652],[2.6009,48.8649],[2.6014,48.8644],[2.6018,48.864],[2.6032,48.8625],[2.6061,48.8606],[2.6064,48.8604],[2.6069,48.8602],[2.6091,48.8595],[2.6097,48.8593],[2.6108,48.859],[2.6108,48.859],[2.611,48.854],[2.611,48.8527],[2.611,48.8526],[2.6116,48.8526],[2.6129,48.8526],[2.6137,48.8526],[2.6139,48.8527],[2.6139,48.8521],[2.6138,48.8506],[2.6137,48.8506],[2.6137,48.8505],[2.6138,48.8504],[2.6135,48.8483],[2.6135,48.8478],[2.6136,48.847],[2.6115,48.8471],[2.6117,48.8458],[2.612,48.8434],[2.6109,48.8434],[2.611,48.8427],[2.6111,48.8422],[2.6113,48.841],[2.6114,48.8405],[2.6116,48.8395],[2.6116,48.8394],[2.6118,48.8385],[2.6119,48.8383],[2.6121,48.8383],[2.612,48.8377],[2.612,48.8371],[2.6124,48.8367],[2.6124,48.8366],[2.6124,48.8364],[2.6122,48.8361],[2.612,48.8352],[2.6121,48.8347],[2.612,48.8345],[2.6118,48.8339],[2.6118,48.8334],[2.6118,48.8332],[2.6116,48.8329],[2.611,48.8321],[2.6108,48.8317],[2.6109,48.8307],[2.6109,48.8303],[2.6094,48.8305],[2.6083,48.8306],[2.6065,48.8309],[2.6049,48.8312],[2.6033,48.8314],[2.6022,48.8316],[2.5989,48.8323],[2.5932,48.8334],[2.5916,48.8337],[2.5896,48.834],[2.5881,48.8342],[2.5867,48.8344],[2.5862,48.8352],[2.5853,48.8366],[2.5846,48.8376],[2.5837,48.839],[2.5825,48.8408],[2.5823,48.841],[2.5816,48.8421],[2.5811,48.8428],[2.5801,48.8443],[2.5792,48.8456],[2.5781,48.8474],[2.5776,48.8483],[2.5767,48.8497],[2.5767,48.8499],[2.5765,48.85],[2.5761,48.8506],[2.5752,48.852],[2.5744,48.8532],[2.5742,48.8534],[2.5771,48.8546],[2.5781,48.8549],[2.579,48.8551],[2.5793,48.8552],[2.5801,48.8554],[2.5806,48.8554],[2.5812,48.8554],[2.5819,48.8553],[2.5832,48.8554],[2.583,48.8559],[2.5819,48.8579],[2.5814,48.859],[2.5828,48.8585],[2.5832,48.8584],[2.5848,48.859],[2.5856,48.8594],[2.5859,48.8596],[2.587,48.8602],[2.5875,48.8623],[2.5881,48.8643],[2.5875,48.865]]]}},"r":"2 programmes · 25 logements disponibles","p":[{"n":"L'Ecrin des Champs","s":"l-ecrin-des-champs","k":false,"a":48.852,"o":2.601,"z":false,"u":"champs-sur-marne/l-ecrin-des-champs/","l":"3e trimestre 2027","d":"4 logements disponibles"},{"n":"La Clef des Champs","s":"la-clef-des-champs","k":false,"a":48.851,"o":2.574,"z":false,"u":"champs-sur-marne/la-clef-des-champs/","l":"2e trimestre 2028","d":"21 logements disponibles"},{"n":"Arborea","s":"arborea","k":true,"a":48.849,"o":2.594,"z":true,"u":"champs-sur-marne/arborea/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,58 +354,52 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Ermont</p>
   <h1>Immobilier neuf à Ermont</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 1 promoteur et 50 logements disponibles à Ermont (95120). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 50 logements disponibles à Ermont (95120).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>50</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:6%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>32</em></div><div class="barre"><span>T3</span><i><s style="width:22%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:16%"></s></i><em>5</em></div><div class="barre"><span>T5+</span><i><s style="width:13%"></s></i><em>4</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Ermont</h2>
-  <div class="bloc guide">
-    
-    
-    
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Ermont</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T2 T4 T5+">
   <h3><a href="les-terrasses-d-adria/">Les Terrasses d&#39;Adria</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Gros Noyer Saint-Prix (ligne H) · 11 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">8 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 1er trim. 2028 · 11 min de Gros Noyer Saint-Prix (ligne H)</p>
+  <div class="bas"><span class="dispo">8 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="les-terrasses-d-adria-ii/">Les Terrasses d&#39;Adria II</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Gros Noyer Saint-Prix (ligne H) · 11 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">42 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 1er trim. 2029 · 11 min de Gros Noyer Saint-Prix (ligne H)</p>
+  <div class="bas"><span class="dispo">42 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Ermont : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Ermont">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Ermont en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>50</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:6%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>32</em></div><div class="barre"><span>T3</span><i><s style="width:22%"></s></i><em>7</em></div><div class="barre"><span>T4</span><i><s style="width:16%"></s></i><em>5</em></div><div class="barre"><span>T5+</span><i><s style="width:13%"></s></i><em>4</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Ermont">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -402,7 +409,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"ermont","villes":[{"v":"Ermont","s":"ermont","cp":"95120","i":"95219","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2738,48.9768],[2.2737,48.9766],[2.2734,48.9767],[2.2731,48.9768],[2.2726,48.9769],[2.272,48.977],[2.2718,48.9771],[2.2713,48.9771],[2.2706,48.9769],[2.2703,48.9772],[2.2676,48.9767],[2.2676,48.9767],[2.2675,48.9765],[2.2669,48.9763],[2.2665,48.9763],[2.2654,48.9764],[2.264,48.9766],[2.2633,48.9767],[2.2631,48.9767],[2.2624,48.977],[2.2618,48.9771],[2.2615,48.9772],[2.2609,48.9775],[2.26,48.9779],[2.2599,48.9779],[2.2582,48.9787],[2.2578,48.9788],[2.2565,48.9789],[2.2562,48.9789],[2.2562,48.9783],[2.2546,48.9785],[2.2527,48.9788],[2.2508,48.9792],[2.2502,48.9792],[2.2491,48.9794],[2.2483,48.9796],[2.2479,48.9796],[2.2468,48.9799],[2.2468,48.9797],[2.2454,48.98],[2.2457,48.9803],[2.2462,48.9809],[2.2463,48.9812],[2.2433,48.9817],[2.2428,48.9823],[2.2429,48.983],[2.2431,48.9833],[2.2432,48.9837],[2.2428,48.9836],[2.2441,48.9863],[2.2438,48.9883],[2.2437,48.9887],[2.2436,48.9898],[2.2436,48.99],[2.2436,48.9905],[2.2432,48.9905],[2.2435,48.9912],[2.2433,48.9913],[2.2425,48.9915],[2.243,48.9921],[2.2421,48.9924],[2.2437,48.9942],[2.2485,48.9991],[2.2491,48.9997],[2.2494,49],[2.2504,49.0007],[2.2506,49.0008],[2.2509,49.0009],[2.2513,49.0011],[2.2522,49.0019],[2.2525,49.0018],[2.2533,49.0016],[2.2547,49.001],[2.2555,49.0006],[2.2561,49.0003],[2.2564,48.9999],[2.2569,48.9999],[2.2572,48.9998],[2.2582,48.9996],[2.2585,48.9995],[2.2587,48.9995],[2.2608,48.9989],[2.2615,48.9987],[2.2625,48.9984],[2.2634,48.9981],[2.2652,48.9976],[2.2646,48.9969],[2.2641,48.9963],[2.2652,48.9959],[2.2648,48.9953],[2.2651,48.9952],[2.2649,48.9948],[2.265,48.9948],[2.2649,48.9945],[2.2654,48.9944],[2.2652,48.994],[2.2656,48.9939],[2.2653,48.9932],[2.2666,48.9928],[2.2668,48.9926],[2.2666,48.9923],[2.2657,48.9911],[2.267,48.9906],[2.2663,48.9894],[2.2663,48.9894],[2.2661,48.9891],[2.266,48.9892],[2.2654,48.9883],[2.2652,48.9883],[2.2645,48.9874],[2.2645,48.9874],[2.265,48.9872],[2.2657,48.987],[2.2688,48.9858],[2.2716,48.9849],[2.2724,48.9846],[2.2721,48.9838],[2.2718,48.9829],[2.2715,48.9824],[2.2711,48.9817],[2.2717,48.9811],[2.2717,48.981],[2.2721,48.9804],[2.2729,48.9789],[2.2735,48.9782],[2.2737,48.978],[2.2733,48.9777],[2.2731,48.9775],[2.2728,48.9771],[2.2733,48.977],[2.2738,48.9768]]]}},"r":"2 programmes · 50 logements disponibles","p":[{"n":"Les Terrasses d'Adria","s":"les-terrasses-d-adria","k":false,"a":48.992,"o":2.25,"z":false,"u":"ermont/les-terrasses-d-adria/","l":"1er trimestre 2028","d":"8 logements disponibles"},{"n":"Les Terrasses d'Adria II","s":"les-terrasses-d-adria-ii","k":false,"a":48.992,"o":2.25,"z":false,"u":"ermont/les-terrasses-d-adria-ii/","l":"1er trimestre 2029","d":"42 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

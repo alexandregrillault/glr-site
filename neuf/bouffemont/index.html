@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,45 +354,42 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Bouffémont</p>
   <h1>Immobilier neuf à Bouffémont</h1>
   <hr class="filet">
-  <p class="chapo">1 programme et 6 logements disponibles à Bouffémont (95570). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 6 logements disponibles à Bouffémont (95570).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>6</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>5</b><span>types de logements</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>6</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Bouffémont</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   
   <div class="liste">
 <article class="prog" data-typos="T3">
   <h3><a href="castanea/">Castanea</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2026</dd></dl>
-  <div class="puces"><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">6 logements disponibles</span></div>
+  <p class="meta">T3 · livraison 4e trim. 2026</p>
+  <div class="bas"><span class="dispo">6 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Bouffémont : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bouff%C3%A9mont">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Bouffémont en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>6</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>6</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bouff%C3%A9mont">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -389,7 +399,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"bouffemont","villes":[{"v":"Bouffémont","s":"bouffemont","cp":"95570","i":"95091","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3218,49.0509],[2.3222,49.05],[2.3244,49.0446],[2.3231,49.0441],[2.3228,49.044],[2.3221,49.0437],[2.3218,49.0435],[2.3213,49.043],[2.3211,49.0429],[2.3202,49.0421],[2.3194,49.0415],[2.319,49.0412],[2.3184,49.041],[2.3177,49.0408],[2.317,49.0405],[2.3152,49.0393],[2.3125,49.0376],[2.3123,49.0374],[2.3119,49.0379],[2.3113,49.0385],[2.3109,49.0391],[2.3103,49.04],[2.3101,49.0399],[2.3092,49.0392],[2.3088,49.0389],[2.3084,49.0386],[2.3076,49.0383],[2.3073,49.0385],[2.3069,49.0388],[2.3061,49.0382],[2.3057,49.0372],[2.3043,49.0371],[2.3029,49.037],[2.3022,49.0369],[2.3015,49.0368],[2.3015,49.0366],[2.3015,49.0363],[2.3013,49.0352],[2.3012,49.0347],[2.3011,49.0343],[2.3011,49.0342],[2.301,49.0341],[2.2994,49.035],[2.2992,49.0351],[2.2984,49.0341],[2.2982,49.0331],[2.2973,49.0324],[2.2958,49.0321],[2.2956,49.032],[2.2953,49.0319],[2.2951,49.0317],[2.295,49.0315],[2.2949,49.0314],[2.2942,49.0309],[2.2937,49.0304],[2.2933,49.0305],[2.2926,49.0308],[2.2906,49.0314],[2.2901,49.0316],[2.2879,49.0322],[2.287,49.0325],[2.2865,49.0327],[2.2856,49.033],[2.2853,49.0331],[2.2844,49.0331],[2.2834,49.0331],[2.2833,49.0335],[2.2832,49.0336],[2.2829,49.0338],[2.2824,49.0339],[2.2807,49.0345],[2.2795,49.0348],[2.2784,49.0352],[2.2773,49.0355],[2.2768,49.0357],[2.2766,49.0358],[2.2765,49.0358],[2.2758,49.036],[2.2751,49.0362],[2.2746,49.0363],[2.2747,49.0367],[2.2748,49.0374],[2.2748,49.0376],[2.2749,49.0381],[2.2752,49.0398],[2.2752,49.0399],[2.2757,49.0405],[2.2767,49.0419],[2.2773,49.042],[2.2777,49.0421],[2.2781,49.0422],[2.2783,49.0423],[2.2789,49.0427],[2.2792,49.0428],[2.2794,49.0429],[2.28,49.0431],[2.2802,49.0432],[2.281,49.0436],[2.2813,49.0438],[2.2816,49.0441],[2.2819,49.0444],[2.2824,49.0447],[2.283,49.0452],[2.2835,49.0455],[2.2837,49.0457],[2.284,49.046],[2.2843,49.0462],[2.2846,49.0466],[2.2846,49.0467],[2.2845,49.0475],[2.2845,49.0478],[2.2845,49.0484],[2.2845,49.0486],[2.2846,49.0488],[2.2848,49.049],[2.285,49.0492],[2.2858,49.0499],[2.2859,49.0501],[2.2862,49.0502],[2.2863,49.05],[2.2874,49.049],[2.2903,49.0463],[2.2906,49.0465],[2.2923,49.0473],[2.2937,49.048],[2.2948,49.0487],[2.2951,49.0485],[2.2953,49.0487],[2.2965,49.0494],[2.297,49.0496],[2.2975,49.0498],[2.2985,49.0501],[2.2989,49.0502],[2.2999,49.0503],[2.2999,49.0502],[2.3005,49.0493],[2.3007,49.049],[2.3008,49.0488],[2.3007,49.0486],[2.3006,49.0485],[2.3015,49.0481],[2.3025,49.0477],[2.3031,49.0475],[2.3037,49.0473],[2.3041,49.0471],[2.3043,49.047],[2.3063,49.047],[2.3068,49.0469],[2.3067,49.0472],[2.3082,49.0477],[2.3087,49.0478],[2.3101,49.0484],[2.3113,49.0489],[2.3126,49.0494],[2.3127,49.0494],[2.3137,49.0494],[2.3161,49.0494],[2.317,49.0494],[2.3171,49.0494],[2.3172,49.0496],[2.3175,49.0498],[2.3176,49.0499],[2.3181,49.05],[2.3194,49.0504],[2.3205,49.0506],[2.3211,49.0508],[2.3215,49.0508],[2.3218,49.0509]]]}},"r":"1 programme · 6 logements disponibles","p":[{"n":"Castanea","s":"castanea","k":false,"a":49.044,"o":2.295,"z":false,"u":"bouffemont/castanea/","l":"4e trimestre 2026","d":"6 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

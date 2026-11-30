@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,51 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Bois-Colombes</p>
   <h1>Immobilier neuf à Bois-Colombes</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 54 logements disponibles à Bois-Colombes (92270). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 54 logements disponibles à Bois-Colombes (92270).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>54</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>0</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:7%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>29</em></div><div class="barre"><span>T4</span><i><s style="width:79%"></s></i><em>23</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Bois-Colombes</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Bois-Colombes est en zone A bis pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Bois-Colombes</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="l-embleme/">L&#39;embleme</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Quatre Routes (T1) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">54 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · déjà livré · 6 min de Quatre Routes (T1)</p>
+  <div class="bas"><span class="dispo">54 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Bois-Colombes : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bois-Colombes">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Bois-Colombes en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>54</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>0</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:7%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>29</em></div><div class="barre"><span>T4</span><i><s style="width:79%"></s></i><em>23</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Bois-Colombes est en zone A bis pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bois-Colombes">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -395,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"bois-colombes","villes":[{"v":"Bois-Colombes","s":"bois-colombes","cp":"92270","i":"92009","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2664,48.9063],[2.2666,48.9057],[2.2668,48.9052],[2.267,48.9047],[2.2633,48.9034],[2.2631,48.9038],[2.2626,48.9046],[2.2619,48.906],[2.2614,48.9068],[2.2604,48.9067],[2.2599,48.9066],[2.2589,48.9062],[2.2582,48.9061],[2.2578,48.9081],[2.257,48.9109],[2.2577,48.9109],[2.2577,48.9115],[2.2579,48.9129],[2.2578,48.9129],[2.2579,48.9135],[2.2574,48.9136],[2.2575,48.9139],[2.2587,48.9139],[2.2593,48.9139],[2.2607,48.9139],[2.2616,48.9139],[2.2617,48.9144],[2.2617,48.916],[2.2618,48.9165],[2.2618,48.9167],[2.262,48.9171],[2.2623,48.9179],[2.2626,48.9186],[2.2624,48.9188],[2.2625,48.9189],[2.2629,48.9195],[2.2632,48.9202],[2.2646,48.9192],[2.2652,48.9204],[2.2672,48.9195],[2.2683,48.9213],[2.2679,48.9214],[2.2688,48.9229],[2.2686,48.923],[2.2698,48.9247],[2.268,48.925],[2.2678,48.925],[2.2682,48.9251],[2.2705,48.9259],[2.2707,48.926],[2.2727,48.9266],[2.2733,48.9268],[2.2735,48.9265],[2.2747,48.925],[2.2751,48.9244],[2.2752,48.9242],[2.276,48.9232],[2.2761,48.923],[2.2768,48.9225],[2.2773,48.9221],[2.2781,48.9215],[2.2788,48.9208],[2.2803,48.9193],[2.2806,48.9191],[2.2801,48.9187],[2.2791,48.9179],[2.2791,48.9178],[2.2786,48.9175],[2.278,48.917],[2.2779,48.9169],[2.2764,48.9159],[2.2762,48.9158],[2.2743,48.9144],[2.2731,48.9134],[2.2728,48.9131],[2.2723,48.9127],[2.2723,48.9122],[2.2723,48.9117],[2.2721,48.9103],[2.2722,48.9102],[2.2704,48.9103],[2.2693,48.9103],[2.2691,48.9104],[2.2688,48.9104],[2.2681,48.9106],[2.2667,48.9106],[2.2661,48.9106],[2.2656,48.9104],[2.2651,48.9103],[2.265,48.9102],[2.2657,48.9083],[2.2658,48.908],[2.2661,48.9072],[2.2662,48.9069],[2.2664,48.9063]]]}},"r":"1 programme · 54 logements disponibles","p":[{"n":"L'embleme","s":"l-embleme","k":false,"a":48.923,"o":2.276,"z":false,"u":"bois-colombes/l-embleme/","l":"Livré","d":"54 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

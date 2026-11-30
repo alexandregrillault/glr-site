@@ -235,6 +235,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -326,6 +331,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -425,8 +438,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"00eb266483af","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"10ca29688849","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"11489878c6ff","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"2c6d505c2a0e","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"40643cb06bc5","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"4c527fb70792","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"4d9b2a5ef979","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"8169b6f51ca9","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"8ba577a3da16","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"97877032fdc0","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"a7b8986f1307","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"ca49932bddb3","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"e8392a300410","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"fb3f4e2b843f","t":"T4","s":82.21,"e":0,"x":"Jardin"},{"i":"2f60df34d2a2","t":"T5+","s":93.38,"e":0,"x":"Jardin"},{"i":"55a80d2b35d1","t":"T5+","s":93.38,"e":0,"x":"Jardin"},{"i":"98772d122133","t":"T5+","s":93.38,"e":0,"x":"Jardin"},{"i":"b018ed7db6a6","t":"T5+","s":93.38,"e":0,"x":"Jardin"},{"i":"c4a045fa72b4","t":"T5+","s":93.38,"e":0,"x":"Jardin"},{"i":"3a0564429516","t":"T5+","s":102.32,"e":0,"x":"Jardin"},{"i":"4cc7e44ddd96","t":"T5+","s":102.32,"e":0,"x":"Jardin"},{"i":"6da3e34222a7","t":"T5+","s":102.32,"e":0,"x":"Jardin"},{"i":"f0ee628a574c","t":"T5+","s":102.32,"e":0,"x":"Jardin"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=a48ada5bac" defer></script>
-<script src="/neuf/visite3d.js?v=a48ada5bac" defer></script>
+<script src="/neuf/programme.js?v=3bc96171aa" defer></script>
+<script src="/neuf/visite3d.js?v=3bc96171aa" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

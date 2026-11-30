@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,52 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Le Plessis-Pâté</p>
   <h1>Immobilier neuf à Le Plessis-Pâté</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 1 promoteur et 13 logements disponibles à Le Plessis-Pâté (91220). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 13 logements disponibles à Le Plessis-Pâté (91220).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>13</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:10%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T3</span><i><s style="width:20%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Le Plessis-Pâté</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T3">
   <h3><a href="hameau-de-calyx-l-iris-bat-c/">Hameau De Calyx - L&#39;iris - Bat C</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Brétigny (RER C) · 24 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T1 au T3 · livraison 1er trim. 2028 · 24 min de Brétigny (RER C)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3">
   <h3><a href="le-hameau-de-calyx-la-lavande-bat-c-cage-i/">LE HAMEAU DE CALYX - LA LAVANDE - BAT C Cage I</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Brétigny (RER C) · 26 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">11 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 2e trim. 2028 · 26 min de Brétigny (RER C)</p>
+  <div class="bas"><span class="dispo">11 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Le Plessis-Pâté : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Le%20Plessis-P%C3%A2t%C3%A9">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Le Plessis-Pâté en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>13</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:10%"></s></i><em>1</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>10</em></div><div class="barre"><span>T3</span><i><s style="width:20%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Le%20Plessis-P%C3%A2t%C3%A9">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -396,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"le-plessis-pate","villes":[{"v":"Le Plessis-Pâté","s":"le-plessis-pate","cp":"91220","i":"91494","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3385,48.5904],[2.3365,48.591],[2.3318,48.5925],[2.3309,48.5928],[2.33,48.5916],[2.328,48.5924],[2.3264,48.5929],[2.3291,48.596],[2.3289,48.5961],[2.3283,48.5962],[2.3299,48.5978],[2.328,48.5987],[2.3276,48.5985],[2.3268,48.5989],[2.3258,48.5999],[2.3257,48.6003],[2.3255,48.6005],[2.3255,48.6006],[2.3258,48.6006],[2.3256,48.6013],[2.3255,48.6015],[2.3252,48.6019],[2.3247,48.6024],[2.3247,48.6025],[2.3242,48.603],[2.3241,48.6031],[2.3237,48.6034],[2.3234,48.6034],[2.3229,48.6036],[2.3226,48.6037],[2.3228,48.6038],[2.3232,48.6037],[2.3233,48.6037],[2.3236,48.6038],[2.3237,48.6039],[2.3235,48.6041],[2.3244,48.605],[2.3251,48.6063],[2.3236,48.6072],[2.3233,48.607],[2.3203,48.609],[2.3201,48.6091],[2.3202,48.6092],[2.3203,48.6094],[2.3198,48.6096],[2.3187,48.6101],[2.32,48.6117],[2.3195,48.6119],[2.3185,48.6123],[2.3194,48.6139],[2.3205,48.6155],[2.3208,48.6155],[2.3214,48.6155],[2.3217,48.6156],[2.3221,48.6157],[2.3225,48.6159],[2.3237,48.6166],[2.3242,48.6168],[2.3249,48.6172],[2.326,48.6178],[2.3292,48.6197],[2.3303,48.6203],[2.3306,48.6202],[2.3333,48.6201],[2.3349,48.6201],[2.3359,48.6201],[2.3374,48.6202],[2.3379,48.6201],[2.3415,48.6202],[2.3499,48.6203],[2.3504,48.6201],[2.3514,48.6198],[2.3523,48.6197],[2.3536,48.6195],[2.3542,48.6195],[2.3548,48.6195],[2.3552,48.6195],[2.3554,48.6195],[2.3559,48.6194],[2.3564,48.6192],[2.3569,48.6189],[2.3577,48.6186],[2.3589,48.6183],[2.3594,48.6181],[2.3591,48.6173],[2.3584,48.6159],[2.358,48.615],[2.3576,48.6142],[2.3582,48.6142],[2.3589,48.6142],[2.3584,48.613],[2.3575,48.6112],[2.3573,48.6108],[2.3587,48.6105],[2.359,48.6103],[2.3594,48.6102],[2.3599,48.61],[2.3615,48.6095],[2.362,48.6094],[2.3615,48.6084],[2.3609,48.6074],[2.3606,48.6068],[2.361,48.6067],[2.3607,48.6059],[2.3606,48.6055],[2.3602,48.6048],[2.3604,48.6045],[2.3605,48.6042],[2.3605,48.6041],[2.3604,48.6038],[2.3603,48.6036],[2.3614,48.6032],[2.3621,48.6031],[2.3621,48.6024],[2.3622,48.6019],[2.3623,48.6014],[2.3615,48.6015],[2.3612,48.6002],[2.3611,48.6001],[2.3606,48.6],[2.3606,48.5999],[2.3618,48.5999],[2.3619,48.5992],[2.362,48.5992],[2.3619,48.5982],[2.3612,48.5966],[2.3612,48.5966],[2.3603,48.5955],[2.3587,48.5962],[2.3571,48.5969],[2.3565,48.5971],[2.3559,48.5977],[2.3557,48.5979],[2.3556,48.5983],[2.3554,48.5984],[2.3512,48.5962],[2.3503,48.5952],[2.3498,48.5954],[2.3485,48.5941],[2.3483,48.5944],[2.3461,48.5953],[2.3448,48.5938],[2.3424,48.5946],[2.3413,48.5936],[2.3388,48.5938],[2.3381,48.5929],[2.3396,48.5924],[2.3391,48.5916],[2.3389,48.5915],[2.3388,48.5914],[2.3388,48.5912],[2.3385,48.5904]]]}},"r":"2 programmes · 13 logements disponibles","p":[{"n":"Hameau De Calyx - L'iris - Bat C","s":"hameau-de-calyx-l-iris-bat-c","k":false,"a":48.61,"o":2.327,"z":false,"u":"le-plessis-pate/hameau-de-calyx-l-iris-bat-c/","l":"1er trimestre 2028","d":"2 logements disponibles"},{"n":"LE HAMEAU DE CALYX - LA LAVANDE - BAT C Cage I","s":"le-hameau-de-calyx-la-lavande-bat-c-cage-i","k":false,"a":48.611,"o":2.33,"z":false,"u":"le-plessis-pate/le-hameau-de-calyx-la-lavande-bat-c-cage-i/","l":"2e trimestre 2028","d":"11 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,79 +354,67 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Argenteuil</p>
   <h1>Immobilier neuf à Argenteuil</h1>
   <hr class="filet">
-  <p class="chapo">5 programmes de 2 promoteurs et 131 logements disponibles à Argenteuil (95100). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">5 programmes neufs, 131 logements disponibles à Argenteuil (95100).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>5</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>131</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:17%"></s></i><em>10</em></div><div class="barre"><span>T2</span><i><s style="width:71%"></s></i><em>42</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>59</em></div><div class="barre"><span>T4</span><i><s style="width:31%"></s></i><em>18</em></div><div class="barre"><span>T5+</span><i><s style="width:3%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>4</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Argenteuil</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Argenteuil est en zone A bis pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Argenteuil</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1">
   <h3><a href="passage-de-lutece/">Passage De Lutece</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>Val d&#39;Argenteuil (ligne J) · 27 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T1 · déjà livré · 27 min de Val d&#39;Argenteuil (ligne J)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="le-5/">LE 5</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Pont de Bezons (T2) · 20 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">33 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 1er trim. 2028 · 20 min de Pont de Bezons (T2)</p>
+  <div class="bas"><span class="dispo">33 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="le-clos-de-l-abbaye/">Le Clos De L&#39;Abbaye</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Le Stade (ligne J) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">24 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 2e trim. 2028 · 17 min du Stade (ligne J)</p>
+  <div class="bas"><span class="dispo">24 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="sileo-argenteuil/">Sileo - Argenteuil</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Val d&#39;Argenteuil (ligne J) · 19 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">41 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2028 · 19 min de Val d&#39;Argenteuil (ligne J)</p>
+  <div class="bas"><span class="dispo">41 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="embellie/">Embellie</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Val d&#39;Argenteuil (ligne J) · 18 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">32 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2028 · 18 min de Val d&#39;Argenteuil (ligne J)</p>
+  <div class="bas"><span class="dispo">32 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Argenteuil : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Argenteuil">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Argenteuil en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>5</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>131</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:17%"></s></i><em>10</em></div><div class="barre"><span>T2</span><i><s style="width:71%"></s></i><em>42</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>59</em></div><div class="barre"><span>T4</span><i><s style="width:31%"></s></i><em>18</em></div><div class="barre"><span>T5+</span><i><s style="width:3%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>4</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Argenteuil est en zone A bis pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Argenteuil">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -423,7 +424,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"argenteuil","villes":[{"v":"Argenteuil","s":"argenteuil","cp":"95100","i":"95018","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2742,48.964],[2.2745,48.964],[2.2755,48.9641],[2.2763,48.964],[2.2761,48.9635],[2.2765,48.9635],[2.2765,48.962],[2.2768,48.962],[2.2784,48.9618],[2.2792,48.9618],[2.2793,48.9612],[2.2797,48.9612],[2.2799,48.9604],[2.2799,48.96],[2.2798,48.9597],[2.28,48.9597],[2.2802,48.9597],[2.2818,48.9599],[2.2828,48.9601],[2.283,48.9595],[2.2882,48.9599],[2.2884,48.9598],[2.2884,48.9594],[2.2884,48.959],[2.2883,48.9584],[2.2896,48.956],[2.2919,48.952],[2.2922,48.9515],[2.2908,48.9511],[2.288,48.9508],[2.2855,48.9504],[2.285,48.9504],[2.2815,48.9498],[2.279,48.949],[2.2751,48.948],[2.2725,48.9474],[2.2707,48.9471],[2.2697,48.9468],[2.2691,48.9467],[2.2686,48.9465],[2.2682,48.9463],[2.2671,48.9459],[2.2667,48.9457],[2.2652,48.945],[2.2636,48.9444],[2.2632,48.9442],[2.2622,48.9439],[2.2618,48.9438],[2.2609,48.9434],[2.2603,48.9431],[2.2598,48.943],[2.259,48.9425],[2.2586,48.9424],[2.2579,48.9419],[2.2571,48.9414],[2.2564,48.9408],[2.2561,48.9406],[2.2556,48.9402],[2.2553,48.9401],[2.2537,48.9394],[2.2529,48.9391],[2.2522,48.9388],[2.2517,48.9386],[2.251,48.9383],[2.2503,48.938],[2.249,48.9374],[2.2486,48.9372],[2.2476,48.9367],[2.2473,48.9366],[2.2459,48.9358],[2.2446,48.9349],[2.2442,48.9346],[2.2435,48.9341],[2.2426,48.9334],[2.2418,48.9329],[2.2389,48.9316],[2.2377,48.9311],[2.2369,48.9307],[2.2361,48.9304],[2.2349,48.9298],[2.233,48.9288],[2.2317,48.9281],[2.2311,48.9277],[2.2303,48.9284],[2.2293,48.9292],[2.2279,48.9304],[2.2263,48.9295],[2.2257,48.9292],[2.2244,48.9308],[2.2246,48.9308],[2.2232,48.9329],[2.2233,48.933],[2.2223,48.9342],[2.222,48.9346],[2.2217,48.9347],[2.2211,48.9348],[2.22,48.9348],[2.2197,48.9348],[2.2172,48.936],[2.2174,48.9364],[2.2174,48.9365],[2.2173,48.9372],[2.2163,48.9369],[2.2161,48.9372],[2.2159,48.9372],[2.2159,48.9374],[2.2155,48.9374],[2.2152,48.9372],[2.215,48.9374],[2.2141,48.9371],[2.2135,48.9377],[2.2135,48.9378],[2.2132,48.9377],[2.2123,48.9378],[2.211,48.938],[2.2103,48.938],[2.2104,48.9389],[2.2083,48.939],[2.2083,48.9396],[2.2073,48.9395],[2.2069,48.9394],[2.2069,48.9404],[2.2068,48.9414],[2.2066,48.9413],[2.2061,48.9407],[2.2058,48.9414],[2.2053,48.9414],[2.2054,48.9421],[2.2056,48.943],[2.206,48.9446],[2.2061,48.9461],[2.2063,48.9461],[2.2061,48.9483],[2.206,48.9488],[2.2059,48.9495],[2.2059,48.9499],[2.2059,48.9504],[2.2058,48.9507],[2.2057,48.9521],[2.2056,48.9532],[2.2055,48.9541],[2.2053,48.956],[2.2049,48.956],[2.2045,48.9561],[2.2033,48.9566],[2.2039,48.9574],[2.2044,48.958],[2.205,48.9584],[2.2052,48.9586],[2.2052,48.9587],[2.2057,48.9593],[2.2065,48.9603],[2.2069,48.9606],[2.2078,48.9614],[2.2083,48.9619],[2.2088,48.9623],[2.2092,48.9627],[2.2099,48.9633],[2.2103,48.9637],[2.2109,48.9643],[2.2112,48.9645],[2.2115,48.9647],[2.2128,48.9641],[2.2131,48.9639],[2.2135,48.9637],[2.2145,48.9648],[2.2149,48.9652],[2.2173,48.9676],[2.2178,48.9681],[2.2185,48.969],[2.2187,48.9689],[2.2195,48.9695],[2.2201,48.9701],[2.2206,48.97],[2.2227,48.9724],[2.2231,48.9723],[2.2235,48.9722],[2.2241,48.9719],[2.2246,48.9716],[2.2248,48.9715],[2.2254,48.9711],[2.2257,48.971],[2.2304,48.9701],[2.2303,48.9697],[2.2302,48.9695],[2.2304,48.9694],[2.2311,48.9688],[2.2314,48.9685],[2.2316,48.968],[2.2316,48.9678],[2.2318,48.9675],[2.233,48.9679],[2.2338,48.968],[2.234,48.9681],[2.2346,48.9682],[2.2356,48.9683],[2.2361,48.9683],[2.2366,48.9682],[2.2376,48.9679],[2.2381,48.9677],[2.2384,48.9676],[2.2387,48.9675],[2.2401,48.9672],[2.2404,48.9672],[2.241,48.9669],[2.2411,48.9669],[2.2415,48.9669],[2.242,48.9668],[2.2424,48.9667],[2.2428,48.9666],[2.243,48.9668],[2.2435,48.9672],[2.2438,48.9671],[2.2442,48.967],[2.2445,48.967],[2.2445,48.9669],[2.245,48.9668],[2.2454,48.9667],[2.2459,48.9667],[2.2459,48.9666],[2.2469,48.9663],[2.2474,48.9661],[2.2481,48.9659],[2.2487,48.9656],[2.2494,48.9653],[2.2493,48.9653],[2.2486,48.9646],[2.2482,48.9642],[2.2491,48.964],[2.2491,48.9639],[2.25,48.9637],[2.25,48.9636],[2.2527,48.9635],[2.2536,48.9635],[2.2537,48.9637],[2.2544,48.9635],[2.2546,48.9637],[2.2547,48.9637],[2.2552,48.9636],[2.2557,48.9636],[2.2569,48.9634],[2.2569,48.9637],[2.2582,48.9635],[2.2588,48.9634],[2.2589,48.9635],[2.2603,48.9631],[2.2607,48.9629],[2.2611,48.9629],[2.2617,48.9627],[2.2632,48.9623],[2.2633,48.9623],[2.2637,48.962],[2.264,48.9621],[2.2645,48.962],[2.2646,48.9622],[2.2651,48.963],[2.2655,48.9629],[2.2656,48.9629],[2.2657,48.9631],[2.2668,48.9631],[2.2671,48.9631],[2.2678,48.9632],[2.2678,48.9635],[2.2678,48.9637],[2.2684,48.9639],[2.2688,48.964],[2.2693,48.964],[2.2712,48.9641],[2.2713,48.9642],[2.2713,48.9643],[2.2731,48.9642],[2.2731,48.9637],[2.2731,48.9637],[2.2737,48.9638],[2.2742,48.964]]]}},"r":"5 programmes · 131 logements disponibles","p":[{"n":"Passage De Lutece","s":"passage-de-lutece","k":false,"a":48.943,"o":2.206,"z":false,"u":"argenteuil/passage-de-lutece/","l":"Livré","d":"1 logement disponible"},{"n":"LE 5","s":"le-5","k":false,"a":48.937,"o":2.223,"z":false,"u":"argenteuil/le-5/","l":"1er trimestre 2028","d":"33 logements disponibles"},{"n":"Le Clos De L'Abbaye","s":"le-clos-de-l-abbaye","k":false,"a":48.937,"o":2.245,"z":false,"u":"argenteuil/le-clos-de-l-abbaye/","l":"2e trimestre 2028","d":"24 logements disponibles"},{"n":"Sileo - Argenteuil","s":"sileo-argenteuil","k":false,"a":48.941,"o":2.219,"z":false,"u":"argenteuil/sileo-argenteuil/","l":"4e trimestre 2028","d":"41 logements disponibles"},{"n":"Embellie","s":"embellie","k":false,"a":48.938,"o":2.237,"z":false,"u":"argenteuil/embellie/","l":"4e trimestre 2028","d":"32 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

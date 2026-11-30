@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,45 +354,42 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Le Pecq</p>
   <h1>Immobilier neuf à Le Pecq</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 5 logements disponibles à Le Pecq (78230). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 5 logements disponibles à Le Pecq (78230).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>5</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>4</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Le Pecq</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T4">
   <h3><a href="relais-et-pavillon-granchamp/">Relais Et Pavillon Granchamp</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2027</dd><dt>Transport</dt><dd>Mareil-Marly (T13) · 11 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">5 logements disponibles</span></div>
+  <p class="meta">T2 au T4 · livraison 2e trim. 2027 · 11 min de Mareil-Marly (T13)</p>
+  <div class="bas"><span class="dispo">5 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Le Pecq : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Le%20Pecq">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Le Pecq en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>5</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:25%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>4</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Le%20Pecq">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -389,7 +399,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"le-pecq","villes":[{"v":"Le Pecq","s":"le-pecq","cp":"78230","i":"78481","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.1182,48.8908],[2.1174,48.8904],[2.1163,48.89],[2.1162,48.8899],[2.1148,48.8893],[2.1147,48.8893],[2.1114,48.888],[2.1112,48.8879],[2.1102,48.8875],[2.1097,48.888],[2.1092,48.8887],[2.1083,48.8897],[2.1067,48.8893],[2.1045,48.8887],[2.1042,48.8886],[2.1035,48.8884],[2.1031,48.8883],[2.1028,48.8882],[2.1024,48.8881],[2.1023,48.8878],[2.1021,48.8874],[2.1019,48.8869],[2.1012,48.8869],[2.1012,48.8868],[2.1018,48.8867],[2.101,48.8854],[2.1011,48.8853],[2.1007,48.885],[2.1003,48.8846],[2.1,48.8844],[2.0997,48.8842],[2.0992,48.8839],[2.0989,48.8836],[2.0986,48.8833],[2.0982,48.8826],[2.0977,48.8815],[2.0975,48.8811],[2.0973,48.8806],[2.0972,48.8792],[2.0971,48.8787],[2.0969,48.878],[2.0967,48.8777],[2.0947,48.8789],[2.0941,48.8784],[2.0934,48.8788],[2.0931,48.879],[2.0931,48.8791],[2.0924,48.8797],[2.0914,48.8804],[2.0907,48.8799],[2.0902,48.8795],[2.0892,48.879],[2.0889,48.8789],[2.0885,48.8788],[2.0878,48.8781],[2.0872,48.8777],[2.0871,48.8775],[2.0867,48.8771],[2.0861,48.8771],[2.086,48.8774],[2.0857,48.8775],[2.0853,48.8773],[2.0852,48.8776],[2.0851,48.8777],[2.0844,48.8784],[2.0842,48.8787],[2.085,48.8793],[2.0854,48.8796],[2.0866,48.8805],[2.087,48.8808],[2.0874,48.8811],[2.0897,48.8827],[2.0903,48.8831],[2.0911,48.8838],[2.0919,48.8844],[2.0922,48.8847],[2.0922,48.8847],[2.0923,48.8851],[2.0923,48.8854],[2.0923,48.8856],[2.0922,48.8858],[2.0921,48.886],[2.0919,48.8861],[2.0923,48.8861],[2.0934,48.8861],[2.0943,48.8861],[2.0947,48.8862],[2.0957,48.8866],[2.0958,48.8867],[2.0961,48.8869],[2.0963,48.887],[2.0972,48.887],[2.0974,48.887],[2.0974,48.8873],[2.0971,48.8875],[2.097,48.8877],[2.0969,48.8881],[2.097,48.8883],[2.0971,48.8885],[2.0974,48.8888],[2.0978,48.889],[2.0992,48.8894],[2.0996,48.8896],[2.0999,48.8898],[2.1002,48.8901],[2.1003,48.8904],[2.1003,48.8907],[2.1002,48.8911],[2.0995,48.8926],[2.0986,48.8944],[2.0988,48.8946],[2.1001,48.8944],[2.1005,48.8944],[2.1007,48.8946],[2.1008,48.8947],[2.1016,48.8962],[2.1017,48.8964],[2.1017,48.8967],[2.1017,48.8973],[2.1018,48.8984],[2.1018,48.8986],[2.102,48.8987],[2.1019,48.8991],[2.102,48.8993],[2.1016,48.8994],[2.101,48.8994],[2.1009,48.9005],[2.1012,48.9006],[2.1014,48.9008],[2.1015,48.9009],[2.1016,48.9009],[2.1016,48.9013],[2.1015,48.9013],[2.1012,48.9015],[2.1021,48.9033],[2.1025,48.9042],[2.1041,48.9074],[2.1043,48.9077],[2.1052,48.9074],[2.1052,48.907],[2.1055,48.9071],[2.1058,48.9071],[2.1059,48.9072],[2.1061,48.9075],[2.1063,48.9078],[2.1074,48.9075],[2.1075,48.9075],[2.1081,48.9075],[2.1082,48.9075],[2.1085,48.9075],[2.1104,48.907],[2.1122,48.9065],[2.1123,48.9065],[2.1135,48.9062],[2.1131,48.9053],[2.1151,48.9047],[2.1176,48.9039],[2.1202,48.9031],[2.1179,48.9013],[2.1178,48.9012],[2.1176,48.9014],[2.1167,48.9017],[2.1159,48.902],[2.1151,48.9022],[2.1146,48.9024],[2.1137,48.8995],[2.1136,48.8991],[2.1133,48.8991],[2.113,48.8991],[2.1127,48.899],[2.1124,48.8988],[2.1122,48.8985],[2.112,48.8982],[2.112,48.898],[2.1121,48.8975],[2.1122,48.8973],[2.1125,48.8971],[2.1129,48.897],[2.1131,48.8969],[2.1135,48.8968],[2.114,48.8969],[2.1145,48.897],[2.1148,48.8971],[2.1165,48.8959],[2.1167,48.8957],[2.1168,48.8954],[2.1176,48.8928],[2.1182,48.8908]]]}},"r":"1 programme · 5 logements disponibles","p":[{"n":"Relais Et Pavillon Granchamp","s":"relais-et-pavillon-granchamp","k":false,"a":48.88,"o":2.09,"z":false,"u":"le-pecq/relais-et-pavillon-granchamp/","l":"2e trimestre 2027","d":"5 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

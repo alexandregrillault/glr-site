@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,52 +354,47 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Viroflay</p>
   <h1>Immobilier neuf à Viroflay</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 32 logements disponibles à Viroflay (78220). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 32 logements disponibles à Viroflay (78220).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>32</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:11%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:67%"></s></i><em>12</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>18</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Viroflay</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button></div>
   <div class="liste">
 <article class="prog" data-typos="T1 T3">
   <h3><a href="le-clos-herbron/">Le Clos Herbron</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Viroflay Rive Gauche (T6) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">4 logements disponibles</span></div>
+  <p class="meta">T1 au T3 · livraison 3e trim. 2028 · 4 min de Viroflay Rive Gauche (T6)</p>
+  <div class="bas"><span class="dispo">4 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3">
   <h3><a href="orea/">Oréa</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Viroflay Rive Gauche (T6) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce laiton">BRS</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">28 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 4e trim. 2028 · 2 min de Viroflay Rive Gauche (T6)</p>
+  <div class="bas"><span class="dispo">28 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Viroflay : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Viroflay">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Viroflay en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>32</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:11%"></s></i><em>2</em></div><div class="barre"><span>T2</span><i><s style="width:67%"></s></i><em>12</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>18</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Viroflay">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -396,7 +404,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"viroflay","villes":[{"v":"Viroflay","s":"viroflay","cp":"78220","i":"78686","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.1613,48.8128],[2.1616,48.8127],[2.162,48.8125],[2.1627,48.8124],[2.1634,48.8124],[2.1644,48.8124],[2.1653,48.8123],[2.1665,48.8123],[2.1669,48.8125],[2.1674,48.8128],[2.1677,48.8131],[2.1679,48.8134],[2.1681,48.8138],[2.1683,48.8142],[2.1693,48.8159],[2.1714,48.8156],[2.1741,48.8152],[2.1748,48.8151],[2.1754,48.8148],[2.1757,48.8146],[2.1767,48.814],[2.1767,48.8138],[2.1763,48.8133],[2.1762,48.813],[2.1759,48.8128],[2.1759,48.8126],[2.1759,48.812],[2.176,48.8119],[2.1761,48.8118],[2.1764,48.8117],[2.1766,48.8116],[2.1764,48.811],[2.1764,48.8109],[2.1774,48.8102],[2.1773,48.8101],[2.1773,48.81],[2.1776,48.8099],[2.1782,48.8094],[2.1786,48.8096],[2.1795,48.8088],[2.1796,48.8088],[2.1804,48.8082],[2.1804,48.8081],[2.1816,48.8067],[2.1816,48.8067],[2.182,48.8062],[2.1819,48.8062],[2.1831,48.8053],[2.1804,48.8048],[2.1805,48.8047],[2.1804,48.8045],[2.182,48.8006],[2.1825,48.8007],[2.1826,48.8006],[2.1835,48.8008],[2.184,48.8009],[2.1849,48.801],[2.1852,48.801],[2.1856,48.8011],[2.1859,48.801],[2.1864,48.8009],[2.187,48.8007],[2.1867,48.8005],[2.1858,48.7998],[2.1856,48.7995],[2.1849,48.799],[2.1835,48.7977],[2.1829,48.7972],[2.1819,48.7963],[2.1816,48.7961],[2.1811,48.7956],[2.1809,48.7955],[2.1803,48.795],[2.1797,48.7945],[2.1795,48.7942],[2.1793,48.7941],[2.1785,48.7934],[2.1783,48.7933],[2.1779,48.7933],[2.1776,48.7932],[2.1728,48.7921],[2.1735,48.7915],[2.1721,48.7898],[2.1714,48.7897],[2.1705,48.7894],[2.1702,48.7889],[2.1701,48.7885],[2.17,48.7883],[2.1692,48.7876],[2.1682,48.788],[2.1683,48.7882],[2.1682,48.7884],[2.1678,48.789],[2.1675,48.7893],[2.1674,48.7896],[2.1675,48.79],[2.1675,48.7902],[2.1678,48.7905],[2.1683,48.7909],[2.1684,48.791],[2.1684,48.7912],[2.1681,48.7913],[2.1677,48.7914],[2.167,48.7917],[2.1668,48.7918],[2.1664,48.7923],[2.1662,48.7925],[2.166,48.7927],[2.1656,48.793],[2.1649,48.7936],[2.1647,48.7939],[2.1644,48.794],[2.1639,48.7942],[2.1636,48.7962],[2.1632,48.7969],[2.1621,48.7985],[2.162,48.7987],[2.1592,48.7986],[2.159,48.7989],[2.1588,48.799],[2.1592,48.7994],[2.1604,48.8006],[2.1613,48.8015],[2.162,48.8022],[2.1622,48.8025],[2.1632,48.8034],[2.1638,48.804],[2.1636,48.8041],[2.1626,48.8049],[2.1622,48.8052],[2.1618,48.8057],[2.1621,48.8058],[2.1618,48.8061],[2.1615,48.806],[2.1609,48.8065],[2.1612,48.8065],[2.1604,48.8074],[2.1602,48.8076],[2.1599,48.8079],[2.1594,48.8082],[2.1593,48.8083],[2.159,48.8085],[2.159,48.8087],[2.1589,48.8092],[2.1586,48.8094],[2.1587,48.8095],[2.1583,48.8097],[2.1584,48.8099],[2.1581,48.8101],[2.1588,48.8105],[2.1595,48.811],[2.1602,48.8115],[2.1607,48.8117],[2.1612,48.8125],[2.1613,48.8128]]]}},"r":"2 programmes · 32 logements disponibles","p":[{"n":"Le Clos Herbron","s":"le-clos-herbron","k":false,"a":48.804,"o":2.173,"z":true,"u":"viroflay/le-clos-herbron/","l":"3e trimestre 2028","d":"4 logements disponibles"},{"n":"Oréa","s":"orea","k":false,"a":48.802,"o":2.173,"z":true,"u":"viroflay/orea/","l":"4e trimestre 2028","d":"28 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

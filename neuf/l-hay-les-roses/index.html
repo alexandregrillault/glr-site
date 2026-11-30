@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,142 +354,113 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › L&#39;Haÿ-les-Roses</p>
   <h1>Immobilier neuf à L&#39;Haÿ-les-Roses</h1>
   <hr class="filet">
-  <p class="chapo">13 programmes de 6 promoteurs et 474 logements disponibles à L&#39;Haÿ-les-Roses (94240). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">13 programmes neufs, 474 logements disponibles à L&#39;Haÿ-les-Roses (94240).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>13</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>474</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>6</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>3</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:14%"></s></i><em>31</em></div><div class="barre"><span>T2</span><i><s style="width:61%"></s></i><em>131</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>215</em></div><div class="barre"><span>T4</span><i><s style="width:37%"></s></i><em>79</em></div><div class="barre"><span>T5+</span><i><s style="width:8%"></s></i><em>18</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:17%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>6</em></div><div class="barre"><span>2029</span><i><s style="width:83%"></s></i><em>5</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à L&#39;Haÿ-les-Roses</h2>
-  <div class="bloc guide">
-    
-    
-    <p>L&#39;Haÿ-les-Roses est en zone A bis pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à L&#39;Haÿ-les-Roses</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T4">
   <h3><a href="majestic/">Majestic</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>Livré</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">2 logements disponibles</span></div>
+  <p class="meta">T4 · déjà livré · 5 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">2 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3 T4 T5+">
   <h3><a href="hautrement/">Hautrement</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Domaine Chérioux (T7) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">4 logements disponibles</span></div>
+  <p class="meta">T3 au T5+ · livraison 1er trim. 2027 · 2 min de Domaine Chérioux (T7)</p>
+  <div class="bas"><span class="dispo">4 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3 T4 T5+">
   <h3><a href="millerose/">Millerose</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">6 logements disponibles</span></div>
+  <p class="meta">T3 au T5+ · livraison 1er trim. 2028 · 2 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">6 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3">
   <h3><a href="millerose-2/">Millerose 2</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">5 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 1er trim. 2028 · 2 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">5 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="quartier-lallier-saison-1/">Quartier Lallier - Saison 1</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 19 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">25 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 2e trim. 2028 · 19 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">25 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3">
   <h3><a href="villa-rosella/">Villa Rosella</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 14 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">14 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 3e trim. 2028 · 14 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">14 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="fragrance/">Fragrance</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 19 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">40 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2028 · 19 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">40 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="villa-henri/">Villa Henri</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">37 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 4e trim. 2028 · 8 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">37 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="place-et-lumieres/">Place et Lumières</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 1 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">99 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 1er trim. 2029 · 1 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">99 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="alma/">ALMA</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Domaine Chérioux (T7) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">98 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 1er trim. 2029 · 3 min de Domaine Chérioux (T7)</p>
+  <div class="bas"><span class="dispo">98 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="quartier-de-la-roseraie/">Quartier De La Roseraie</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 18 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">54 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 1er trim. 2029 · 18 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">54 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="les-terrasses-flouquet/">Les Terrasses Flouquet</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Parc de Sceaux (RER B) · 11 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">41 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 1er trim. 2029 · 11 min de Parc de Sceaux (RER B)</p>
+  <div class="bas"><span class="dispo">41 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="bellerose/">Bellerose</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2029</dd><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 2 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">49 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="villa-trianon-metro-l14/">Villa trianon métro L14</a></h3>
-  
-  <dl><dt>Transport</dt><dd>L&#39;Haÿ-les-Roses (M14) · 13 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T5+ · livraison 3e trim. 2029 · 2 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">49 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="villa-trianon-metro-l14/">Villa trianon métro L14</a></h3>
+  <p class="meta">13 min de l&#39;Haÿ-les-Roses (M14)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à L&#39;Haÿ-les-Roses : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20L'Ha%C3%BF-les-Roses">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à L&#39;Haÿ-les-Roses en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>13</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>474</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>3</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:14%"></s></i><em>31</em></div><div class="barre"><span>T2</span><i><s style="width:61%"></s></i><em>131</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>215</em></div><div class="barre"><span>T4</span><i><s style="width:37%"></s></i><em>79</em></div><div class="barre"><span>T5+</span><i><s style="width:8%"></s></i><em>18</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:17%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>6</em></div><div class="barre"><span>2029</span><i><s style="width:83%"></s></i><em>5</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>L&#39;Haÿ-les-Roses est en zone A bis pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20L'Ha%C3%BF-les-Roses">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -486,7 +470,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"l-hay-les-roses","villes":[{"v":"L'Haÿ-les-Roses","s":"l-hay-les-roses","cp":"94240","i":"94038","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3674,48.7794],[2.3661,48.779],[2.3641,48.7783],[2.3622,48.7776],[2.36,48.7769],[2.3589,48.7765],[2.3574,48.7758],[2.3567,48.7755],[2.3559,48.7752],[2.3553,48.775],[2.3549,48.7748],[2.3547,48.7746],[2.3546,48.7745],[2.3542,48.774],[2.3537,48.7735],[2.3535,48.7731],[2.3533,48.7732],[2.353,48.7734],[2.352,48.7739],[2.3518,48.7739],[2.3512,48.7733],[2.3511,48.7731],[2.3507,48.7724],[2.3501,48.7714],[2.3498,48.7711],[2.3494,48.7712],[2.3481,48.7714],[2.3471,48.7716],[2.3463,48.7717],[2.3449,48.7719],[2.3442,48.772],[2.3432,48.7722],[2.3428,48.7723],[2.3433,48.7731],[2.3434,48.7735],[2.3411,48.774],[2.3394,48.7743],[2.3389,48.7744],[2.3383,48.7741],[2.3381,48.774],[2.3379,48.7734],[2.3373,48.7735],[2.3372,48.7733],[2.3367,48.7734],[2.3359,48.7735],[2.3356,48.7732],[2.3354,48.7728],[2.3348,48.7722],[2.3343,48.7716],[2.3338,48.7708],[2.3346,48.7705],[2.3347,48.7707],[2.3359,48.7702],[2.3354,48.7695],[2.335,48.7687],[2.3343,48.7672],[2.3336,48.7657],[2.3333,48.7652],[2.333,48.7649],[2.3327,48.7647],[2.3326,48.7646],[2.3299,48.7653],[2.3293,48.7653],[2.3278,48.7657],[2.3278,48.7658],[2.3269,48.7659],[2.3257,48.7662],[2.3247,48.7665],[2.3234,48.7667],[2.3233,48.7663],[2.3234,48.7661],[2.3235,48.7656],[2.3237,48.765],[2.3239,48.7644],[2.3219,48.7645],[2.3218,48.7662],[2.3215,48.7663],[2.3215,48.7663],[2.3208,48.7664],[2.3208,48.7665],[2.3185,48.7666],[2.3185,48.7665],[2.3179,48.7664],[2.3177,48.7663],[2.3177,48.7662],[2.3176,48.7661],[2.3168,48.7666],[2.3159,48.7668],[2.3165,48.7673],[2.3169,48.7678],[2.3172,48.7683],[2.3177,48.7685],[2.3185,48.7693],[2.3191,48.7699],[2.3199,48.7707],[2.3202,48.771],[2.3206,48.7714],[2.3207,48.7719],[2.3213,48.7728],[2.3217,48.7736],[2.3228,48.7752],[2.323,48.7755],[2.3232,48.7757],[2.3237,48.7766],[2.3242,48.7764],[2.325,48.7773],[2.3256,48.7771],[2.3257,48.7771],[2.3262,48.778],[2.3266,48.7787],[2.3246,48.7791],[2.325,48.7799],[2.3248,48.7799],[2.3256,48.7814],[2.3258,48.7819],[2.3259,48.7819],[2.3264,48.7812],[2.3267,48.782],[2.3276,48.7821],[2.3278,48.7828],[2.3284,48.7844],[2.3293,48.7844],[2.3294,48.7845],[2.3318,48.7844],[2.332,48.7844],[2.3344,48.7844],[2.3344,48.7843],[2.3352,48.784],[2.3352,48.784],[2.3358,48.7838],[2.3355,48.7834],[2.3364,48.7831],[2.3378,48.7828],[2.3379,48.7829],[2.3386,48.7827],[2.3393,48.7839],[2.3395,48.7843],[2.3401,48.7841],[2.3409,48.7839],[2.341,48.7841],[2.3412,48.7843],[2.3413,48.7845],[2.3414,48.7847],[2.342,48.7861],[2.3423,48.7869],[2.3424,48.7872],[2.3431,48.7883],[2.3431,48.7885],[2.3433,48.7893],[2.3436,48.7911],[2.3442,48.7907],[2.3449,48.7904],[2.3462,48.7896],[2.3455,48.7879],[2.3447,48.7855],[2.3455,48.7853],[2.3478,48.7849],[2.3477,48.7845],[2.3476,48.784],[2.3482,48.784],[2.3475,48.7822],[2.3497,48.7818],[2.3505,48.781],[2.3526,48.781],[2.3535,48.7805],[2.353,48.7803],[2.3538,48.7796],[2.3549,48.7788],[2.3579,48.7792],[2.3581,48.7787],[2.3593,48.779],[2.3592,48.7791],[2.36,48.7792],[2.3611,48.7795],[2.3634,48.7801],[2.3648,48.7805],[2.3666,48.7808],[2.3673,48.7809],[2.3674,48.7797],[2.3674,48.7794]]]}},"r":"13 programmes · 474 logements disponibles","p":[{"n":"Majestic","s":"majestic","k":false,"a":48.778,"o":2.355,"z":false,"u":"l-hay-les-roses/majestic/","l":"Livré","d":"2 logements disponibles"},{"n":"Hautrement","s":"hautrement","k":false,"a":48.78,"o":2.367,"z":false,"u":"l-hay-les-roses/hautrement/","l":"1er trimestre 2027","d":"4 logements disponibles"},{"n":"Millerose","s":"millerose","k":false,"a":48.775,"o":2.353,"z":false,"u":"l-hay-les-roses/millerose/","l":"1er trimestre 2028","d":"6 logements disponibles"},{"n":"Millerose 2","s":"millerose-2","k":false,"a":48.775,"o":2.353,"z":false,"u":"l-hay-les-roses/millerose-2/","l":"1er trimestre 2028","d":"5 logements disponibles"},{"n":"Quartier Lallier - Saison 1","s":"quartier-lallier-saison-1","k":false,"a":48.778,"o":2.335,"z":false,"u":"l-hay-les-roses/quartier-lallier-saison-1/","l":"2e trimestre 2028","d":"25 logements disponibles"},{"n":"Villa Rosella","s":"villa-rosella","k":false,"a":48.783,"o":2.345,"z":false,"u":"l-hay-les-roses/villa-rosella/","l":"3e trimestre 2028","d":"14 logements disponibles"},{"n":"Fragrance","s":"fragrance","k":false,"a":48.778,"o":2.335,"z":false,"u":"l-hay-les-roses/fragrance/","l":"4e trimestre 2028","d":"40 logements disponibles"},{"n":"Villa Henri","s":"villa-henri","k":false,"a":48.778,"o":2.347,"z":true,"u":"l-hay-les-roses/villa-henri/","l":"4e trimestre 2028","d":"37 logements disponibles"},{"n":"Place et Lumières","s":"place-et-lumieres","k":false,"a":48.775,"o":2.354,"z":false,"u":"l-hay-les-roses/place-et-lumieres/","l":"1er trimestre 2029","d":"99 logements disponibles"},{"n":"ALMA","s":"alma","k":false,"a":48.78,"o":2.366,"z":false,"u":"l-hay-les-roses/alma/","l":"1er trimestre 2029","d":"98 logements disponibles"},{"n":"Quartier De La Roseraie","s":"quartier-de-la-roseraie","k":false,"a":48.777,"o":2.335,"z":false,"u":"l-hay-les-roses/quartier-de-la-roseraie/","l":"1er trimestre 2029","d":"54 logements disponibles"},{"n":"Les Terrasses Flouquet","s":"les-terrasses-flouquet","k":false,"a":48.769,"o":2.322,"z":false,"u":"l-hay-les-roses/les-terrasses-flouquet/","l":"1er trimestre 2029","d":"41 logements disponibles"},{"n":"Bellerose","s":"bellerose","k":false,"a":48.776,"o":2.356,"z":false,"u":"l-hay-les-roses/bellerose/","l":"3e trimestre 2029","d":"49 logements disponibles"},{"n":"Villa trianon métro L14","s":"villa-trianon-metro-l14","k":true,"a":48.778,"o":2.342,"z":true,"u":"l-hay-les-roses/villa-trianon-metro-l14/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

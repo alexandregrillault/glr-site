@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,52 +354,48 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Deuil-la-Barre</p>
   <h1>Immobilier neuf à Deuil-la-Barre</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 8 logements disponibles à Deuil-la-Barre (95170). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 8 logements disponibles à Deuil-la-Barre (95170).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>8</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:14%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>7</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Deuil-la-Barre</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3 T4">
   <h3><a href="les-jardins-d-ormesson/">Les Jardins d&#39;Ormesson</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2027</dd><dt>Transport</dt><dd>La Barre Ormesson (ligne H) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">8 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="astoria/">Astoria</a></h3>
-  
-  <dl><dt>Transport</dt><dd>La Barre Ormesson (ligne H) · 11 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T3 au T4 · livraison 2e trim. 2027 · 4 min de La Barre Ormesson (ligne H)</p>
+  <div class="bas"><span class="dispo">8 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>1 autre programme : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="astoria/">Astoria</a></h3>
+  <p class="meta">11 min de La Barre Ormesson (ligne H)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Deuil-la-Barre : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Deuil-la-Barre">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Deuil-la-Barre en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>8</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T3</span><i><s style="width:14%"></s></i><em>1</em></div><div class="barre"><span>T4</span><i><s style="width:100%"></s></i><em>7</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Deuil-la-Barre">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -396,7 +405,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"deuil-la-barre","villes":[{"v":"Deuil-la-Barre","s":"deuil-la-barre","cp":"95170","i":"95197","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3351,48.981],[2.3362,48.9811],[2.3363,48.981],[2.3367,48.9808],[2.337,48.9806],[2.3371,48.9807],[2.3374,48.9807],[2.338,48.9806],[2.3384,48.9805],[2.3389,48.9806],[2.3394,48.9808],[2.3398,48.9811],[2.3402,48.9815],[2.3405,48.9819],[2.3407,48.9822],[2.3411,48.9825],[2.3415,48.9828],[2.342,48.983],[2.3428,48.9833],[2.3432,48.982],[2.3435,48.9805],[2.3436,48.9797],[2.3438,48.9792],[2.3441,48.9783],[2.3442,48.9781],[2.3438,48.9769],[2.3429,48.9755],[2.3427,48.9749],[2.3422,48.9748],[2.3415,48.9748],[2.3411,48.9748],[2.3378,48.9751],[2.3373,48.9752],[2.3369,48.9752],[2.3357,48.9753],[2.3358,48.9746],[2.3359,48.9739],[2.336,48.9735],[2.3362,48.9731],[2.3364,48.9726],[2.3364,48.9724],[2.3363,48.972],[2.3358,48.9718],[2.3352,48.9715],[2.3343,48.9711],[2.3336,48.9708],[2.3324,48.9706],[2.3316,48.9704],[2.3308,48.9703],[2.331,48.97],[2.3317,48.9691],[2.3319,48.969],[2.3326,48.9686],[2.333,48.9684],[2.3335,48.9682],[2.3334,48.9679],[2.3332,48.9677],[2.3332,48.9676],[2.3333,48.9674],[2.3336,48.9671],[2.3339,48.9667],[2.3337,48.9664],[2.3336,48.9663],[2.3347,48.966],[2.3345,48.9656],[2.3343,48.9655],[2.3341,48.9655],[2.3334,48.9658],[2.3317,48.9663],[2.3305,48.965],[2.3309,48.9648],[2.331,48.9648],[2.331,48.9645],[2.3306,48.9641],[2.3302,48.9637],[2.3302,48.9636],[2.3306,48.9634],[2.3295,48.9623],[2.3305,48.9618],[2.3303,48.9616],[2.3315,48.961],[2.331,48.9607],[2.3307,48.9606],[2.3303,48.9604],[2.3297,48.9601],[2.3293,48.9599],[2.3279,48.9595],[2.3257,48.9584],[2.3253,48.9583],[2.323,48.9576],[2.3227,48.9575],[2.3206,48.9581],[2.3199,48.9585],[2.3198,48.9585],[2.3191,48.9589],[2.3188,48.959],[2.3179,48.9595],[2.3163,48.9605],[2.3156,48.9609],[2.3134,48.9621],[2.3131,48.9623],[2.313,48.9624],[2.3131,48.9625],[2.3148,48.9635],[2.3159,48.9641],[2.316,48.9643],[2.3162,48.9647],[2.3168,48.9654],[2.317,48.9659],[2.3164,48.9663],[2.3161,48.9665],[2.3156,48.9669],[2.3152,48.9671],[2.313,48.9686],[2.3126,48.9688],[2.3118,48.9694],[2.3117,48.9694],[2.3101,48.9705],[2.3097,48.9707],[2.3098,48.9712],[2.3099,48.9712],[2.3106,48.9719],[2.3107,48.9719],[2.3107,48.9718],[2.3114,48.9713],[2.3139,48.9696],[2.3142,48.9698],[2.3154,48.9708],[2.3164,48.9712],[2.3166,48.9713],[2.3166,48.9719],[2.3166,48.9724],[2.3166,48.9731],[2.3166,48.9734],[2.3171,48.9749],[2.3171,48.9753],[2.3171,48.9754],[2.317,48.976],[2.3166,48.9783],[2.3166,48.9788],[2.3167,48.9792],[2.3167,48.9797],[2.3169,48.9797],[2.319,48.9807],[2.3195,48.9809],[2.3208,48.9805],[2.3219,48.9804],[2.3224,48.9804],[2.3227,48.9804],[2.3225,48.9808],[2.3226,48.9812],[2.3226,48.9815],[2.3229,48.9822],[2.3229,48.9823],[2.3236,48.9825],[2.3255,48.9832],[2.3259,48.9831],[2.3267,48.983],[2.3282,48.983],[2.3285,48.9829],[2.3297,48.9826],[2.3303,48.9826],[2.3308,48.9826],[2.3313,48.9825],[2.332,48.9822],[2.3327,48.982],[2.3341,48.9816],[2.3342,48.9815],[2.3342,48.9808],[2.3346,48.9809],[2.3351,48.981]]]}},"r":"1 programme · 8 logements disponibles","p":[{"n":"Les Jardins d'Ormesson","s":"les-jardins-d-ormesson","k":false,"a":48.969,"o":2.315,"z":false,"u":"deuil-la-barre/les-jardins-d-ormesson/","l":"2e trimestre 2027","d":"8 logements disponibles"},{"n":"Astoria","s":"astoria","k":true,"a":48.97,"o":2.327,"z":true,"u":"deuil-la-barre/astoria/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

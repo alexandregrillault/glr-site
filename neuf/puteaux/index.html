@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,121 +354,98 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Puteaux</p>
   <h1>Immobilier neuf à Puteaux</h1>
   <hr class="filet">
-  <p class="chapo">9 programmes de 4 promoteurs et 298 logements disponibles à Puteaux (92800). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">9 programmes neufs, 298 logements disponibles à Puteaux (92800).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>9</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>298</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>4</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>4</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:9%"></s></i><em>9</em></div><div class="barre"><span>T2</span><i><s style="width:68%"></s></i><em>71</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>105</em></div><div class="barre"><span>T4</span><i><s style="width:73%"></s></i><em>77</em></div><div class="barre"><span>T5+</span><i><s style="width:34%"></s></i><em>36</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:67%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>2030</span><i><s style="width:33%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Puteaux</h2>
-  <div class="bloc guide">
-    
-    
-    
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Puteaux</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="quai-de-dion-bouton/">Quai De Dion Bouton</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Belvédère (T2) · 11 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">20 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 3e trim. 2027 · 11 min de Belvédère (T2)</p>
+  <div class="bas"><span class="dispo">20 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="villa-marius/">Villa Marius</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Puteaux (T2) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">6 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 4e trim. 2027 · 7 min de Puteaux (T2)</p>
+  <div class="bas"><span class="dispo">6 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="parc-des-bergeres/">Parc des Bergères</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2028</dd><dt>Transport</dt><dd>Puteaux (ligne L) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">46 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 2e trim. 2028 · 8 min de Puteaux (ligne L)</p>
+  <div class="bas"><span class="dispo">46 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T3 T4 T5+">
   <h3><a href="villa-majesty/">Villa Majesty</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Esplanade de La Défense (M1) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">20 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 3e trim. 2028 · 7 min de Esplanade de La Défense (M1)</p>
+  <div class="bas"><span class="dispo">20 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="villa-collin/">Villa Collin</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Puteaux (T2) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">11 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 3e trim. 2028 · 7 min de Puteaux (T2)</p>
+  <div class="bas"><span class="dispo">11 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="jordaan-district/">Jordaan District</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Esplanade de La Défense (M1) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">58 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 1er trim. 2029 · 9 min de Esplanade de La Défense (M1)</p>
+  <div class="bas"><span class="dispo">58 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3">
   <h3><a href="villa-sakura/">Villa Sakura</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>2e trimestre 2029</dd><dt>Transport</dt><dd>Esplanade de La Défense (M1) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">8 logements disponibles</span></div>
+  <p class="meta">T2 au T3 · livraison 2e trim. 2029 · 9 min de Esplanade de La Défense (M1)</p>
+  <div class="bas"><span class="dispo">8 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="victoria-s-village/">Victoria&#39;s Village</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2029</dd><dt>Transport</dt><dd>Puteaux (ligne L) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">49 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 3e trim. 2029 · 8 min de Puteaux (ligne L)</p>
+  <div class="bas"><span class="dispo">49 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="en-vue/">En Vue</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2030</dd><dt>Transport</dt><dd>Puteaux (T2) · 11 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">80 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="terrasses-belles-vues/">Terrasses Belles Vues</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Puteaux (T2) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="apostrophe/">Apostrophe</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Puteaux (T2) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T5+ · livraison 3e trim. 2030 · 11 min de Puteaux (T2)</p>
+  <div class="bas"><span class="dispo">80 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="terrasses-belles-vues/">Terrasses Belles Vues</a></h3>
+  <p class="meta">5 min de Puteaux (T2)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="apostrophe/">Apostrophe</a></h3>
+  <p class="meta">5 min de Puteaux (T2)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Puteaux : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Puteaux">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Puteaux en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>9</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>298</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>4</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:9%"></s></i><em>9</em></div><div class="barre"><span>T2</span><i><s style="width:68%"></s></i><em>71</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>105</em></div><div class="barre"><span>T4</span><i><s style="width:73%"></s></i><em>77</em></div><div class="barre"><span>T5+</span><i><s style="width:34%"></s></i><em>36</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:67%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>3</em></div><div class="barre"><span>2030</span><i><s style="width:33%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Puteaux">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -465,7 +455,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"puteaux","villes":[{"v":"Puteaux","s":"puteaux","cp":"92800","i":"92062","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2538,48.8869],[2.2536,48.8867],[2.2531,48.8861],[2.2525,48.8855],[2.2544,48.8849],[2.2519,48.8821],[2.251,48.8812],[2.248,48.8787],[2.2474,48.8781],[2.2468,48.8775],[2.2462,48.8769],[2.2457,48.8765],[2.2452,48.8759],[2.2439,48.8747],[2.2433,48.874],[2.2427,48.8735],[2.2419,48.8729],[2.2412,48.8725],[2.2409,48.8723],[2.2404,48.872],[2.2396,48.8717],[2.2384,48.8713],[2.2374,48.871],[2.2367,48.8708],[2.2356,48.8705],[2.2337,48.8699],[2.2329,48.8696],[2.2322,48.8693],[2.2317,48.8691],[2.2324,48.8697],[2.2347,48.8718],[2.2368,48.8735],[2.2345,48.8746],[2.2319,48.8759],[2.2337,48.8773],[2.2339,48.8776],[2.2364,48.8796],[2.2355,48.8797],[2.2333,48.8798],[2.2316,48.8799],[2.2306,48.8799],[2.2305,48.8799],[2.2299,48.8802],[2.2293,48.8804],[2.2272,48.881],[2.2266,48.8811],[2.2264,48.8812],[2.2253,48.8818],[2.2236,48.8828],[2.2225,48.8831],[2.2245,48.8851],[2.2245,48.8854],[2.227,48.8872],[2.2284,48.8882],[2.2284,48.8883],[2.2304,48.8894],[2.2307,48.8896],[2.2305,48.8899],[2.2308,48.8901],[2.23,48.891],[2.2301,48.8911],[2.2311,48.8925],[2.2343,48.8951],[2.2338,48.8957],[2.2351,48.8955],[2.2357,48.8952],[2.2357,48.8951],[2.2361,48.895],[2.2372,48.8947],[2.2376,48.8946],[2.2379,48.8946],[2.2393,48.8949],[2.24,48.895],[2.2404,48.8951],[2.2405,48.8951],[2.2407,48.8944],[2.241,48.8922],[2.2412,48.8909],[2.2421,48.8906],[2.2487,48.8885],[2.2498,48.8882],[2.2513,48.8877],[2.2538,48.8869]]]}},"r":"9 programmes · 298 logements disponibles","p":[{"n":"Quai De Dion Bouton","s":"quai-de-dion-bouton","k":false,"a":48.875,"o":2.237,"z":false,"u":"puteaux/quai-de-dion-bouton/","l":"3e trimestre 2027","d":"20 logements disponibles"},{"n":"Villa Marius","s":"villa-marius","k":false,"a":48.884,"o":2.241,"z":false,"u":"puteaux/villa-marius/","l":"4e trimestre 2027","d":"6 logements disponibles"},{"n":"Parc des Bergères","s":"parc-des-bergeres","k":false,"a":48.886,"o":2.226,"z":false,"u":"puteaux/parc-des-bergeres/","l":"2e trimestre 2028","d":"46 logements disponibles"},{"n":"Villa Majesty","s":"villa-majesty","k":false,"a":48.886,"o":2.244,"z":false,"u":"puteaux/villa-majesty/","l":"3e trimestre 2028","d":"20 logements disponibles"},{"n":"Villa Collin","s":"villa-collin","k":false,"a":48.881,"o":2.24,"z":false,"u":"puteaux/villa-collin/","l":"3e trimestre 2028","d":"11 logements disponibles"},{"n":"Jordaan District","s":"jordaan-district","k":false,"a":48.883,"o":2.244,"z":false,"u":"puteaux/jordaan-district/","l":"1er trimestre 2029","d":"58 logements disponibles"},{"n":"Villa Sakura","s":"villa-sakura","k":false,"a":48.883,"o":2.244,"z":false,"u":"puteaux/villa-sakura/","l":"2e trimestre 2029","d":"8 logements disponibles"},{"n":"Victoria's Village","s":"victoria-s-village","k":false,"a":48.885,"o":2.226,"z":false,"u":"puteaux/victoria-s-village/","l":"3e trimestre 2029","d":"49 logements disponibles"},{"n":"En Vue","s":"en-vue","k":false,"a":48.878,"o":2.241,"z":false,"u":"puteaux/en-vue/","l":"3e trimestre 2030","d":"80 logements disponibles"},{"n":"Terrasses Belles Vues","s":"terrasses-belles-vues","k":true,"a":48.882,"o":2.238,"z":true,"u":"puteaux/terrasses-belles-vues/","l":"","d":"Grille sur demande"},{"n":"Apostrophe","s":"apostrophe","k":true,"a":48.882,"o":2.238,"z":true,"u":"puteaux/apostrophe/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

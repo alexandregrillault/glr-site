@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,72 +354,63 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Vincennes</p>
   <h1>Immobilier neuf à Vincennes</h1>
   <hr class="filet">
-  <p class="chapo">2 programmes de 2 promoteurs et 4 logements disponibles à Vincennes (94300). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">2 programmes neufs, 4 logements disponibles à Vincennes (94300).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>4</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>2</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Vincennes</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Vincennes est en zone A bis pour le prêt à taux zéro.</p>
-    
-  </div>
-
-  <h2>Les programmes neufs à Vincennes</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2">
   <h3><a href="alcove/">Alcôve</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2027</dd><dt>Transport</dt><dd>Saint-Mandé (M1) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce laiton">PTZ</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T2 · livraison 3e trim. 2027 · 4 min de Saint-Mandé (M1)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T2 T3">
   <h3><a href="45-defrance/">45 Defrance</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2028</dd><dt>Transport</dt><dd>Château de Vincennes (M1) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="le-199-vincennes/">Le 199 Vincennes</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Château de Vincennes (M1) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="le-clos-vicenna/">Le Clos Vicenna</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Château de Vincennes (M1) · 5 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T3 · livraison 1er trim. 2028 · 9 min de Château de Vincennes (M1)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="le-199-vincennes/">Le 199 Vincennes</a></h3>
+  <p class="meta">5 min de Château de Vincennes (M1)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="le-clos-vicenna/">Le Clos Vicenna</a></h3>
+  <p class="meta">5 min de Château de Vincennes (M1)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Vincennes : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Vincennes">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Vincennes en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>2</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>4</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>2</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>2</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:0%"></s></i><em>0</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Vincennes est en zone A bis pour le prêt à taux zéro.</p>
+      
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Vincennes">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -416,7 +420,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"vincennes","villes":[{"v":"Vincennes","s":"vincennes","cp":"94300","i":"94080","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.4479,48.8449],[2.447,48.8449],[2.4465,48.845],[2.4466,48.8458],[2.4449,48.8459],[2.4441,48.8459],[2.4418,48.8459],[2.4408,48.846],[2.4407,48.8452],[2.4409,48.8453],[2.4408,48.8449],[2.4406,48.8449],[2.4405,48.8444],[2.4395,48.8445],[2.438,48.8447],[2.4373,48.8413],[2.4372,48.8409],[2.4358,48.841],[2.4337,48.8412],[2.4335,48.841],[2.4329,48.8411],[2.4322,48.8412],[2.4315,48.8412],[2.4306,48.8413],[2.4281,48.8415],[2.4276,48.8416],[2.4278,48.8427],[2.4278,48.8428],[2.4281,48.844],[2.4283,48.8449],[2.4283,48.8452],[2.428,48.8452],[2.4282,48.8455],[2.4243,48.8459],[2.4221,48.8461],[2.4195,48.8463],[2.4186,48.8464],[2.4188,48.8476],[2.4188,48.8482],[2.4189,48.8487],[2.419,48.8489],[2.419,48.8494],[2.4196,48.8494],[2.4204,48.8493],[2.4221,48.8492],[2.4232,48.8491],[2.424,48.8491],[2.4264,48.8489],[2.4293,48.8487],[2.4294,48.8497],[2.4295,48.8506],[2.4296,48.8511],[2.4316,48.8509],[2.4323,48.8511],[2.4327,48.8511],[2.4346,48.8508],[2.4346,48.8513],[2.4346,48.8516],[2.4348,48.8524],[2.4352,48.8534],[2.4356,48.8533],[2.4373,48.8528],[2.4377,48.8532],[2.4386,48.8531],[2.4388,48.853],[2.4397,48.853],[2.4411,48.853],[2.4421,48.8529],[2.4427,48.8529],[2.4433,48.8526],[2.4425,48.8519],[2.4429,48.8518],[2.4431,48.8518],[2.4436,48.8519],[2.4445,48.8518],[2.4453,48.8517],[2.4461,48.8514],[2.4471,48.8512],[2.4486,48.8508],[2.4495,48.8506],[2.4497,48.8509],[2.4499,48.8509],[2.4499,48.851],[2.4511,48.8508],[2.452,48.8506],[2.4519,48.8505],[2.4524,48.8504],[2.4524,48.8504],[2.4544,48.8499],[2.4544,48.85],[2.4556,48.8498],[2.4557,48.8499],[2.4563,48.8496],[2.4563,48.8495],[2.456,48.8487],[2.4563,48.8487],[2.4562,48.8484],[2.4562,48.8482],[2.4559,48.8473],[2.4565,48.8471],[2.4563,48.8465],[2.4579,48.8457],[2.4579,48.8452],[2.4561,48.8455],[2.4554,48.8457],[2.4536,48.846],[2.4515,48.8464],[2.4501,48.8466],[2.449,48.8467],[2.448,48.8468],[2.4479,48.8465],[2.4478,48.8461],[2.4479,48.8461],[2.4478,48.8457],[2.4479,48.8457],[2.4479,48.8453],[2.4479,48.8453],[2.4479,48.8449]]]}},"r":"2 programmes · 4 logements disponibles","p":[{"n":"Alcôve","s":"alcove","k":false,"a":48.849,"o":2.421,"z":false,"u":"vincennes/alcove/","l":"3e trimestre 2027","d":"1 logement disponible"},{"n":"45 Defrance","s":"45-defrance","k":false,"a":48.848,"o":2.448,"z":false,"u":"vincennes/45-defrance/","l":"1er trimestre 2028","d":"3 logements disponibles"},{"n":"Le 199 Vincennes","s":"le-199-vincennes","k":true,"a":48.847,"o":2.438,"z":true,"u":"vincennes/le-199-vincennes/","l":"","d":"Grille sur demande"},{"n":"Le Clos Vicenna","s":"le-clos-vicenna","k":true,"a":48.847,"o":2.438,"z":true,"u":"vincennes/le-clos-vicenna/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,59 +354,53 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Neuilly-sur-Marne</p>
   <h1>Immobilier neuf à Neuilly-sur-Marne</h1>
   <hr class="filet">
-  <p class="chapo">1 programme de 1 promoteur et 3 logements disponibles à Neuilly-sur-Marne (93330). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">1 programme neuf, 3 logements disponibles à Neuilly-sur-Marne (93330).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>3</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>1</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>1</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
-  </div>
-
-  
-
-  <h2>Les programmes neufs à Neuilly-sur-Marne</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T2 T5+">
   <h3><a href="ikigai/">Ikigaï</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Le Chénay Gagny (RER E) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">3 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="le-grand-cerf/">Le Grand Cerf</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Le Chénay Gagny (RER E) · 21 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="pierre-et-sens/">Pierre et Sens</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Le Chénay Gagny (RER E) · 21 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T5+ · livraison 1er trim. 2027 · 9 min du Chénay Gagny (RER E)</p>
+  <div class="bas"><span class="dispo">3 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="le-grand-cerf/">Le Grand Cerf</a></h3>
+  <p class="meta">21 min du Chénay Gagny (RER E)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="pierre-et-sens/">Pierre et Sens</a></h3>
+  <p class="meta">21 min du Chénay Gagny (RER E)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Neuilly-sur-Marne : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Neuilly-sur-Marne">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Neuilly-sur-Marne en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>1</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>3</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>1</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T2</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>T3</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T4</span><i><s style="width:0%"></s></i><em>0</em></div><div class="barre"><span>T5+</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:100%"></s></i><em>1</em></div></div>
+    </div>
+    
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Neuilly-sur-Marne">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -403,7 +410,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"neuilly-sur-marne","villes":[{"v":"Neuilly-sur-Marne","s":"neuilly-sur-marne","cp":"93330","i":"93050","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.521,48.8522],[2.5201,48.8541],[2.5164,48.8533],[2.5163,48.8535],[2.5161,48.8553],[2.5161,48.8563],[2.5162,48.8563],[2.5165,48.8563],[2.5168,48.8562],[2.5169,48.8563],[2.5168,48.8564],[2.5171,48.8571],[2.517,48.8571],[2.5173,48.858],[2.5179,48.8579],[2.5183,48.8591],[2.5184,48.8594],[2.5191,48.8593],[2.5193,48.8604],[2.5196,48.8604],[2.5196,48.8611],[2.5193,48.8611],[2.5192,48.8619],[2.5189,48.8619],[2.5185,48.8644],[2.5185,48.8645],[2.5182,48.8647],[2.5182,48.8647],[2.5179,48.8653],[2.5176,48.8657],[2.5174,48.8658],[2.5168,48.8665],[2.5166,48.8669],[2.5162,48.8674],[2.5166,48.8675],[2.5173,48.8676],[2.5186,48.868],[2.5189,48.8682],[2.519,48.8684],[2.5196,48.8688],[2.5208,48.8695],[2.5211,48.8698],[2.5219,48.8703],[2.5218,48.8703],[2.522,48.8705],[2.522,48.8706],[2.5227,48.871],[2.5229,48.8713],[2.5233,48.8717],[2.5235,48.8719],[2.5237,48.872],[2.5239,48.8723],[2.5242,48.8725],[2.5243,48.8729],[2.5244,48.8732],[2.5234,48.8734],[2.5233,48.8731],[2.5226,48.8732],[2.5226,48.8734],[2.5227,48.8736],[2.5223,48.8737],[2.5222,48.8736],[2.5219,48.8737],[2.5218,48.8734],[2.521,48.8735],[2.5211,48.8738],[2.5205,48.8745],[2.5205,48.8746],[2.5208,48.8747],[2.5213,48.8749],[2.5223,48.8752],[2.5225,48.8753],[2.5228,48.8752],[2.5229,48.8752],[2.5236,48.8752],[2.5238,48.8752],[2.5241,48.8753],[2.5245,48.8754],[2.5248,48.8756],[2.5254,48.8755],[2.5258,48.8754],[2.526,48.8754],[2.5261,48.8753],[2.5271,48.875],[2.529,48.8741],[2.5297,48.8739],[2.53,48.8744],[2.5301,48.8745],[2.5303,48.8748],[2.5304,48.875],[2.5304,48.8753],[2.5305,48.8756],[2.5307,48.8759],[2.531,48.8765],[2.5312,48.8767],[2.532,48.8762],[2.5336,48.8751],[2.5332,48.8749],[2.5335,48.8746],[2.534,48.8749],[2.534,48.875],[2.5349,48.8746],[2.5352,48.8744],[2.5354,48.8743],[2.5355,48.8742],[2.536,48.8736],[2.5362,48.8731],[2.5363,48.873],[2.5369,48.8725],[2.5374,48.8727],[2.5376,48.8723],[2.538,48.8717],[2.5388,48.8704],[2.5393,48.8697],[2.5407,48.8702],[2.5417,48.8705],[2.5435,48.871],[2.5444,48.8713],[2.5461,48.8719],[2.5471,48.8722],[2.5491,48.873],[2.5503,48.8736],[2.5509,48.8739],[2.5519,48.8744],[2.5525,48.8739],[2.5528,48.8737],[2.5532,48.8731],[2.5538,48.8721],[2.5545,48.8708],[2.5548,48.8703],[2.555,48.8698],[2.5553,48.8695],[2.5565,48.8685],[2.5575,48.8678],[2.5583,48.8674],[2.5586,48.8672],[2.5592,48.867],[2.56,48.8667],[2.5606,48.8666],[2.562,48.8662],[2.5626,48.866],[2.5634,48.8658],[2.5643,48.8656],[2.5674,48.8658],[2.5676,48.8659],[2.5676,48.8657],[2.5671,48.8657],[2.5667,48.8656],[2.566,48.8652],[2.5642,48.8646],[2.5644,48.8639],[2.5646,48.863],[2.5644,48.8629],[2.5641,48.8624],[2.5641,48.862],[2.5643,48.8618],[2.5646,48.8616],[2.5652,48.8613],[2.5657,48.861],[2.5659,48.8608],[2.566,48.8602],[2.5661,48.8596],[2.5666,48.8583],[2.567,48.8577],[2.5671,48.8575],[2.5674,48.8572],[2.5675,48.8569],[2.5676,48.8564],[2.5676,48.8559],[2.5674,48.8558],[2.5671,48.8554],[2.5665,48.8552],[2.5654,48.8549],[2.5648,48.8548],[2.5641,48.8546],[2.5637,48.8544],[2.5626,48.854],[2.5618,48.8539],[2.5612,48.8539],[2.5603,48.8539],[2.5586,48.8539],[2.5564,48.8542],[2.5562,48.8542],[2.5553,48.8544],[2.5551,48.8544],[2.5538,48.8545],[2.5528,48.8546],[2.5526,48.8546],[2.5518,48.8546],[2.5511,48.8546],[2.5507,48.8546],[2.5504,48.8546],[2.5498,48.8546],[2.5495,48.8546],[2.5488,48.8545],[2.5485,48.8545],[2.5481,48.8545],[2.5477,48.8545],[2.5463,48.8545],[2.5457,48.8544],[2.5447,48.8542],[2.5441,48.8541],[2.5437,48.8539],[2.543,48.8536],[2.5415,48.853],[2.5406,48.8529],[2.5397,48.8529],[2.5387,48.8531],[2.5377,48.8533],[2.5366,48.8536],[2.5354,48.8537],[2.5346,48.8537],[2.5333,48.8537],[2.5321,48.8535],[2.5317,48.8535],[2.531,48.8533],[2.529,48.8529],[2.5279,48.8528],[2.5267,48.8527],[2.5252,48.8526],[2.5244,48.8525],[2.5235,48.8524],[2.521,48.8522]]]}},"r":"1 programme · 3 logements disponibles","p":[{"n":"Ikigaï","s":"ikigai","k":false,"a":48.872,"o":2.55,"z":false,"u":"neuilly-sur-marne/ikigai/","l":"1er trimestre 2027","d":"3 logements disponibles"},{"n":"Le Grand Cerf","s":"le-grand-cerf","k":true,"a":48.865,"o":2.542,"z":true,"u":"neuilly-sur-marne/le-grand-cerf/","l":"","d":"Grille sur demande"},{"n":"Pierre et Sens","s":"pierre-et-sens","k":true,"a":48.865,"o":2.542,"z":true,"u":"neuilly-sur-marne/pierre-et-sens/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

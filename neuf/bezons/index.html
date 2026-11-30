@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,86 +354,73 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Bezons</p>
   <h1>Immobilier neuf à Bezons</h1>
   <hr class="filet">
-  <p class="chapo">4 programmes de 2 promoteurs et 81 logements disponibles à Bezons (95870). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">4 programmes neufs, 81 logements disponibles à Bezons (95870).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>4</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>81</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>2</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>3</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:16%"></s></i><em>5</em></div><div class="barre"><span>T2</span><i><s style="width:94%"></s></i><em>29</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>31</em></div><div class="barre"><span>T4</span><i><s style="width:45%"></s></i><em>14</em></div><div class="barre"><span>T5+</span><i><s style="width:6%"></s></i><em>2</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>2</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Bezons</h2>
-  <div class="bloc guide">
-    
-    
-    
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Bezons</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T3">
   <h3><a href="square-art-deco/">Square Art Déco</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2026</dd><dt>Transport</dt><dd>Pont de Bezons (T2) · 15 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T3 · livraison 4e trim. 2026 · 15 min de Pont de Bezons (T2)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="beauparc/">Beauparc</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2028</dd><dt>Transport</dt><dd>Pont de Bezons (T2) · 6 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">19 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2028 · 6 min de Pont de Bezons (T2)</p>
+  <div class="bas"><span class="dispo">19 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4">
   <h3><a href="les-balcons-de-zola/">Les Balcons de Zola</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Pont de Bezons (T2) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">39 logements disponibles</span></div>
+  <p class="meta">T1 au T4 · livraison 1er trim. 2029 · 7 min de Pont de Bezons (T2)</p>
+  <div class="bas"><span class="dispo">39 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="bezons-rouget-de-l-isle/">Bezons Rouget De L&#39;isle</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2029</dd><dt>Transport</dt><dd>Pont de Bezons (T2) · 17 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">22 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="l-angle-des-arts/">L&#39;Angle des Arts</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Pont de Bezons (T2) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="prochainement-a-bezons/">Prochainement à Bezons</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Pont de Bezons (T2) · 4 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T4 · livraison 1er trim. 2029 · 17 min de Pont de Bezons (T2)</p>
+  <div class="bas"><span class="dispo">22 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>2 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="l-angle-des-arts/">L&#39;Angle des Arts</a></h3>
+  <p class="meta">4 min de Pont de Bezons (T2)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="prochainement-a-bezons/">Prochainement à Bezons</a></h3>
+  <p class="meta">4 min de Pont de Bezons (T2)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Bezons : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bezons">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Bezons en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>4</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>81</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>3</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:16%"></s></i><em>5</em></div><div class="barre"><span>T2</span><i><s style="width:94%"></s></i><em>29</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>31</em></div><div class="barre"><span>T4</span><i><s style="width:45%"></s></i><em>14</em></div><div class="barre"><span>T5+</span><i><s style="width:6%"></s></i><em>2</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2026</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2028</span><i><s style="width:50%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>2</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Bezons">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -430,7 +430,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"bezons","villes":[{"v":"Bezons","s":"bezons","cp":"95870","i":"95063","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.2311,48.9277],[2.2303,48.9271],[2.2278,48.9255],[2.2267,48.9247],[2.2246,48.9233],[2.2241,48.9229],[2.223,48.9222],[2.2204,48.9206],[2.2191,48.9198],[2.2167,48.9182],[2.2155,48.9174],[2.2142,48.9166],[2.2139,48.9163],[2.2132,48.9157],[2.2126,48.9151],[2.2121,48.9147],[2.2112,48.914],[2.211,48.9139],[2.2097,48.913],[2.2083,48.9121],[2.2077,48.9117],[2.2068,48.9112],[2.206,48.9108],[2.2054,48.9106],[2.2045,48.9102],[2.2036,48.9099],[2.2022,48.9093],[2.2012,48.909],[2.2005,48.9086],[2.1982,48.912],[2.1994,48.9126],[2.2002,48.913],[2.2006,48.9133],[2.2011,48.9134],[2.2023,48.9139],[2.2039,48.9145],[2.2022,48.9164],[2.2015,48.9173],[2.2011,48.9177],[2.2008,48.918],[2.2004,48.9183],[2.1998,48.9187],[2.1992,48.919],[2.1996,48.9192],[2.201,48.9201],[2.2021,48.9208],[2.2024,48.921],[2.2036,48.9214],[2.2047,48.9218],[2.2052,48.922],[2.205,48.9222],[2.2051,48.9222],[2.2048,48.9227],[2.2049,48.9228],[2.2044,48.9236],[2.2046,48.9237],[2.2041,48.9245],[2.2043,48.9245],[2.204,48.9251],[2.2046,48.9252],[2.2037,48.9266],[2.2036,48.9266],[2.2031,48.9274],[2.2032,48.9274],[2.2038,48.9276],[2.203,48.9287],[2.2026,48.9292],[2.2028,48.9293],[2.2022,48.9302],[2.2025,48.9303],[2.2018,48.9313],[2.2019,48.9314],[2.2018,48.9316],[2.2013,48.9321],[2.2001,48.9339],[2.1993,48.9353],[2.201,48.9361],[2.2016,48.9359],[2.2018,48.9358],[2.2021,48.9357],[2.2021,48.9359],[2.2018,48.9372],[2.2016,48.9377],[2.2021,48.9376],[2.2021,48.9377],[2.203,48.9378],[2.2028,48.94],[2.2048,48.9401],[2.2051,48.9401],[2.2054,48.9401],[2.2056,48.9402],[2.2059,48.9405],[2.2061,48.9407],[2.2066,48.9413],[2.2068,48.9414],[2.2069,48.9404],[2.2069,48.9394],[2.2073,48.9395],[2.2083,48.9396],[2.2083,48.939],[2.2104,48.9389],[2.2103,48.938],[2.211,48.938],[2.2123,48.9378],[2.2132,48.9377],[2.2135,48.9378],[2.2135,48.9377],[2.2141,48.9371],[2.215,48.9374],[2.2152,48.9372],[2.2155,48.9374],[2.2159,48.9374],[2.2159,48.9372],[2.2161,48.9372],[2.2163,48.9369],[2.2173,48.9372],[2.2174,48.9365],[2.2174,48.9364],[2.2172,48.936],[2.2197,48.9348],[2.22,48.9348],[2.2211,48.9348],[2.2217,48.9347],[2.222,48.9346],[2.2223,48.9342],[2.2233,48.933],[2.2232,48.9329],[2.2246,48.9308],[2.2244,48.9308],[2.2257,48.9292],[2.2263,48.9295],[2.2279,48.9304],[2.2293,48.9292],[2.2303,48.9284],[2.2311,48.9277]]]}},"r":"4 programmes · 81 logements disponibles","p":[{"n":"Square Art Déco","s":"square-art-deco","k":false,"a":48.933,"o":2.211,"z":false,"u":"bezons/square-art-deco/","l":"4e trimestre 2026","d":"1 logement disponible"},{"n":"Beauparc","s":"beauparc","k":false,"a":48.923,"o":2.212,"z":false,"u":"bezons/beauparc/","l":"4e trimestre 2028","d":"19 logements disponibles"},{"n":"Les Balcons de Zola","s":"les-balcons-de-zola","k":false,"a":48.923,"o":2.21,"z":false,"u":"bezons/les-balcons-de-zola/","l":"1er trimestre 2029","d":"39 logements disponibles"},{"n":"Bezons Rouget De L'isle","s":"bezons-rouget-de-l-isle","k":false,"a":48.934,"o":2.209,"z":false,"u":"bezons/bezons-rouget-de-l-isle/","l":"1er trimestre 2029","d":"22 logements disponibles"},{"n":"L'Angle des Arts","s":"l-angle-des-arts","k":true,"a":48.925,"o":2.215,"z":true,"u":"bezons/l-angle-des-arts/","l":"","d":"Grille sur demande"},{"n":"Prochainement à Bezons","s":"prochainement-a-bezons","k":true,"a":48.925,"o":2.215,"z":true,"u":"bezons/prochainement-a-bezons/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

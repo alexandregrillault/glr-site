@@ -236,6 +236,11 @@ tr.vise td{background:var(--teinte)}
 .hero .chapo{margin:0 0 .9rem}
 .cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
 .contact-bas{margin:2rem 0 0;color:var(--discret)}
+.prog .meta{margin:0;font-size:.92rem;color:var(--discret)}
+.autres,.en-chiffres{margin:1.2rem 0 0;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.autres>summary,.en-chiffres>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--bleu)}
+.autres[open]>.liste,.en-chiffres[open]>.chiffres,.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin:0 14px 14px}
+.en-chiffres[open]>.deux,.en-chiffres[open]>.guide{margin-top:10px}
 .contact-bas p{margin:0}
 .acces-hote{margin:10px 0 0}
 .acces-hote:empty{display:none}
@@ -327,6 +332,14 @@ button.repere:hover{z-index:6}
 .note{font-size:.8rem;color:var(--discret);margin:1.2rem 0 0}
 footer{border-top:1px solid var(--trait);padding:22px 16px;text-align:center;font-size:.85rem;color:var(--discret)}
 footer a{color:var(--discret)}
+.deps{display:grid;gap:8px}
+.dep{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.dep>summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--bleu);display:flex;justify-content:space-between;gap:10px}
+.dep>summary span{font-weight:400;color:var(--discret);font-size:.9rem}
+.dep ul{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 18px}
+.dep li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--trait)}
+.dep li a{font-weight:600;text-decoration:none}
+.dep li span{color:var(--discret);font-size:.88rem;white-space:nowrap}
 .villes{display:grid;gap:12px}
 .villes a{display:block;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:16px;text-decoration:none;color:var(--texte)}
 .villes a b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--bleu)}
@@ -341,114 +354,93 @@ footer a{color:var(--discret)}
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › Nanterre</p>
   <h1>Immobilier neuf à Nanterre</h1>
   <hr class="filet">
-  <p class="chapo">6 programmes de 6 promoteurs et 168 logements disponibles à Nanterre (92000). Nous suivons tous les programmes neufs de la ville et vous envoyons les plans et les prix de ceux qui vous correspondent. Mis à jour le 30 novembre 2026.</p>
+  <p class="chapo">6 programmes neufs, 168 logements disponibles à Nanterre (92000).</p>
 
-  <div class="chiffres">
-    <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
-    <div class="chiffre"><b>168</b><span>logements disponibles</span></div>
-    <div class="chiffre"><b>6</b><span>promoteurs</span></div>
-    <div class="chiffre"><b>3</b><span>années de livraison</span></div>
-  </div>
-
-  <div class="deux">
-    <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:4%"></s></i><em>3</em></div><div class="barre"><span>T2</span><i><s style="width:43%"></s></i><em>32</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>74</em></div><div class="barre"><span>T4</span><i><s style="width:72%"></s></i><em>53</em></div><div class="barre"><span>T5+</span><i><s style="width:8%"></s></i><em>6</em></div></div>
-    <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:67%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:33%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>3</em></div></div>
-  </div>
-
-  <h2>Acheter dans le neuf à Nanterre</h2>
-  <div class="bloc guide">
-    
-    
-    <p>Nanterre est en zone A bis pour le prêt à taux zéro.</p>
-    <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
-  </div>
-
-  <h2>Les programmes neufs à Nanterre</h2>
   <div class="carte-zone">
     <div id="carte" class="carte" aria-label="Carte des programmes neufs"></div>
     <button type="button" class="boussole" id="boussole-carte" aria-label="Boussole : la pointe bleue marquée N indique le nord. Appuyer pour remettre le nord en haut." title="Remettre le nord en haut"><svg viewBox="-30 -30 60 60"><circle r="28" fill="#fff" stroke="#D8D2C5" stroke-width="1.4"/><g class="aiguille"><text x="0" y="-15.5" font-size="11" font-weight="700" text-anchor="middle" fill="#005875" font-family="Archivo,Arial,sans-serif">N</text><polygon points="0,-13 6.5,6 0,2 -6.5,6" fill="#005875"/><polygon points="0,2 6.5,6 0,20 -6.5,6" fill="#D8D2C5"/><line x1="-22" y1="0" x2="-18" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="18" y1="0" x2="22" y2="0" stroke="#9AA3AC" stroke-width="1.4"/><line x1="0" y1="22" x2="0" y2="25" stroke="#9AA3AC" stroke-width="1.4"/></g><circle r="2" fill="#B0894C"/></svg></button>
   </div>
   <div class="fil-carte"><span id="fil-carte">Touchez un département.</span><span class="boutons-carte"><button type="button" id="carte-idf" hidden>Toute l’Île-de-France</button></span></div>
-  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Picking, grille sur demande</span><span>Pastilles blanches : gares et tramways ; commerces et écoles en zoomant</span><span>Touchez un programme pour voir son immeuble.</span></p>
+  <p class="legende"><span><i style="background:var(--bleu)"></i>Programme en vente</span><span><i style="background:var(--laiton)"></i>Grille sur demande</span></p>
   <div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
   <div class="liste">
 <article class="prog" data-typos="T4">
   <h3><a href="residence-toni-morrison/">Résidence Toni Morrison</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>1er trimestre 2027</dd><dt>Transport</dt><dd>Nanterre Ville (RER A) · 3 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T4</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">1 logement disponible</span></div>
+  <p class="meta">T4 · livraison 1er trim. 2027 · 3 min de Nanterre Ville (RER A)</p>
+  <div class="bas"><span class="dispo">1 logement disponible</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="jardin-hanae-petit-nanterre/">Jardin Hanaé - Petit Nanterre</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2027</dd><dt>Transport</dt><dd>Parc Pierre Lagravère (T2) · 9 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">12 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 4e trim. 2027 · 9 min de Parc Pierre Lagravère (T2)</p>
+  <div class="bas"><span class="dispo">12 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T1 T2 T3 T4 T5+">
   <h3><a href="beau-chemin/">Beau Chemin</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2028</dd><dt>Transport</dt><dd>Victor Basch (T2) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">62 logements disponibles</span></div>
+  <p class="meta">T1 au T5+ · livraison 3e trim. 2028 · 7 min de Victor Basch (T2)</p>
+  <div class="bas"><span class="dispo">62 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4 T5+">
   <h3><a href="par-nature/">Par Nature ...</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2029</dd><dt>Transport</dt><dd>Nanterre Préfecture / Esplanade Charles De Gaulle (RER A) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span><span class="puce laiton">PTZ</span><span class="puce laiton">TVA 5,5 %</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">26 logements disponibles</span></div>
+  <p class="meta">T2 au T5+ · livraison 3e trim. 2029 · 8 min de Nanterre Préfecture / Esplanade Charles De Gaulle (RER A)</p>
+  <div class="bas"><span class="dispo">26 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T3 T4">
   <h3><a href="west-village-tribeca/">West Village - Tribeca</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>3e trimestre 2029</dd><dt>Transport</dt><dd>Nanterre-La-Folie (RER E) · 8 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">4 logements disponibles</span></div>
+  <p class="meta">T3 au T4 · livraison 3e trim. 2029 · 8 min de Nanterre-La-Folie (RER E)</p>
+  <div class="bas"><span class="dispo">4 logements disponibles</span></div>
 </article>
 <article class="prog" data-typos="T2 T3 T4">
   <h3><a href="les-terrasses-des-muguets/">Les Terrasses des Muguets</a></h3>
-  
-  <dl><dt>Livraison</dt><dd>4e trimestre 2029</dd><dt>Transport</dt><dd>Victor Basch (T2) · 10 min à pied</dd></dl>
-  <div class="puces"><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span></div>
-  <div class="bas"><span class="prix"><small>prix</small>sur demande</span><span class="dispo">63 logements disponibles</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="lexington/">Lexington</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Nanterre Ville (RER A) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="residence-eklo/">Résidence Eklo</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Nanterre Ville (RER A) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="central-square/">Central Square</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Nanterre Ville (RER A) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
-</article>
-<article class="prog" data-typos="">
-  <h3><a href="brooklyn/">Brooklyn</a></h3>
-  
-  <dl><dt>Transport</dt><dd>Nanterre Ville (RER A) · 7 min à pied</dd></dl>
-  <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
-  <div class="bas"><span class="prix"><small>grille</small>sur demande</span></div>
+  <p class="meta">T2 au T4 · livraison 4e trim. 2029 · 10 min de Victor Basch (T2)</p>
+  <div class="bas"><span class="dispo">63 logements disponibles</span></div>
 </article>
   </div>
   <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <details class="autres"><summary>4 autres programmes : grille sur demande</summary><div class="liste">
+<article class="prog" data-typos="">
+  <h3><a href="lexington/">Lexington</a></h3>
+  <p class="meta">7 min de Nanterre Ville (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="residence-eklo/">Résidence Eklo</a></h3>
+  <p class="meta">7 min de Nanterre Ville (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="central-square/">Central Square</a></h3>
+  <p class="meta">7 min de Nanterre Ville (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+<article class="prog" data-typos="">
+  <h3><a href="brooklyn/">Brooklyn</a></h3>
+  <p class="meta">7 min de Nanterre Ville (RER A)</p>
+  <div class="bas"><span class="dispo">Grille sur demande</span></div>
+</article>
+  </div></details>
 
-  <section class="appel" id="contact">
-    <h2>Recevoir les plans et les prix</h2>
-    <p>Dites-nous ce que vous cherchez à Nanterre : nous vous envoyons la grille complète des logements qui vous correspondent, tous promoteurs confondus. Le service est gratuit pour vous.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Nanterre">Écrire un e-mail</a></div>
+  <details class="en-chiffres">
+    <summary>Le neuf à Nanterre en chiffres</summary>
+    <div class="chiffres">
+      <div class="chiffre"><b>6</b><span>programmes en vente</span></div>
+      <div class="chiffre"><b>168</b><span>logements disponibles</span></div>
+      
+      <div class="chiffre"><b>3</b><span>années de livraison</span></div>
+    </div>
+    <div class="deux">
+      <div class="bloc"><h3>Logements disponibles par taille</h3><div class="barre"><span>T1</span><i><s style="width:4%"></s></i><em>3</em></div><div class="barre"><span>T2</span><i><s style="width:43%"></s></i><em>32</em></div><div class="barre"><span>T3</span><i><s style="width:100%"></s></i><em>74</em></div><div class="barre"><span>T4</span><i><s style="width:72%"></s></i><em>53</em></div><div class="barre"><span>T5+</span><i><s style="width:8%"></s></i><em>6</em></div></div>
+      <div class="bloc"><h3>Programmes par année de livraison</h3><div class="barre"><span>2027</span><i><s style="width:67%"></s></i><em>2</em></div><div class="barre"><span>2028</span><i><s style="width:33%"></s></i><em>1</em></div><div class="barre"><span>2029</span><i><s style="width:100%"></s></i><em>3</em></div></div>
+    </div>
+    <div class="bloc guide">
+      
+      
+      <p>Nanterre est en zone A bis pour le prêt à taux zéro.</p>
+      <p>Certains programmes sont éligibles à la TVA réduite à 5,5 %, sous conditions de ressources.</p>
+    </div>
+  </details>
+
+  <section class="contact-bas" id="contact">
+    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20et%20prix%20%C3%A0%20Nanterre">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le 30 novembre 2026 ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -458,7 +450,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"nanterre","villes":[{"v":"Nanterre","s":"nanterre","cp":"92000","i":"92050","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.1693,48.8958],[2.1701,48.8964],[2.1707,48.8969],[2.1713,48.8973],[2.1719,48.8976],[2.1723,48.8978],[2.1732,48.8984],[2.1737,48.8986],[2.1744,48.8991],[2.1746,48.8992],[2.1757,48.8999],[2.1766,48.9004],[2.1774,48.9007],[2.1808,48.9019],[2.1815,48.9022],[2.1826,48.9025],[2.1852,48.9031],[2.1869,48.9034],[2.1881,48.9036],[2.1901,48.9041],[2.191,48.9043],[2.192,48.9046],[2.1926,48.9048],[2.1931,48.905],[2.1941,48.9054],[2.1944,48.9056],[2.1955,48.9063],[2.196,48.9067],[2.1964,48.9069],[2.197,48.9072],[2.2,48.9084],[2.2005,48.9086],[2.2012,48.909],[2.2022,48.9093],[2.2036,48.9099],[2.2045,48.9102],[2.2054,48.9106],[2.206,48.9108],[2.2068,48.9112],[2.2077,48.9117],[2.2083,48.9121],[2.2097,48.913],[2.211,48.9139],[2.2112,48.914],[2.2121,48.9147],[2.2126,48.9151],[2.2132,48.9157],[2.2139,48.9163],[2.2142,48.9166],[2.2155,48.9174],[2.2167,48.9182],[2.2191,48.9198],[2.2204,48.9206],[2.2221,48.9194],[2.2241,48.918],[2.2236,48.9176],[2.2232,48.9174],[2.2227,48.917],[2.2221,48.9165],[2.2232,48.9158],[2.224,48.9152],[2.2238,48.9151],[2.2258,48.9131],[2.2256,48.913],[2.2264,48.912],[2.2266,48.9121],[2.2291,48.9083],[2.2279,48.9079],[2.2291,48.906],[2.2304,48.9038],[2.2306,48.9033],[2.2319,48.9009],[2.2316,48.9007],[2.2306,48.9003],[2.2312,48.8994],[2.2316,48.8986],[2.2336,48.8959],[2.2338,48.8957],[2.2343,48.8951],[2.2311,48.8925],[2.2301,48.8911],[2.23,48.891],[2.2308,48.8901],[2.2305,48.8899],[2.2307,48.8896],[2.2304,48.8894],[2.2284,48.8883],[2.2284,48.8882],[2.227,48.8872],[2.2245,48.8854],[2.2245,48.8851],[2.2225,48.8831],[2.2236,48.8828],[2.2209,48.881],[2.2202,48.8806],[2.22,48.8804],[2.2193,48.88],[2.2178,48.879],[2.2164,48.8781],[2.2163,48.8779],[2.2162,48.8778],[2.2162,48.8777],[2.2163,48.8775],[2.2169,48.877],[2.2166,48.8768],[2.216,48.8767],[2.2148,48.8766],[2.2146,48.8765],[2.2131,48.8764],[2.2119,48.877],[2.2116,48.8773],[2.2114,48.8772],[2.2108,48.8773],[2.2107,48.8767],[2.2108,48.8765],[2.2105,48.8759],[2.2101,48.8755],[2.2087,48.8748],[2.2078,48.8742],[2.2063,48.8753],[2.2051,48.8761],[2.2039,48.8769],[2.203,48.8775],[2.2021,48.8781],[2.2008,48.879],[2.1999,48.8796],[2.1992,48.88],[2.1984,48.8804],[2.1978,48.8808],[2.1971,48.8812],[2.1942,48.8829],[2.1939,48.883],[2.1926,48.8838],[2.1921,48.884],[2.1923,48.8842],[2.1915,48.8846],[2.1901,48.8853],[2.1894,48.8856],[2.1893,48.8857],[2.187,48.8869],[2.1861,48.8874],[2.1854,48.8878],[2.1849,48.888],[2.1817,48.8896],[2.1811,48.8899],[2.1807,48.8901],[2.1801,48.8904],[2.1785,48.8911],[2.1761,48.892],[2.1754,48.8924],[2.1738,48.8933],[2.1729,48.8938],[2.1703,48.8953],[2.1693,48.8958]]]}},"r":"6 programmes · 168 logements disponibles","p":[{"n":"Résidence Toni Morrison","s":"residence-toni-morrison","k":false,"a":48.897,"o":2.197,"z":false,"u":"nanterre/residence-toni-morrison/","l":"1er trimestre 2027","d":"1 logement disponible"},{"n":"Jardin Hanaé - Petit Nanterre","s":"jardin-hanae-petit-nanterre","k":false,"a":48.912,"o":2.22,"z":false,"u":"nanterre/jardin-hanae-petit-nanterre/","l":"4e trimestre 2027","d":"12 logements disponibles"},{"n":"Beau Chemin","s":"beau-chemin","k":false,"a":48.913,"o":2.223,"z":false,"u":"nanterre/beau-chemin/","l":"3e trimestre 2028","d":"62 logements disponibles"},{"n":"Par Nature ...","s":"par-nature","k":false,"a":48.891,"o":2.228,"z":false,"u":"nanterre/par-nature/","l":"3e trimestre 2029","d":"26 logements disponibles"},{"n":"West Village - Tribeca","s":"west-village-tribeca","k":false,"a":48.903,"o":2.224,"z":false,"u":"nanterre/west-village-tribeca/","l":"3e trimestre 2029","d":"4 logements disponibles"},{"n":"Les Terrasses des Muguets","s":"les-terrasses-des-muguets","k":false,"a":48.91,"o":2.221,"z":false,"u":"nanterre/les-terrasses-des-muguets/","l":"4e trimestre 2029","d":"63 logements disponibles"},{"n":"Lexington","s":"lexington","k":true,"a":48.897,"o":2.202,"z":true,"u":"nanterre/lexington/","l":"","d":"Grille sur demande"},{"n":"Résidence Eklo","s":"residence-eklo","k":true,"a":48.897,"o":2.202,"z":true,"u":"nanterre/residence-eklo/","l":"","d":"Grille sur demande"},{"n":"Central Square","s":"central-square","k":true,"a":48.897,"o":2.202,"z":true,"u":"nanterre/central-square/","l":"","d":"Grille sur demande"},{"n":"Brooklyn","s":"brooklyn","k":true,"a":48.897,"o":2.202,"z":true,"u":"nanterre/brooklyn/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
+<script type="module" src="/neuf/carte.js?v=3bc96171aa"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;
