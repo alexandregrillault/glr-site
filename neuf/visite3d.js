@@ -18,11 +18,29 @@
   function lireJeton() { try { var j = localStorage.getItem(CLE) || ''; if (j && !jetonValide(j)) { localStorage.removeItem(CLE); return ''; } return j; } catch (e) { return ''; } }
   function rouvrirFormulaire() { var f = document.getElementById('f3d'), ok = document.getElementById('f3d-ok'); if (f) f.hidden = false; if (ok) ok.hidden = true; }
   function ecrireJeton(j) { try { if (j) localStorage.setItem(CLE, j); else localStorage.removeItem(CLE); } catch (e) {} }
-  function versFormulaire(t) {
-    var f = document.getElementById('f3d');
-    document.getElementById('compte').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    var e = document.getElementById('f3d-err'); if (e && t) e.textContent = t;
-    if (f) { var p = f.querySelector('input'); if (p) setTimeout(function () { try { p.focus({ preventScroll: true }); } catch (x) {} }, 400); }
+  // Le formulaire (un seul, déplacé) s'ouvre À L'ENDROIT du clic : dans le volet sous la ligne, sous l'immeuble ou sous le plan de masse. Jamais de saut en bas de page.
+  var acces = document.getElementById('acces'), accesBas = document.getElementById('compte'), debut = Date.now();
+  function titreLogement(lot) { // « Voir le plan du T2 de 39 m², 1er étage »
+    var tr = document.getElementById('l-' + lot); if (!tr) return 'Voir le plan';
+    var sec = tr.closest('section.typo'), h = sec && sec.querySelector('h3'), typo = h ? h.textContent.split(' \u00b7 ')[0].trim() : '';
+    var m = parseFloat(String(tr.cells[0].textContent).replace(',', '.')), et = tr.cells[1] ? tr.cells[1].textContent.trim() : '';
+    return 'Voir le plan' + (typo ? ' du ' + typo : ' du logement') + (m ? ' de ' + Math.round(m) + '\u00a0m\u00b2' : '') + (et && et !== 'non précisé' ? ', ' + (et === 'RDC' ? 'rez-de-chaussée' : et + ' étage') : '');
+  }
+  function cacherAcces(gardeAttente) {
+    if (!acces || !accesBas) return;
+    if (acces.parentNode !== accesBas) accesBas.appendChild(acces);
+    acces.hidden = true;
+    if (!gardeAttente) { attente = null; abandonnerDedans(); }
+  }
+  // hote : élément où poser le formulaire ; lot : logement demandé (pour le titre) ou 'masse'
+  function versFormulaire(t, hote, lot) {
+    if (!acces || !hote) return;
+    var ti = document.getElementById('acces-titre'); if (ti) ti.textContent = lot === 'masse' ? 'Voir le plan de masse' : titreLogement(lot);
+    var e = document.getElementById('f3d-err'); if (e) e.textContent = (t && /expir/.test(t)) ? t : '';
+    hote.appendChild(acces); acces.hidden = false; debut = Date.now();
+    var r = acces.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > window.innerHeight) { try { acces.style.scrollMarginTop = '80px'; acces.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (x) {} }
+    var p = acces.querySelector('input'); if (p) setTimeout(function () { try { p.focus({ preventScroll: true }); } catch (x) {} }, 400);
   }
   // La fonction répond 503 {"error":"reessayer"} quand le stockage refuse un instant : deux nouveaux essais à 1 seconde d'écart, sans rien afficher.
   function aller(url, opts, essai) {
@@ -91,11 +109,11 @@
     if (haut.ouvert === 'immeuble' && haut.cadre.getAttribute('src')) { if (!sansDefiler) haut.z.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var vz = haut.z.closest('.vue3d'); if (vz) vz.hidden = false;
     haut.libere(); haut.ouvert = 'immeuble'; haut.z.classList.remove('charge');
-    haut.message('Chargement de la visite 3D\u2026 (un peu long sur mobile)');
+    haut.message('Chargement de l\u2019immeuble\u2026');
     if (!sansDefiler) haut.z.scrollIntoView({ behavior: 'smooth', block: 'start' });
     aller(FN + '?p=' + encodeURIComponent(prog) + (jeton ? '&t=' + encodeURIComponent(jeton) : ''), { headers: { accept: 'application/json' } })
       .then(function (r) {
-        if (r.status === 401 && jeton) { ecrireJeton(''); rouvrirFormulaire(); haut.ouvert = null; ouvrirImmeuble(sansDefiler); return null; }
+        if (r.status === 401 && jeton) { ecrireJeton(''); haut.ouvert = null; ouvrirImmeuble(sansDefiler); return null; }
         if (!r.ok && r.status !== 401 && r.status !== 404 && r.status !== 503 && r.status !== 429) throw new Error('http');
         if (!r.ok) { haut.ouvert = null; secours(); return null; }
         return r.json();
@@ -112,12 +130,13 @@
   // ---- Volet sous la ligne d'un logement ----
   function creerVolet(nbCol) {
     var tr = document.createElement('tr'); tr.className = 'volet';
-    tr.innerHTML = '<td colspan="' + nbCol + '"><div class="immeuble3d volet3d"><div class="volet-barre"><div class="onglets3d" hidden><button type="button" data-onglet="plan" aria-pressed="false">Plan</button><button type="button" data-onglet="visite" aria-pressed="false">Plan 3D</button></div><button type="button" class="ferme3d">Fermer</button></div>'
+    tr.innerHTML = '<td colspan="' + nbCol + '"><div class="immeuble3d volet3d"><div class="volet-barre"><div class="onglets3d" hidden><button type="button" data-onglet="visite" aria-pressed="false">Plan 3D</button><button type="button" data-onglet="plan" aria-pressed="false">Plan du promoteur</button></div><button type="button" class="ferme3d">Fermer</button></div><p class="volet-lot"></p><div class="volet-actions"></div>'
       + '<p class="etat3d" hidden></p><iframe title="Plan 3D du logement" allow="fullscreen"></iframe>'
-      + '<div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan du logement"><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan</a></div></div></td>';
+      + '<div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan du logement"><p class="astuce-plan">Touchez le plan pour l\u2019agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan</a></div></div><div class="acces-hote"></div></td>';
     return tr;
   }
   function fermer() {
+    cacherAcces();
     if (bas) { bas.libere(); bas.ouvert = null; bas.lot = null; bas.message(''); bas.req++; if (bas.tr.parentNode) bas.tr.parentNode.removeChild(bas.tr); }
     if (ligneOuverte) { ligneOuverte.classList.remove('ouverte'); ligneOuverte = null; }
   }
@@ -142,14 +161,32 @@
   function ouvrirLot(lot, mode, page) {
     abandonnerDedans(); // une demande de l'immeuble encore en attente (formulaire) est rendue : la page ne la garde pas
     var jeton = lireJeton();
-    if (!jeton) { attente = { lot: lot, mode: mode }; versFormulaire(mode === 'plan' ? 'Pour voir le plan, créez votre accès : cela prend une minute.' : 'Pour voir ce logement, créez votre accès : cela prend une minute.'); return; }
+    if (!jeton) { // pas encore d'accès : le formulaire s'ouvre dans le volet, sous la ligne touchée
+      var vf = placer(lot); if (!vf) return;
+      vf.libere(); vf.ouvert = null; vf.lot = lot; vf.req++; vf.message(''); if (vf.onglets) vf.onglets.hidden = true;
+      remplirRecap(vf, lot); montrerLigne(vf.ligne); attente = { lot: lot, mode: mode };
+      versFormulaire('', vf.tr.querySelector('.acces-hote'), lot); return;
+    }
+    cacherAcces(true);
     if (mode === 'plan' && clesPlan.indexOf(lot) < 0) mode = 'visite';
     if (mode === 'visite' && clesOk.indexOf(lot) < 0) mode = 'plan';
     var v = placer(lot); if (!v) return;
+    remplirRecap(v, lot);
     if (!page) montrerLigne(v.ligne);
     if (mode === 'plan') chargerPlan(v, lot, page || 1, jeton); else chargerVisite(v, lot, jeton);
   }
-  function expire(v, lot, mode) { ecrireJeton(''); rouvrirFormulaire(); if (lot === 'masse') attente = { masse: true }; else { attente = { lot: lot, mode: mode }; fermer(); } versFormulaire('Votre accès a expiré : recréez-le en une minute.'); }
+  function expire(v, lot, mode) { // l'accès n'est plus valable : le formulaire se rouvre au même endroit
+    ecrireJeton('');
+    if (lot === 'masse') { attente = { masse: true }; masse.libere(); masse.ouvert = null; masse.message(''); versFormulaire('Votre accès a expiré : recréez-le en une minute.', document.getElementById('acces-masse'), 'masse'); return; }
+    attente = { lot: lot, mode: mode }; v.libere(); v.ouvert = null; v.message(''); if (v.onglets) v.onglets.hidden = true;
+    versFormulaire('Votre accès a expiré : recréez-le en une minute.', v.tr.querySelector('.acces-hote'), lot);
+  }
+  function remplirRecap(v, lot) { // en tête du volet : typologie, surface, étage, extérieur, prix
+    var el = v.z.querySelector('.volet-lot'), tr = document.getElementById('l-' + lot); if (!el || !tr) return;
+    var sec = tr.closest('section.typo'), h = sec && sec.querySelector('h3'), typo = h ? h.textContent.split(' \u00b7 ')[0].trim() : '';
+    var c = tr.cells, parts = [typo, c[0].textContent.trim(), c[1].textContent.trim() === 'RDC' ? 'RDC' : c[1].textContent.trim() + ' étage', c[2].textContent.trim() === '\u2014' ? '' : c[2].textContent.trim(), c[3].textContent.replace(/\s+/g, ' ').trim()];
+    el.textContent = parts.filter(function (x) { return x && x !== '\u2026'; }).join(' \u00b7 ');
+  }
   // Fichier du plan 3D d'un logement : demandé une seule fois par page (gardé en mémoire), que ce soit pour le volet sous la ligne ou pour l'immeuble.
   // Résout {blob} ou {statut} (401, 404, 429, 503) ; une erreur réseau fait échouer la promesse.
   var visites = {}, enCours = {};
@@ -200,13 +237,13 @@
     if (dedansLot && dedansLot !== lot) abandonnerDedans();
     dedansLot = lot;
     var jeton = lireJeton();
-    if (!jeton) { attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('Pour voir ce logement, créez votre accès : cela prend une minute.'); return; }
+    if (!jeton) { attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('', document.getElementById('acces-imm'), lot); return; }
     recupererVisite(lot, jeton)
       .then(function (r) {
         if (dedansLot !== lot) return;
-        if (r.statut === 401) { ecrireJeton(''); rouvrirFormulaire(); attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('Votre accès a expiré : recréez-le en une minute.'); return; }
+        if (r.statut === 401) { ecrireJeton(''); attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('Votre accès a expiré : recréez-le en une minute.', document.getElementById('acces-imm'), lot); return; }
         if (!r.blob) { repondreImmeuble(lot, null); return; }
-        return r.blob.text().then(function (t) { if (dedansLot !== lot) return; if (bas && bas.lot === lot) fermer(); repondreImmeuble(lot, t); });
+        return r.blob.text().then(function (t) { if (dedansLot !== lot) return; if (bas && bas.lot === lot) { dedansLot = null; fermer(); } repondreImmeuble(lot, t); });
       })
       .catch(function () { if (dedansLot === lot) repondreImmeuble(lot, null); });
   }
@@ -255,8 +292,9 @@
   function ouvrirMasse(page) {
     if (!masse || !bloc) return;
     var jeton = lireJeton();
-    if (!jeton) { attente = { masse: true }; versFormulaire('Pour voir le plan de masse, créez votre accès : cela prend une minute.'); return; }
     bloc.classList.add('masse-on'); majOngletsMasse('masse');
+    if (!jeton) { attente = { masse: true }; versFormulaire('', document.getElementById('acces-masse'), 'masse'); return; }
+    cacherAcces(true);
     chargerPlan(masse, 'masse', page || 1, jeton, 'masse');
   }
   function fermerMasse() { if (!masse) return; masse.libere(); masse.ouvert = null; masse.req++; masse.message(''); if (bloc) bloc.classList.remove('masse-on'); majOngletsMasse('vue'); }
@@ -317,6 +355,8 @@
     if (zi && zi.getAttribute('src')) { ev.preventDefault(); try { window.open(zi.getAttribute('src'), '_blank'); } catch (e) {} return; } // un toucher sur le plan l'ouvre en grand (pincer-zoom du navigateur)
     var b = t.closest('[data-masse]');
     if (b) { ev.preventDefault(); if (b.getAttribute('data-masse') === 'masse') ouvrirMasse(); else fermerMasse(); return; }
+    b = t.closest('[data-voir]');
+    if (b) { ev.preventDefault(); ouvrirLot(b.getAttribute('data-voir'), 'visite'); return; }
     b = t.closest('[data-3d]');
     if (b) { ev.preventDefault(); var l3 = b.getAttribute('data-3d'); if (l3 === 'immeuble') ouvrirImmeuble(false); else ouvrirLot(l3, 'visite'); return; }
     b = t.closest('[data-plan]');
@@ -331,7 +371,7 @@
     if (t.closest('.ferme3d')) { ev.preventDefault(); var lg = ligneOuverte; fermer(); if (lg) { var r = lg.getBoundingClientRect(); if (r.top < 0) lg.scrollIntoView({ block: 'center' }); } }
   });
   // Formulaire d'accès
-  var debut = Date.now(); // temps entre l'affichage du formulaire et l'envoi, envoyé à la fonction (un envoi instantané n'est pas un humain) ; aucun champ caché : Chrome les remplit
+  // « debut » : temps entre l'affichage du formulaire et l'envoi, envoyé à la fonction (un envoi instantané n'est pas un humain) ; aucun champ caché : Chrome les remplit
   var f = document.getElementById('f3d'); if (!f) return;
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -350,16 +390,14 @@
     fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { if (r.status === 429) throw new Error('429'); return r.json().then(function (j) { if (!r.ok || !j || !jetonValide(j.jeton)) throw new Error('x'); return j; }); })
       .then(function (j) {
-        ecrireJeton(j.jeton); go.disabled = false; go.textContent = 'Créer mon accès';
+        ecrireJeton(j.jeton); go.disabled = false; go.textContent = 'Voir le plan';
         document.getElementById('f3d-err').textContent = '';
-        document.getElementById('f3d-ok').hidden = false; f.hidden = true;
-        var a = attente; attente = null; // le logement ou le plan demandé s'ouvre dans son volet ; sinon l'immeuble
+        var a = attente; attente = null; cacherAcces(true); // le logement ou le plan demandé s'ouvre là où le client a touché ; sinon l'immeuble
         if (a && a.masse) ouvrirMasse(); else if (a && a.dedans) ouvrirDedans(a.lot); else if (a) ouvrirLot(a.lot, a.mode); else if (haut) ouvrirImmeuble(false);
       })
       .catch(function (e) {
-        go.disabled = false; go.textContent = 'Créer mon accès';
+        go.disabled = false; go.textContent = 'Voir le plan';
         err.textContent = e.message === '429' ? 'Trop d’envois d’un coup : réessayez dans quelques minutes.' : 'L’envoi n’a pas marché. Réessayez, ou appelez-nous.';
       });
   }
-  if (lireJeton()) { var ok = document.getElementById('f3d-ok'); if (ok) ok.hidden = false; f.hidden = true; }
 })();
