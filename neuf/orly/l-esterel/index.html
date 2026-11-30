@@ -133,12 +133,12 @@ section.typo{overflow-x:auto}
 .form3d[hidden],.ok3d[hidden]{display:none}
 .ok3d button.plein{border:0;background:#fff;color:var(--bleu);border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:1rem}
 .form3d{display:grid;gap:10px;margin:0 0 1rem;max-width:460px}
-.form3d label{display:grid;gap:4px;color:#fff;font-weight:600}
-.form3d input:not([type=checkbox]){padding:11px 12px;border:0;border-radius:6px;font:inherit;color:#161A1E;background:#fff}
-.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--teinte)}
+.form3d label{display:grid;gap:4px;color:var(--texte,#161A1E);font-weight:600}
+.form3d input:not([type=checkbox]){padding:11px 12px;border:1px solid var(--trait);border-radius:6px;font:inherit;color:#161A1E;background:#fff}
+.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--discret)}
 .form3d .accord input{margin-top:4px;flex:none}
-.form3d .erreur3d{margin:0;color:#fff;font-weight:600;min-height:1.2em}
-.form3d button.plein{justify-self:start;background:#fff;color:var(--bleu);border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.form3d .erreur3d{margin:0;color:#9B2C2C;font-weight:600;min-height:1.2em}
+.form3d button.plein{justify-self:start;background:var(--bleu);color:#fff;border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
 .carte{height:420px;border-radius:8px;border:1px solid var(--trait);margin:0 0 .6rem;z-index:0}
 .carte-zone{position:relative}
 .maplibregl-map{font-family:var(--body);border-radius:8px}
@@ -233,7 +233,22 @@ tr.vise td{background:var(--teinte)}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
+.contact-bas{margin:2rem 0 0;color:var(--discret)}
+.contact-bas p{margin:0}
+.acces-hote{margin:10px 0 0}
+.acces-hote:empty{display:none}
+.acces{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:16px 16px 14px}
+.acces h3{margin:0 0 .4rem;font-size:1.15rem}
+.acces .acces-sous{margin:0 0 .9rem;color:var(--discret)}
+.acces .acces-contact{margin:.2rem 0 0;font-size:.9rem;color:var(--discret)}
+.volet .acces{margin:0 8px}
+.volet3d .volet-barre .ferme3d{margin:0 0 0 auto}
+.volet-lot{margin:0;padding:2px 12px 10px;font-weight:600;color:var(--bleu);line-height:1.45}
+.volet-actions:empty{display:none}
+.astuce-plan{display:none;margin:6px 0 0;font-size:.82rem;color:var(--discret)}
+@media(max-width:700px){.astuce-plan{display:block}.volet .acces{margin:0}}
+.immeuble .vue .note.consigne{margin:.5rem 0 0;font-size:.9rem}
 .bouton-plein{background:var(--bleu);color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none}
 .retour-carte{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--trait);border-radius:6px;padding:10px 14px;background:var(--carte)}
 .reperes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 1.6rem}
@@ -329,16 +344,10 @@ footer a{color:var(--discret)}
       <h1>L&#39;Estérel</h1>
       <hr class="filet">
       <p class="chapo">Nous pouvons vous obtenir la grille de ce programme sur demande.</p>
+      <p class="cles">3 min à pied de Orly Ville (RER C)</p>
       <div class="puces"><span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span></div>
     </div>
-    <div class="hero-actions"><a class="bouton-plein" href="#compte">Recevoir les plans</a><a class="retour-carte" href="/neuf/?ville=orly&amp;vue=ville#carte">Retour à la carte de Orly</a></div>
   </header>
-  <div class="reperes">
-    
-    
-    
-    <div class="repere-cle"><b>3 min</b><span>à pied de Orly Ville (RER C)</span></div>
-  </div>
   <h2>Les logements</h2><p>La grille de ce programme est envoyée sur demande.</p>
   <section class="appel" id="compte">
     <h2>Voir les plans de ces logements</h2>

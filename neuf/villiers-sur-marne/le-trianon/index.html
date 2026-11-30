@@ -133,12 +133,12 @@ section.typo{overflow-x:auto}
 .form3d[hidden],.ok3d[hidden]{display:none}
 .ok3d button.plein{border:0;background:#fff;color:var(--bleu);border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:1rem}
 .form3d{display:grid;gap:10px;margin:0 0 1rem;max-width:460px}
-.form3d label{display:grid;gap:4px;color:#fff;font-weight:600}
-.form3d input:not([type=checkbox]){padding:11px 12px;border:0;border-radius:6px;font:inherit;color:#161A1E;background:#fff}
-.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--teinte)}
+.form3d label{display:grid;gap:4px;color:var(--texte,#161A1E);font-weight:600}
+.form3d input:not([type=checkbox]){padding:11px 12px;border:1px solid var(--trait);border-radius:6px;font:inherit;color:#161A1E;background:#fff}
+.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--discret)}
 .form3d .accord input{margin-top:4px;flex:none}
-.form3d .erreur3d{margin:0;color:#fff;font-weight:600;min-height:1.2em}
-.form3d button.plein{justify-self:start;background:#fff;color:var(--bleu);border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.form3d .erreur3d{margin:0;color:#9B2C2C;font-weight:600;min-height:1.2em}
+.form3d button.plein{justify-self:start;background:var(--bleu);color:#fff;border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
 .carte{height:420px;border-radius:8px;border:1px solid var(--trait);margin:0 0 .6rem;z-index:0}
 .carte-zone{position:relative}
 .maplibregl-map{font-family:var(--body);border-radius:8px}
@@ -233,7 +233,22 @@ tr.vise td{background:var(--teinte)}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
+.contact-bas{margin:2rem 0 0;color:var(--discret)}
+.contact-bas p{margin:0}
+.acces-hote{margin:10px 0 0}
+.acces-hote:empty{display:none}
+.acces{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:16px 16px 14px}
+.acces h3{margin:0 0 .4rem;font-size:1.15rem}
+.acces .acces-sous{margin:0 0 .9rem;color:var(--discret)}
+.acces .acces-contact{margin:.2rem 0 0;font-size:.9rem;color:var(--discret)}
+.volet .acces{margin:0 8px}
+.volet3d .volet-barre .ferme3d{margin:0 0 0 auto}
+.volet-lot{margin:0;padding:2px 12px 10px;font-weight:600;color:var(--bleu);line-height:1.45}
+.volet-actions:empty{display:none}
+.astuce-plan{display:none;margin:6px 0 0;font-size:.82rem;color:var(--discret)}
+@media(max-width:700px){.astuce-plan{display:block}.volet .acces{margin:0}}
+.immeuble .vue .note.consigne{margin:.5rem 0 0;font-size:.9rem}
 .bouton-plein{background:var(--bleu);color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none}
 .retour-carte{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--trait);border-radius:6px;padding:10px 14px;background:var(--carte)}
 .reperes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 1.6rem}
@@ -329,19 +344,13 @@ footer a{color:var(--discret)}
       <h1>Le Trianon</h1>
       <hr class="filet">
       <p class="chapo">Un programme neuf, livré au 1er trimestre 2028.</p>
-      <div class="puces"><span class="puce">T4</span></div>
+      <p class="cles">13 logements · T4 · 72 à 84 m² · livraison 1er trim. 2028 · 7 min à pied de Villiers-sur-Marne - Le Plessis-Trévise (RER E)</p>
+      
     </div>
-    <div class="hero-actions"><a class="bouton-plein" href="#compte">Recevoir les plans</a><a class="retour-carte" href="/neuf/?ville=villiers-sur-marne&amp;vue=ville#carte">Retour à la carte de Villiers-sur-Marne</a></div>
   </header>
-  <div class="reperes">
-    <div class="repere-cle"><b>13</b><span>logements disponibles</span></div>
-    <div class="repere-cle"><b>1er trim. 2028</b><span>livraison prévue</span></div>
-    <div class="repere-cle"><b>72 à 84 m²</b><span>surfaces disponibles</span></div>
-    <div class="repere-cle"><b>7 min</b><span>à pied de Villiers-sur-Marne - Le Plessis-Trévise (RER E)</span></div>
-  </div>
   <section class="immeuble" id="immeuble">
    <div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">Maquette</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
-   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Le Trianon" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div></div>
+   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Le Trianon" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>
    
       <div class="vue">
     
@@ -364,36 +373,38 @@ footer a{color:var(--discret)}
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
     <section class="typo"><h3>T4 · 13 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-4c54c2daddc9"><td>72,1 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="4c54c2daddc9" data-s="72.1">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="4c54c2daddc9">Plan</button></td></tr>
-  <tr id="l-1b7121d9ef26"><td>73,7 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="1b7121d9ef26" data-s="73.7">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="1b7121d9ef26">Plan</button></td></tr>
-  <tr id="l-cbf138f7fafa"><td>74,9 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="cbf138f7fafa" data-s="74.9">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="cbf138f7fafa">Plan</button></td></tr>
-  <tr id="l-fb811530f3ba"><td>75,5 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="fb811530f3ba" data-s="75.5">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="fb811530f3ba">Plan</button></td></tr>
-  <tr id="l-9b78593e0dfe"><td>77 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="9b78593e0dfe" data-s="77">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="9b78593e0dfe">Plan</button></td></tr>
-  <tr id="l-84189229bb8d"><td>80,5 m²</td><td>non précisé</td><td>Jardin</td><td class="prix-lot" data-lot="84189229bb8d" data-s="80.5">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="84189229bb8d">Plan</button></td></tr>
-  <tr id="l-be090f2b754a"><td>81,2 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="be090f2b754a" data-s="81.2">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="be090f2b754a">Plan</button></td></tr>
-  <tr id="l-cc3952aa48fd"><td>81,2 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="cc3952aa48fd" data-s="81.2">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="cc3952aa48fd">Plan</button></td></tr>
-  <tr id="l-47bfd9b672a9"><td>81,3 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="47bfd9b672a9" data-s="81.3">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="47bfd9b672a9">Plan</button></td></tr>
-  <tr id="l-a557904b1f69"><td>81,5 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="a557904b1f69" data-s="81.5">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="a557904b1f69">Plan</button></td></tr>
-  <tr id="l-dd009c0bb2fe"><td>81,5 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="dd009c0bb2fe" data-s="81.5">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="dd009c0bb2fe">Plan</button></td></tr>
-  <tr id="l-17e861fe5ada"><td>83,8 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="17e861fe5ada" data-s="83.8">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="17e861fe5ada">Plan</button></td></tr>
-  <tr id="l-cb9c0aa48edc"><td>83,9 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="cb9c0aa48edc" data-s="83.9">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="cb9c0aa48edc">Plan</button></td></tr>
+  <tr id="l-4c54c2daddc9"><td>72,1 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="4c54c2daddc9" data-s="72.1">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="4c54c2daddc9">Voir</button></td></tr>
+  <tr id="l-1b7121d9ef26"><td>73,7 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="1b7121d9ef26" data-s="73.7">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="1b7121d9ef26">Voir</button></td></tr>
+  <tr id="l-cbf138f7fafa"><td>74,9 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="cbf138f7fafa" data-s="74.9">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="cbf138f7fafa">Voir</button></td></tr>
+  <tr id="l-fb811530f3ba"><td>75,5 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="fb811530f3ba" data-s="75.5">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="fb811530f3ba">Voir</button></td></tr>
+  <tr id="l-9b78593e0dfe"><td>77 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="9b78593e0dfe" data-s="77">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="9b78593e0dfe">Voir</button></td></tr>
+  <tr id="l-84189229bb8d"><td>80,5 m²</td><td>non précisé</td><td>Jardin</td><td class="prix-lot" data-lot="84189229bb8d" data-s="80.5">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="84189229bb8d">Voir</button></td></tr>
+  <tr id="l-be090f2b754a"><td>81,2 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="be090f2b754a" data-s="81.2">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="be090f2b754a">Voir</button></td></tr>
+  <tr id="l-cc3952aa48fd"><td>81,2 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="cc3952aa48fd" data-s="81.2">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="cc3952aa48fd">Voir</button></td></tr>
+  <tr id="l-47bfd9b672a9"><td>81,3 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="47bfd9b672a9" data-s="81.3">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="47bfd9b672a9">Voir</button></td></tr>
+  <tr id="l-a557904b1f69"><td>81,5 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="a557904b1f69" data-s="81.5">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="a557904b1f69">Voir</button></td></tr>
+  <tr id="l-dd009c0bb2fe"><td>81,5 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="dd009c0bb2fe" data-s="81.5">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="dd009c0bb2fe">Voir</button></td></tr>
+  <tr id="l-17e861fe5ada"><td>83,8 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="17e861fe5ada" data-s="83.8">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="17e861fe5ada">Voir</button></td></tr>
+  <tr id="l-cb9c0aa48edc"><td>83,9 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="cb9c0aa48edc" data-s="83.9">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="cb9c0aa48edc">Voir</button></td></tr>
   </tbody></table></section>
    </div>
   </section>
   
-<section class="appel" id="compte" data-p="2586f7e17b05" data-lots="" data-plans="4c54c2daddc9,1b7121d9ef26,cbf138f7fafa,fb811530f3ba,9b78593e0dfe,84189229bb8d,be090f2b754a,cc3952aa48fd,47bfd9b672a9,a557904b1f69,dd009c0bb2fe,17e861fe5ada,cb9c0aa48edc">
-    <h2>Voir les plans de ces logements</h2>
-    <p>Créez votre accès en une minute : vous voyez les plans de ces logements. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
-    <form id="f3d" class="form3d" novalidate data-prog="Le Trianon" data-ville="Villiers-sur-Marne">
-      <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-      <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
-      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
-      <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
-      <p class="erreur3d" id="f3d-err" role="alert"></p>
-      <button type="submit" class="plein">Créer mon accès</button>
-    </form>
-    <div id="f3d-ok" class="ok3d" hidden><p>Votre accès est créé : touchez « Plan » sur un logement pour voir son plan.</p></div>
-    <div class="boutons"><a class="creux" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Le%20Trianon%20%C3%A0%20Villiers-sur-Marne">Écrire un e-mail</a></div>
+<section class="contact-bas" id="compte" data-p="2586f7e17b05" data-lots="" data-plans="4c54c2daddc9,1b7121d9ef26,cbf138f7fafa,fb811530f3ba,9b78593e0dfe,84189229bb8d,be090f2b754a,cc3952aa48fd,47bfd9b672a9,a557904b1f69,dd009c0bb2fe,17e861fe5ada,cb9c0aa48edc">
+    <p>Une question sur ce programme ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Le%20Trianon%20%C3%A0%20Villiers-sur-Marne">Écrire</a></p>
+    <div class="acces" id="acces" hidden>
+      <h3 id="acces-titre">Voir le plan</h3>
+      <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <form id="f3d" class="form3d" novalidate data-prog="Le Trianon" data-ville="Villiers-sur-Marne">
+        <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+        <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <p class="erreur3d" id="f3d-err" role="alert"></p>
+        <button type="submit" class="plein">Voir le plan</button>
+      </form>
+      <p class="acces-contact">Vous préférez nous parler ? <a href="tel:+33614550273">Appeler</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Le%20Trianon%20%C3%A0%20Villiers-sur-Marne">Écrire</a></p>
+    </div>
   </section>
   <p class="note" id="mention-tva" hidden>* TVA 5,5 % : prix réservé aux acheteurs éligibles, sous conditions de ressources.</p>
   <p class="note">Disponibilités et prix relevés le 30 novembre 2026 ; ils changent chaque semaine et sont confirmés par votre conseiller.</p>
@@ -401,8 +412,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"4c54c2daddc9","t":"T4","s":72.1,"e":3,"x":"Balcon"},{"i":"1b7121d9ef26","t":"T4","s":73.7,"e":3,"x":"Balcon"},{"i":"cbf138f7fafa","t":"T4","s":74.9,"e":3,"x":"Balcon"},{"i":"fb811530f3ba","t":"T4","s":75.5,"e":2,"x":"Balcon"},{"i":"9b78593e0dfe","t":"T4","s":77,"e":2,"x":"Balcon"},{"i":"84189229bb8d","t":"T4","s":80.5,"e":null,"x":"Jardin"},{"i":"be090f2b754a","t":"T4","s":81.2,"e":3,"x":"Balcon"},{"i":"cc3952aa48fd","t":"T4","s":81.2,"e":0,"x":"Jardin"},{"i":"47bfd9b672a9","t":"T4","s":81.3,"e":2,"x":"Balcon"},{"i":"a557904b1f69","t":"T4","s":81.5,"e":2,"x":"Balcon"},{"i":"dd009c0bb2fe","t":"T4","s":81.5,"e":1,"x":"Balcon"},{"i":"17e861fe5ada","t":"T4","s":83.8,"e":2,"x":"Balcon"},{"i":"cb9c0aa48edc","t":"T4","s":83.9,"e":1,"x":"Balcon"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=dfa69b4ce7" defer></script>
-<script src="/neuf/visite3d.js?v=dfa69b4ce7" defer></script>
+<script src="/neuf/programme.js?v=a48ada5bac" defer></script>
+<script src="/neuf/visite3d.js?v=a48ada5bac" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

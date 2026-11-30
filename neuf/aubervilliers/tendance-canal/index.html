@@ -133,12 +133,12 @@ section.typo{overflow-x:auto}
 .form3d[hidden],.ok3d[hidden]{display:none}
 .ok3d button.plein{border:0;background:#fff;color:var(--bleu);border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:1rem}
 .form3d{display:grid;gap:10px;margin:0 0 1rem;max-width:460px}
-.form3d label{display:grid;gap:4px;color:#fff;font-weight:600}
-.form3d input:not([type=checkbox]){padding:11px 12px;border:0;border-radius:6px;font:inherit;color:#161A1E;background:#fff}
-.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--teinte)}
+.form3d label{display:grid;gap:4px;color:var(--texte,#161A1E);font-weight:600}
+.form3d input:not([type=checkbox]){padding:11px 12px;border:1px solid var(--trait);border-radius:6px;font:inherit;color:#161A1E;background:#fff}
+.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--discret)}
 .form3d .accord input{margin-top:4px;flex:none}
-.form3d .erreur3d{margin:0;color:#fff;font-weight:600;min-height:1.2em}
-.form3d button.plein{justify-self:start;background:#fff;color:var(--bleu);border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.form3d .erreur3d{margin:0;color:#9B2C2C;font-weight:600;min-height:1.2em}
+.form3d button.plein{justify-self:start;background:var(--bleu);color:#fff;border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
 .carte{height:420px;border-radius:8px;border:1px solid var(--trait);margin:0 0 .6rem;z-index:0}
 .carte-zone{position:relative}
 .maplibregl-map{font-family:var(--body);border-radius:8px}
@@ -233,7 +233,22 @@ tr.vise td{background:var(--teinte)}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
+.contact-bas{margin:2rem 0 0;color:var(--discret)}
+.contact-bas p{margin:0}
+.acces-hote{margin:10px 0 0}
+.acces-hote:empty{display:none}
+.acces{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:16px 16px 14px}
+.acces h3{margin:0 0 .4rem;font-size:1.15rem}
+.acces .acces-sous{margin:0 0 .9rem;color:var(--discret)}
+.acces .acces-contact{margin:.2rem 0 0;font-size:.9rem;color:var(--discret)}
+.volet .acces{margin:0 8px}
+.volet3d .volet-barre .ferme3d{margin:0 0 0 auto}
+.volet-lot{margin:0;padding:2px 12px 10px;font-weight:600;color:var(--bleu);line-height:1.45}
+.volet-actions:empty{display:none}
+.astuce-plan{display:none;margin:6px 0 0;font-size:.82rem;color:var(--discret)}
+@media(max-width:700px){.astuce-plan{display:block}.volet .acces{margin:0}}
+.immeuble .vue .note.consigne{margin:.5rem 0 0;font-size:.9rem}
 .bouton-plein{background:var(--bleu);color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none}
 .retour-carte{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--trait);border-radius:6px;padding:10px 14px;background:var(--carte)}
 .reperes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 1.6rem}
@@ -329,19 +344,13 @@ footer a{color:var(--discret)}
       <h1>Tendance Canal</h1>
       <hr class="filet">
       <p class="chapo">Un programme neuf, livré au 4e trimestre 2029.</p>
-      <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
+      <p class="cles">67 logements · T1 au T5+ · 26 à 87 m² · livraison 4e trim. 2029 · 4 min à pied de Mairie d&#39;Aubervilliers (M12)</p>
+      
     </div>
-    <div class="hero-actions"><a class="bouton-plein" href="#compte">Recevoir les plans</a><a class="retour-carte" href="/neuf/?ville=aubervilliers&amp;vue=ville#carte">Retour à la carte de Aubervilliers</a></div>
   </header>
-  <div class="reperes">
-    <div class="repere-cle"><b>67</b><span>logements disponibles</span></div>
-    <div class="repere-cle"><b>4e trim. 2029</b><span>livraison prévue</span></div>
-    <div class="repere-cle"><b>26 à 87 m²</b><span>surfaces disponibles</span></div>
-    <div class="repere-cle"><b>4 min</b><span>à pied de Mairie d&#39;Aubervilliers (M12)</span></div>
-  </div>
   <section class="immeuble" id="immeuble">
    <div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">Maquette</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
-   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Tendance Canal" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div></div>
+   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Tendance Canal" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>
    
       <div class="vue">
     
@@ -364,102 +373,104 @@ footer a{color:var(--discret)}
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
     <section class="typo"><h3>T1 · 14 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-cb7c724ddc6d"><td>26,29 m²</td><td>RDC</td><td>—</td><td class="prix-lot" data-lot="cb7c724ddc6d" data-s="26.29">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="cb7c724ddc6d">Plan</button></td></tr>
-  <tr id="l-254fb283e373"><td>26,35 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="254fb283e373" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="254fb283e373">Plan</button></td></tr>
-  <tr id="l-30adef53ea2d"><td>26,35 m²</td><td>6e</td><td>—</td><td class="prix-lot" data-lot="30adef53ea2d" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="30adef53ea2d">Plan</button></td></tr>
-  <tr id="l-912eebdaaf0b"><td>26,35 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="912eebdaaf0b" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="912eebdaaf0b">Plan</button></td></tr>
-  <tr id="l-a5c56182ac1f"><td>26,35 m²</td><td>7e</td><td>—</td><td class="prix-lot" data-lot="a5c56182ac1f" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="a5c56182ac1f">Plan</button></td></tr>
-  <tr id="l-af79bb636aa7"><td>26,35 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="af79bb636aa7" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="af79bb636aa7">Plan</button></td></tr>
-  <tr id="l-f886985688c6"><td>26,35 m²</td><td>3e</td><td>—</td><td class="prix-lot" data-lot="f886985688c6" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f886985688c6">Plan</button></td></tr>
-  <tr id="l-2b793c672b4a"><td>27,31 m²</td><td>RDC</td><td>—</td><td class="prix-lot" data-lot="2b793c672b4a" data-s="27.31">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="2b793c672b4a">Plan</button></td></tr>
-  <tr id="l-1b4420746553"><td>27,53 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="1b4420746553" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="1b4420746553">Plan</button></td></tr>
-  <tr id="l-2bb3a7fa7476"><td>27,53 m²</td><td>6e</td><td>—</td><td class="prix-lot" data-lot="2bb3a7fa7476" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="2bb3a7fa7476">Plan</button></td></tr>
-  <tr id="l-5a8b95299541"><td>27,53 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="5a8b95299541" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="5a8b95299541">Plan</button></td></tr>
-  <tr id="l-9a9ab8aa3001"><td>27,53 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="9a9ab8aa3001" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="9a9ab8aa3001">Plan</button></td></tr>
-  <tr id="l-c6ca2734d4c8"><td>27,53 m²</td><td>3e</td><td>—</td><td class="prix-lot" data-lot="c6ca2734d4c8" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="c6ca2734d4c8">Plan</button></td></tr>
-  <tr id="l-e352a1119c70"><td>27,53 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="e352a1119c70" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="e352a1119c70">Plan</button></td></tr>
+  <tr id="l-cb7c724ddc6d"><td>26,29 m²</td><td>RDC</td><td>—</td><td class="prix-lot" data-lot="cb7c724ddc6d" data-s="26.29">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="cb7c724ddc6d">Voir</button></td></tr>
+  <tr id="l-254fb283e373"><td>26,35 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="254fb283e373" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="254fb283e373">Voir</button></td></tr>
+  <tr id="l-30adef53ea2d"><td>26,35 m²</td><td>6e</td><td>—</td><td class="prix-lot" data-lot="30adef53ea2d" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="30adef53ea2d">Voir</button></td></tr>
+  <tr id="l-912eebdaaf0b"><td>26,35 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="912eebdaaf0b" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="912eebdaaf0b">Voir</button></td></tr>
+  <tr id="l-a5c56182ac1f"><td>26,35 m²</td><td>7e</td><td>—</td><td class="prix-lot" data-lot="a5c56182ac1f" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="a5c56182ac1f">Voir</button></td></tr>
+  <tr id="l-af79bb636aa7"><td>26,35 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="af79bb636aa7" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="af79bb636aa7">Voir</button></td></tr>
+  <tr id="l-f886985688c6"><td>26,35 m²</td><td>3e</td><td>—</td><td class="prix-lot" data-lot="f886985688c6" data-s="26.35">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f886985688c6">Voir</button></td></tr>
+  <tr id="l-2b793c672b4a"><td>27,31 m²</td><td>RDC</td><td>—</td><td class="prix-lot" data-lot="2b793c672b4a" data-s="27.31">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="2b793c672b4a">Voir</button></td></tr>
+  <tr id="l-1b4420746553"><td>27,53 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="1b4420746553" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="1b4420746553">Voir</button></td></tr>
+  <tr id="l-2bb3a7fa7476"><td>27,53 m²</td><td>6e</td><td>—</td><td class="prix-lot" data-lot="2bb3a7fa7476" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="2bb3a7fa7476">Voir</button></td></tr>
+  <tr id="l-5a8b95299541"><td>27,53 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="5a8b95299541" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="5a8b95299541">Voir</button></td></tr>
+  <tr id="l-9a9ab8aa3001"><td>27,53 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="9a9ab8aa3001" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="9a9ab8aa3001">Voir</button></td></tr>
+  <tr id="l-c6ca2734d4c8"><td>27,53 m²</td><td>3e</td><td>—</td><td class="prix-lot" data-lot="c6ca2734d4c8" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="c6ca2734d4c8">Voir</button></td></tr>
+  <tr id="l-e352a1119c70"><td>27,53 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="e352a1119c70" data-s="27.53">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="e352a1119c70">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T2 · 8 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-857ebb0f11a2"><td>37,85 m²</td><td>3e</td><td>Loggia</td><td class="prix-lot" data-lot="857ebb0f11a2" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="857ebb0f11a2">Plan</button></td></tr>
-  <tr id="l-9b732a0bbea0"><td>37,85 m²</td><td>6e</td><td>Loggia</td><td class="prix-lot" data-lot="9b732a0bbea0" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="9b732a0bbea0">Plan</button></td></tr>
-  <tr id="l-bfd82c618c6c"><td>37,85 m²</td><td>4e</td><td>Loggia</td><td class="prix-lot" data-lot="bfd82c618c6c" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="bfd82c618c6c">Plan</button></td></tr>
-  <tr id="l-c7dc16764711"><td>37,85 m²</td><td>7e</td><td>Loggia</td><td class="prix-lot" data-lot="c7dc16764711" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="c7dc16764711">Plan</button></td></tr>
-  <tr id="l-e710c55e330b"><td>37,85 m²</td><td>2e</td><td>Loggia</td><td class="prix-lot" data-lot="e710c55e330b" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="e710c55e330b">Plan</button></td></tr>
-  <tr id="l-f612c1a04758"><td>37,85 m²</td><td>1er</td><td>Loggia</td><td class="prix-lot" data-lot="f612c1a04758" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f612c1a04758">Plan</button></td></tr>
-  <tr id="l-fa3884e851bf"><td>43,01 m²</td><td>RDC</td><td>Terrasse</td><td class="prix-lot" data-lot="fa3884e851bf" data-s="43.01">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="fa3884e851bf">Plan</button></td></tr>
-  <tr id="l-9faa9955fdfc"><td>46,32 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="9faa9955fdfc" data-s="46.32">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="9faa9955fdfc">Plan</button></td></tr>
+  <tr id="l-857ebb0f11a2"><td>37,85 m²</td><td>3e</td><td>Loggia</td><td class="prix-lot" data-lot="857ebb0f11a2" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="857ebb0f11a2">Voir</button></td></tr>
+  <tr id="l-9b732a0bbea0"><td>37,85 m²</td><td>6e</td><td>Loggia</td><td class="prix-lot" data-lot="9b732a0bbea0" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="9b732a0bbea0">Voir</button></td></tr>
+  <tr id="l-bfd82c618c6c"><td>37,85 m²</td><td>4e</td><td>Loggia</td><td class="prix-lot" data-lot="bfd82c618c6c" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="bfd82c618c6c">Voir</button></td></tr>
+  <tr id="l-c7dc16764711"><td>37,85 m²</td><td>7e</td><td>Loggia</td><td class="prix-lot" data-lot="c7dc16764711" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="c7dc16764711">Voir</button></td></tr>
+  <tr id="l-e710c55e330b"><td>37,85 m²</td><td>2e</td><td>Loggia</td><td class="prix-lot" data-lot="e710c55e330b" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="e710c55e330b">Voir</button></td></tr>
+  <tr id="l-f612c1a04758"><td>37,85 m²</td><td>1er</td><td>Loggia</td><td class="prix-lot" data-lot="f612c1a04758" data-s="37.85">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f612c1a04758">Voir</button></td></tr>
+  <tr id="l-fa3884e851bf"><td>43,01 m²</td><td>RDC</td><td>Terrasse</td><td class="prix-lot" data-lot="fa3884e851bf" data-s="43.01">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="fa3884e851bf">Voir</button></td></tr>
+  <tr id="l-9faa9955fdfc"><td>46,32 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="9faa9955fdfc" data-s="46.32">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="9faa9955fdfc">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T3 · 29 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-21a664ba9bb1"><td>58,32 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="21a664ba9bb1" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="21a664ba9bb1">Plan</button></td></tr>
-  <tr id="l-4920eabc92a1"><td>58,32 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="4920eabc92a1" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="4920eabc92a1">Plan</button></td></tr>
-  <tr id="l-56ed0c1372ca"><td>58,32 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="56ed0c1372ca" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="56ed0c1372ca">Plan</button></td></tr>
-  <tr id="l-7f31ba375df7"><td>58,32 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="7f31ba375df7" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="7f31ba375df7">Plan</button></td></tr>
-  <tr id="l-9fec83468fdc"><td>58,32 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="9fec83468fdc" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="9fec83468fdc">Plan</button></td></tr>
-  <tr id="l-fd8a618c05ea"><td>58,32 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="fd8a618c05ea" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="fd8a618c05ea">Plan</button></td></tr>
-  <tr id="l-8f6e302b0e04"><td>58,68 m²</td><td>RDC</td><td>Terrasse</td><td class="prix-lot" data-lot="8f6e302b0e04" data-s="58.68">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="8f6e302b0e04">Plan</button></td></tr>
-  <tr id="l-13316f8e93a8"><td>58,97 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="13316f8e93a8" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="13316f8e93a8">Plan</button></td></tr>
-  <tr id="l-1d5e61dfb20f"><td>58,97 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="1d5e61dfb20f" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="1d5e61dfb20f">Plan</button></td></tr>
-  <tr id="l-6230959f54f7"><td>58,97 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="6230959f54f7" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="6230959f54f7">Plan</button></td></tr>
-  <tr id="l-66c4a13a334a"><td>58,97 m²</td><td>6e</td><td>Balcon</td><td class="prix-lot" data-lot="66c4a13a334a" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="66c4a13a334a">Plan</button></td></tr>
-  <tr id="l-6e214844c114"><td>58,97 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="6e214844c114" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="6e214844c114">Plan</button></td></tr>
-  <tr id="l-8751d829446c"><td>58,97 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="8751d829446c" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="8751d829446c">Plan</button></td></tr>
-  <tr id="l-94d6309633cb"><td>58,97 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="94d6309633cb" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="94d6309633cb">Plan</button></td></tr>
-  <tr id="l-4a1e5213fcc2"><td>59,15 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="4a1e5213fcc2" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="4a1e5213fcc2">Plan</button></td></tr>
-  <tr id="l-68bca8adfbfb"><td>59,15 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="68bca8adfbfb" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="68bca8adfbfb">Plan</button></td></tr>
-  <tr id="l-74e478c69924"><td>59,15 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="74e478c69924" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="74e478c69924">Plan</button></td></tr>
-  <tr id="l-9568c5615325"><td>59,15 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="9568c5615325" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="9568c5615325">Plan</button></td></tr>
-  <tr id="l-a722a183aa94"><td>59,15 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="a722a183aa94" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="a722a183aa94">Plan</button></td></tr>
-  <tr id="l-cdd5ef3181df"><td>59,15 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="cdd5ef3181df" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="cdd5ef3181df">Plan</button></td></tr>
-  <tr id="l-6e29404ab012"><td>59,32 m²</td><td>RDC</td><td>Terrasse</td><td class="prix-lot" data-lot="6e29404ab012" data-s="59.32">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="6e29404ab012">Plan</button></td></tr>
-  <tr id="l-224d57c7ca7b"><td>59,49 m²</td><td>8e</td><td>Terrasse</td><td class="prix-lot" data-lot="224d57c7ca7b" data-s="59.49">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="224d57c7ca7b">Plan</button></td></tr>
-  <tr id="l-24194bdea87a"><td>59,67 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="24194bdea87a" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="24194bdea87a">Plan</button></td></tr>
-  <tr id="l-69d8b112f1bb"><td>59,67 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="69d8b112f1bb" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="69d8b112f1bb">Plan</button></td></tr>
-  <tr id="l-a69b0ebc3516"><td>59,67 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="a69b0ebc3516" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="a69b0ebc3516">Plan</button></td></tr>
-  <tr id="l-b89b2b9ce405"><td>59,67 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="b89b2b9ce405" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="b89b2b9ce405">Plan</button></td></tr>
-  <tr id="l-cc08a62c83e2"><td>59,67 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="cc08a62c83e2" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="cc08a62c83e2">Plan</button></td></tr>
-  <tr id="l-e10791fcb20b"><td>59,67 m²</td><td>6e</td><td>Balcon</td><td class="prix-lot" data-lot="e10791fcb20b" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="e10791fcb20b">Plan</button></td></tr>
-  <tr id="l-f2e3db7b57fc"><td>59,67 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="f2e3db7b57fc" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f2e3db7b57fc">Plan</button></td></tr>
+  <tr id="l-21a664ba9bb1"><td>58,32 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="21a664ba9bb1" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="21a664ba9bb1">Voir</button></td></tr>
+  <tr id="l-4920eabc92a1"><td>58,32 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="4920eabc92a1" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="4920eabc92a1">Voir</button></td></tr>
+  <tr id="l-56ed0c1372ca"><td>58,32 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="56ed0c1372ca" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="56ed0c1372ca">Voir</button></td></tr>
+  <tr id="l-7f31ba375df7"><td>58,32 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="7f31ba375df7" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="7f31ba375df7">Voir</button></td></tr>
+  <tr id="l-9fec83468fdc"><td>58,32 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="9fec83468fdc" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="9fec83468fdc">Voir</button></td></tr>
+  <tr id="l-fd8a618c05ea"><td>58,32 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="fd8a618c05ea" data-s="58.32">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="fd8a618c05ea">Voir</button></td></tr>
+  <tr id="l-8f6e302b0e04"><td>58,68 m²</td><td>RDC</td><td>Terrasse</td><td class="prix-lot" data-lot="8f6e302b0e04" data-s="58.68">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="8f6e302b0e04">Voir</button></td></tr>
+  <tr id="l-13316f8e93a8"><td>58,97 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="13316f8e93a8" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="13316f8e93a8">Voir</button></td></tr>
+  <tr id="l-1d5e61dfb20f"><td>58,97 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="1d5e61dfb20f" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="1d5e61dfb20f">Voir</button></td></tr>
+  <tr id="l-6230959f54f7"><td>58,97 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="6230959f54f7" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="6230959f54f7">Voir</button></td></tr>
+  <tr id="l-66c4a13a334a"><td>58,97 m²</td><td>6e</td><td>Balcon</td><td class="prix-lot" data-lot="66c4a13a334a" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="66c4a13a334a">Voir</button></td></tr>
+  <tr id="l-6e214844c114"><td>58,97 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="6e214844c114" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="6e214844c114">Voir</button></td></tr>
+  <tr id="l-8751d829446c"><td>58,97 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="8751d829446c" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="8751d829446c">Voir</button></td></tr>
+  <tr id="l-94d6309633cb"><td>58,97 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="94d6309633cb" data-s="58.97">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="94d6309633cb">Voir</button></td></tr>
+  <tr id="l-4a1e5213fcc2"><td>59,15 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="4a1e5213fcc2" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="4a1e5213fcc2">Voir</button></td></tr>
+  <tr id="l-68bca8adfbfb"><td>59,15 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="68bca8adfbfb" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="68bca8adfbfb">Voir</button></td></tr>
+  <tr id="l-74e478c69924"><td>59,15 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="74e478c69924" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="74e478c69924">Voir</button></td></tr>
+  <tr id="l-9568c5615325"><td>59,15 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="9568c5615325" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="9568c5615325">Voir</button></td></tr>
+  <tr id="l-a722a183aa94"><td>59,15 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="a722a183aa94" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="a722a183aa94">Voir</button></td></tr>
+  <tr id="l-cdd5ef3181df"><td>59,15 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="cdd5ef3181df" data-s="59.15">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="cdd5ef3181df">Voir</button></td></tr>
+  <tr id="l-6e29404ab012"><td>59,32 m²</td><td>RDC</td><td>Terrasse</td><td class="prix-lot" data-lot="6e29404ab012" data-s="59.32">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="6e29404ab012">Voir</button></td></tr>
+  <tr id="l-224d57c7ca7b"><td>59,49 m²</td><td>8e</td><td>Terrasse</td><td class="prix-lot" data-lot="224d57c7ca7b" data-s="59.49">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="224d57c7ca7b">Voir</button></td></tr>
+  <tr id="l-24194bdea87a"><td>59,67 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="24194bdea87a" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="24194bdea87a">Voir</button></td></tr>
+  <tr id="l-69d8b112f1bb"><td>59,67 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="69d8b112f1bb" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="69d8b112f1bb">Voir</button></td></tr>
+  <tr id="l-a69b0ebc3516"><td>59,67 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="a69b0ebc3516" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="a69b0ebc3516">Voir</button></td></tr>
+  <tr id="l-b89b2b9ce405"><td>59,67 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="b89b2b9ce405" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="b89b2b9ce405">Voir</button></td></tr>
+  <tr id="l-cc08a62c83e2"><td>59,67 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="cc08a62c83e2" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="cc08a62c83e2">Voir</button></td></tr>
+  <tr id="l-e10791fcb20b"><td>59,67 m²</td><td>6e</td><td>Balcon</td><td class="prix-lot" data-lot="e10791fcb20b" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="e10791fcb20b">Voir</button></td></tr>
+  <tr id="l-f2e3db7b57fc"><td>59,67 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="f2e3db7b57fc" data-s="59.67">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f2e3db7b57fc">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T4 · 14 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-210ba0708f21"><td>76,42 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="210ba0708f21" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="210ba0708f21">Plan</button></td></tr>
-  <tr id="l-36ccbe47182a"><td>76,42 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="36ccbe47182a" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="36ccbe47182a">Plan</button></td></tr>
-  <tr id="l-5365a85272c8"><td>76,42 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="5365a85272c8" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="5365a85272c8">Plan</button></td></tr>
-  <tr id="l-ad7e928c9396"><td>76,42 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="ad7e928c9396" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="ad7e928c9396">Plan</button></td></tr>
-  <tr id="l-b56dfef8dbcf"><td>76,42 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="b56dfef8dbcf" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="b56dfef8dbcf">Plan</button></td></tr>
-  <tr id="l-dd1e2e9877fb"><td>76,42 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="dd1e2e9877fb" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="dd1e2e9877fb">Plan</button></td></tr>
-  <tr id="l-f030fbd92e57"><td>76,42 m²</td><td>6e</td><td>Balcon</td><td class="prix-lot" data-lot="f030fbd92e57" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f030fbd92e57">Plan</button></td></tr>
-  <tr id="l-00d32d308236"><td>77,45 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="00d32d308236" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="00d32d308236">Plan</button></td></tr>
-  <tr id="l-080c05328e30"><td>77,45 m²</td><td>6e</td><td>Balcon</td><td class="prix-lot" data-lot="080c05328e30" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="080c05328e30">Plan</button></td></tr>
-  <tr id="l-43190b29b808"><td>77,45 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="43190b29b808" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="43190b29b808">Plan</button></td></tr>
-  <tr id="l-44a5265ff995"><td>77,45 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="44a5265ff995" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="44a5265ff995">Plan</button></td></tr>
-  <tr id="l-75e3a3a82f4f"><td>77,45 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="75e3a3a82f4f" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="75e3a3a82f4f">Plan</button></td></tr>
-  <tr id="l-88ab595890fa"><td>77,45 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="88ab595890fa" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="88ab595890fa">Plan</button></td></tr>
-  <tr id="l-bd3029c48c0f"><td>77,45 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="bd3029c48c0f" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="bd3029c48c0f">Plan</button></td></tr>
+  <tr id="l-210ba0708f21"><td>76,42 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="210ba0708f21" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="210ba0708f21">Voir</button></td></tr>
+  <tr id="l-36ccbe47182a"><td>76,42 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="36ccbe47182a" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="36ccbe47182a">Voir</button></td></tr>
+  <tr id="l-5365a85272c8"><td>76,42 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="5365a85272c8" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="5365a85272c8">Voir</button></td></tr>
+  <tr id="l-ad7e928c9396"><td>76,42 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="ad7e928c9396" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="ad7e928c9396">Voir</button></td></tr>
+  <tr id="l-b56dfef8dbcf"><td>76,42 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="b56dfef8dbcf" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="b56dfef8dbcf">Voir</button></td></tr>
+  <tr id="l-dd1e2e9877fb"><td>76,42 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="dd1e2e9877fb" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="dd1e2e9877fb">Voir</button></td></tr>
+  <tr id="l-f030fbd92e57"><td>76,42 m²</td><td>6e</td><td>Balcon</td><td class="prix-lot" data-lot="f030fbd92e57" data-s="76.42">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f030fbd92e57">Voir</button></td></tr>
+  <tr id="l-00d32d308236"><td>77,45 m²</td><td>5e</td><td>Balcon</td><td class="prix-lot" data-lot="00d32d308236" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="00d32d308236">Voir</button></td></tr>
+  <tr id="l-080c05328e30"><td>77,45 m²</td><td>6e</td><td>Balcon</td><td class="prix-lot" data-lot="080c05328e30" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="080c05328e30">Voir</button></td></tr>
+  <tr id="l-43190b29b808"><td>77,45 m²</td><td>4e</td><td>Balcon</td><td class="prix-lot" data-lot="43190b29b808" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="43190b29b808">Voir</button></td></tr>
+  <tr id="l-44a5265ff995"><td>77,45 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="44a5265ff995" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="44a5265ff995">Voir</button></td></tr>
+  <tr id="l-75e3a3a82f4f"><td>77,45 m²</td><td>3e</td><td>Balcon</td><td class="prix-lot" data-lot="75e3a3a82f4f" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="75e3a3a82f4f">Voir</button></td></tr>
+  <tr id="l-88ab595890fa"><td>77,45 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="88ab595890fa" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="88ab595890fa">Voir</button></td></tr>
+  <tr id="l-bd3029c48c0f"><td>77,45 m²</td><td>7e</td><td>Balcon</td><td class="prix-lot" data-lot="bd3029c48c0f" data-s="77.45">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="bd3029c48c0f">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T5+ · 2 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-2df2a3e40e82"><td>82,52 m²</td><td>8e</td><td>Terrasse</td><td class="prix-lot" data-lot="2df2a3e40e82" data-s="82.52">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="2df2a3e40e82">Plan</button></td></tr>
-  <tr id="l-f52cdd9b85f6"><td>86,64 m²</td><td>8e</td><td>Terrasse</td><td class="prix-lot" data-lot="f52cdd9b85f6" data-s="86.64">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f52cdd9b85f6">Plan</button></td></tr>
+  <tr id="l-2df2a3e40e82"><td>82,52 m²</td><td>8e</td><td>Terrasse</td><td class="prix-lot" data-lot="2df2a3e40e82" data-s="82.52">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="2df2a3e40e82">Voir</button></td></tr>
+  <tr id="l-f52cdd9b85f6"><td>86,64 m²</td><td>8e</td><td>Terrasse</td><td class="prix-lot" data-lot="f52cdd9b85f6" data-s="86.64">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f52cdd9b85f6">Voir</button></td></tr>
   </tbody></table></section>
    </div>
   </section>
   
-<section class="appel" id="compte" data-p="ab800feac99a" data-lots="" data-plans="cb7c724ddc6d,254fb283e373,30adef53ea2d,912eebdaaf0b,a5c56182ac1f,af79bb636aa7,f886985688c6,2b793c672b4a,1b4420746553,2bb3a7fa7476,5a8b95299541,9a9ab8aa3001,c6ca2734d4c8,e352a1119c70,857ebb0f11a2,9b732a0bbea0,bfd82c618c6c,c7dc16764711,e710c55e330b,f612c1a04758,fa3884e851bf,9faa9955fdfc,21a664ba9bb1,4920eabc92a1,56ed0c1372ca,7f31ba375df7,9fec83468fdc,fd8a618c05ea,8f6e302b0e04,13316f8e93a8,1d5e61dfb20f,6230959f54f7,66c4a13a334a,6e214844c114,8751d829446c,94d6309633cb,4a1e5213fcc2,68bca8adfbfb,74e478c69924,9568c5615325,a722a183aa94,cdd5ef3181df,6e29404ab012,224d57c7ca7b,24194bdea87a,69d8b112f1bb,a69b0ebc3516,b89b2b9ce405,cc08a62c83e2,e10791fcb20b,f2e3db7b57fc,210ba0708f21,36ccbe47182a,5365a85272c8,ad7e928c9396,b56dfef8dbcf,dd1e2e9877fb,f030fbd92e57,00d32d308236,080c05328e30,43190b29b808,44a5265ff995,75e3a3a82f4f,88ab595890fa,bd3029c48c0f,2df2a3e40e82,f52cdd9b85f6">
-    <h2>Voir les plans de ces logements</h2>
-    <p>Créez votre accès en une minute : vous voyez les plans de ces logements. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
-    <form id="f3d" class="form3d" novalidate data-prog="Tendance Canal" data-ville="Aubervilliers">
-      <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-      <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
-      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
-      <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
-      <p class="erreur3d" id="f3d-err" role="alert"></p>
-      <button type="submit" class="plein">Créer mon accès</button>
-    </form>
-    <div id="f3d-ok" class="ok3d" hidden><p>Votre accès est créé : touchez « Plan » sur un logement pour voir son plan.</p></div>
-    <div class="boutons"><a class="creux" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Tendance%20Canal%20%C3%A0%20Aubervilliers">Écrire un e-mail</a></div>
+<section class="contact-bas" id="compte" data-p="ab800feac99a" data-lots="" data-plans="cb7c724ddc6d,254fb283e373,30adef53ea2d,912eebdaaf0b,a5c56182ac1f,af79bb636aa7,f886985688c6,2b793c672b4a,1b4420746553,2bb3a7fa7476,5a8b95299541,9a9ab8aa3001,c6ca2734d4c8,e352a1119c70,857ebb0f11a2,9b732a0bbea0,bfd82c618c6c,c7dc16764711,e710c55e330b,f612c1a04758,fa3884e851bf,9faa9955fdfc,21a664ba9bb1,4920eabc92a1,56ed0c1372ca,7f31ba375df7,9fec83468fdc,fd8a618c05ea,8f6e302b0e04,13316f8e93a8,1d5e61dfb20f,6230959f54f7,66c4a13a334a,6e214844c114,8751d829446c,94d6309633cb,4a1e5213fcc2,68bca8adfbfb,74e478c69924,9568c5615325,a722a183aa94,cdd5ef3181df,6e29404ab012,224d57c7ca7b,24194bdea87a,69d8b112f1bb,a69b0ebc3516,b89b2b9ce405,cc08a62c83e2,e10791fcb20b,f2e3db7b57fc,210ba0708f21,36ccbe47182a,5365a85272c8,ad7e928c9396,b56dfef8dbcf,dd1e2e9877fb,f030fbd92e57,00d32d308236,080c05328e30,43190b29b808,44a5265ff995,75e3a3a82f4f,88ab595890fa,bd3029c48c0f,2df2a3e40e82,f52cdd9b85f6">
+    <p>Une question sur ce programme ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Tendance%20Canal%20%C3%A0%20Aubervilliers">Écrire</a></p>
+    <div class="acces" id="acces" hidden>
+      <h3 id="acces-titre">Voir le plan</h3>
+      <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <form id="f3d" class="form3d" novalidate data-prog="Tendance Canal" data-ville="Aubervilliers">
+        <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+        <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <p class="erreur3d" id="f3d-err" role="alert"></p>
+        <button type="submit" class="plein">Voir le plan</button>
+      </form>
+      <p class="acces-contact">Vous préférez nous parler ? <a href="tel:+33614550273">Appeler</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Tendance%20Canal%20%C3%A0%20Aubervilliers">Écrire</a></p>
+    </div>
   </section>
   <p class="note" id="mention-tva" hidden>* TVA 5,5 % : prix réservé aux acheteurs éligibles, sous conditions de ressources.</p>
   <p class="note">Disponibilités et prix relevés le 30 novembre 2026 ; ils changent chaque semaine et sont confirmés par votre conseiller.</p>
@@ -467,8 +478,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"cb7c724ddc6d","t":"T1","s":26.29,"e":0,"x":""},{"i":"254fb283e373","t":"T1","s":26.35,"e":5,"x":""},{"i":"30adef53ea2d","t":"T1","s":26.35,"e":6,"x":""},{"i":"912eebdaaf0b","t":"T1","s":26.35,"e":4,"x":""},{"i":"a5c56182ac1f","t":"T1","s":26.35,"e":7,"x":""},{"i":"af79bb636aa7","t":"T1","s":26.35,"e":2,"x":""},{"i":"f886985688c6","t":"T1","s":26.35,"e":3,"x":""},{"i":"2b793c672b4a","t":"T1","s":27.31,"e":0,"x":""},{"i":"1b4420746553","t":"T1","s":27.53,"e":2,"x":""},{"i":"2bb3a7fa7476","t":"T1","s":27.53,"e":6,"x":""},{"i":"5a8b95299541","t":"T1","s":27.53,"e":1,"x":""},{"i":"9a9ab8aa3001","t":"T1","s":27.53,"e":5,"x":""},{"i":"c6ca2734d4c8","t":"T1","s":27.53,"e":3,"x":""},{"i":"e352a1119c70","t":"T1","s":27.53,"e":4,"x":""},{"i":"857ebb0f11a2","t":"T2","s":37.85,"e":3,"x":"Loggia"},{"i":"9b732a0bbea0","t":"T2","s":37.85,"e":6,"x":"Loggia"},{"i":"bfd82c618c6c","t":"T2","s":37.85,"e":4,"x":"Loggia"},{"i":"c7dc16764711","t":"T2","s":37.85,"e":7,"x":"Loggia"},{"i":"e710c55e330b","t":"T2","s":37.85,"e":2,"x":"Loggia"},{"i":"f612c1a04758","t":"T2","s":37.85,"e":1,"x":"Loggia"},{"i":"fa3884e851bf","t":"T2","s":43.01,"e":0,"x":"Terrasse"},{"i":"9faa9955fdfc","t":"T2","s":46.32,"e":0,"x":"Jardin"},{"i":"21a664ba9bb1","t":"T3","s":58.32,"e":2,"x":"Balcon"},{"i":"4920eabc92a1","t":"T3","s":58.32,"e":3,"x":"Balcon"},{"i":"56ed0c1372ca","t":"T3","s":58.32,"e":4,"x":"Balcon"},{"i":"7f31ba375df7","t":"T3","s":58.32,"e":7,"x":"Balcon"},{"i":"9fec83468fdc","t":"T3","s":58.32,"e":1,"x":"Balcon"},{"i":"fd8a618c05ea","t":"T3","s":58.32,"e":5,"x":"Balcon"},{"i":"8f6e302b0e04","t":"T3","s":58.68,"e":0,"x":"Terrasse"},{"i":"13316f8e93a8","t":"T3","s":58.97,"e":4,"x":"Balcon"},{"i":"1d5e61dfb20f","t":"T3","s":58.97,"e":1,"x":"Balcon"},{"i":"6230959f54f7","t":"T3","s":58.97,"e":7,"x":"Balcon"},{"i":"66c4a13a334a","t":"T3","s":58.97,"e":6,"x":"Balcon"},{"i":"6e214844c114","t":"T3","s":58.97,"e":3,"x":"Balcon"},{"i":"8751d829446c","t":"T3","s":58.97,"e":5,"x":"Balcon"},{"i":"94d6309633cb","t":"T3","s":58.97,"e":2,"x":"Balcon"},{"i":"4a1e5213fcc2","t":"T3","s":59.15,"e":4,"x":"Balcon"},{"i":"68bca8adfbfb","t":"T3","s":59.15,"e":3,"x":"Balcon"},{"i":"74e478c69924","t":"T3","s":59.15,"e":1,"x":"Balcon"},{"i":"9568c5615325","t":"T3","s":59.15,"e":7,"x":"Balcon"},{"i":"a722a183aa94","t":"T3","s":59.15,"e":2,"x":"Balcon"},{"i":"cdd5ef3181df","t":"T3","s":59.15,"e":5,"x":"Balcon"},{"i":"6e29404ab012","t":"T3","s":59.32,"e":0,"x":"Terrasse"},{"i":"224d57c7ca7b","t":"T3","s":59.49,"e":8,"x":"Terrasse"},{"i":"24194bdea87a","t":"T3","s":59.67,"e":3,"x":"Balcon"},{"i":"69d8b112f1bb","t":"T3","s":59.67,"e":4,"x":"Balcon"},{"i":"a69b0ebc3516","t":"T3","s":59.67,"e":5,"x":"Balcon"},{"i":"b89b2b9ce405","t":"T3","s":59.67,"e":2,"x":"Balcon"},{"i":"cc08a62c83e2","t":"T3","s":59.67,"e":1,"x":"Balcon"},{"i":"e10791fcb20b","t":"T3","s":59.67,"e":6,"x":"Balcon"},{"i":"f2e3db7b57fc","t":"T3","s":59.67,"e":7,"x":"Balcon"},{"i":"210ba0708f21","t":"T4","s":76.42,"e":4,"x":"Balcon"},{"i":"36ccbe47182a","t":"T4","s":76.42,"e":1,"x":"Balcon"},{"i":"5365a85272c8","t":"T4","s":76.42,"e":2,"x":"Balcon"},{"i":"ad7e928c9396","t":"T4","s":76.42,"e":7,"x":"Balcon"},{"i":"b56dfef8dbcf","t":"T4","s":76.42,"e":3,"x":"Balcon"},{"i":"dd1e2e9877fb","t":"T4","s":76.42,"e":5,"x":"Balcon"},{"i":"f030fbd92e57","t":"T4","s":76.42,"e":6,"x":"Balcon"},{"i":"00d32d308236","t":"T4","s":77.45,"e":5,"x":"Balcon"},{"i":"080c05328e30","t":"T4","s":77.45,"e":6,"x":"Balcon"},{"i":"43190b29b808","t":"T4","s":77.45,"e":4,"x":"Balcon"},{"i":"44a5265ff995","t":"T4","s":77.45,"e":1,"x":"Balcon"},{"i":"75e3a3a82f4f","t":"T4","s":77.45,"e":3,"x":"Balcon"},{"i":"88ab595890fa","t":"T4","s":77.45,"e":2,"x":"Balcon"},{"i":"bd3029c48c0f","t":"T4","s":77.45,"e":7,"x":"Balcon"},{"i":"2df2a3e40e82","t":"T5+","s":82.52,"e":8,"x":"Terrasse"},{"i":"f52cdd9b85f6","t":"T5+","s":86.64,"e":8,"x":"Terrasse"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=dfa69b4ce7" defer></script>
-<script src="/neuf/visite3d.js?v=dfa69b4ce7" defer></script>
+<script src="/neuf/programme.js?v=a48ada5bac" defer></script>
+<script src="/neuf/visite3d.js?v=a48ada5bac" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

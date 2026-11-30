@@ -134,12 +134,12 @@ section.typo{overflow-x:auto}
 .form3d[hidden],.ok3d[hidden]{display:none}
 .ok3d button.plein{border:0;background:#fff;color:var(--bleu);border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:1rem}
 .form3d{display:grid;gap:10px;margin:0 0 1rem;max-width:460px}
-.form3d label{display:grid;gap:4px;color:#fff;font-weight:600}
-.form3d input:not([type=checkbox]){padding:11px 12px;border:0;border-radius:6px;font:inherit;color:#161A1E;background:#fff}
-.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--teinte)}
+.form3d label{display:grid;gap:4px;color:var(--texte,#161A1E);font-weight:600}
+.form3d input:not([type=checkbox]){padding:11px 12px;border:1px solid var(--trait);border-radius:6px;font:inherit;color:#161A1E;background:#fff}
+.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--discret)}
 .form3d .accord input{margin-top:4px;flex:none}
-.form3d .erreur3d{margin:0;color:#fff;font-weight:600;min-height:1.2em}
-.form3d button.plein{justify-self:start;background:#fff;color:var(--bleu);border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.form3d .erreur3d{margin:0;color:#9B2C2C;font-weight:600;min-height:1.2em}
+.form3d button.plein{justify-self:start;background:var(--bleu);color:#fff;border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
 .carte{height:420px;border-radius:8px;border:1px solid var(--trait);margin:0 0 .6rem;z-index:0}
 .carte-zone{position:relative}
 .maplibregl-map{font-family:var(--body);border-radius:8px}
@@ -234,7 +234,22 @@ tr.vise td{background:var(--teinte)}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
+.contact-bas{margin:2rem 0 0;color:var(--discret)}
+.contact-bas p{margin:0}
+.acces-hote{margin:10px 0 0}
+.acces-hote:empty{display:none}
+.acces{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:16px 16px 14px}
+.acces h3{margin:0 0 .4rem;font-size:1.15rem}
+.acces .acces-sous{margin:0 0 .9rem;color:var(--discret)}
+.acces .acces-contact{margin:.2rem 0 0;font-size:.9rem;color:var(--discret)}
+.volet .acces{margin:0 8px}
+.volet3d .volet-barre .ferme3d{margin:0 0 0 auto}
+.volet-lot{margin:0;padding:2px 12px 10px;font-weight:600;color:var(--bleu);line-height:1.45}
+.volet-actions:empty{display:none}
+.astuce-plan{display:none;margin:6px 0 0;font-size:.82rem;color:var(--discret)}
+@media(max-width:700px){.astuce-plan{display:block}.volet .acces{margin:0}}
+.immeuble .vue .note.consigne{margin:.5rem 0 0;font-size:.9rem}
 .bouton-plein{background:var(--bleu);color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none}
 .retour-carte{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--trait);border-radius:6px;padding:10px 14px;background:var(--carte)}
 .reperes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 1.6rem}
@@ -387,7 +402,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"morsang-sur-orge","villes":[{"v":"Morsang-sur-Orge","s":"morsang-sur-orge","cp":"91390","i":"91434","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3623,48.6481],[2.3608,48.6469],[2.3604,48.6467],[2.3593,48.6463],[2.3591,48.6462],[2.3587,48.6456],[2.3586,48.6453],[2.3587,48.645],[2.3586,48.6447],[2.358,48.6437],[2.3579,48.6435],[2.3578,48.6433],[2.3574,48.643],[2.3571,48.6428],[2.3557,48.6418],[2.3553,48.6414],[2.3538,48.6422],[2.3515,48.6433],[2.3502,48.644],[2.3501,48.644],[2.3471,48.6454],[2.3469,48.6454],[2.3467,48.6456],[2.3442,48.6468],[2.3439,48.647],[2.3409,48.6484],[2.3387,48.6495],[2.3374,48.6501],[2.3368,48.6505],[2.3371,48.6513],[2.3373,48.6518],[2.3377,48.6529],[2.3383,48.6545],[2.3387,48.6557],[2.3389,48.6562],[2.3391,48.6567],[2.3392,48.6572],[2.3395,48.658],[2.3397,48.6586],[2.3401,48.6596],[2.3405,48.6607],[2.3408,48.6615],[2.3409,48.6619],[2.341,48.6618],[2.3413,48.6636],[2.3414,48.6644],[2.3417,48.6658],[2.3421,48.6677],[2.3436,48.6679],[2.3441,48.668],[2.3447,48.6681],[2.3455,48.6684],[2.3488,48.6699],[2.3495,48.6703],[2.3501,48.6705],[2.3516,48.6708],[2.3521,48.671],[2.3528,48.6713],[2.3531,48.6713],[2.3536,48.6714],[2.3539,48.6713],[2.3544,48.671],[2.3547,48.6709],[2.3552,48.6708],[2.3554,48.6709],[2.3554,48.6708],[2.3554,48.6705],[2.3561,48.67],[2.3562,48.6694],[2.3564,48.6681],[2.3564,48.6678],[2.3568,48.6677],[2.3585,48.6675],[2.3591,48.6673],[2.3609,48.6666],[2.3619,48.6662],[2.3626,48.6658],[2.3618,48.6652],[2.3611,48.6647],[2.3597,48.6637],[2.3585,48.663],[2.3608,48.6623],[2.3616,48.6621],[2.3629,48.6618],[2.3627,48.6615],[2.3626,48.6613],[2.3624,48.6605],[2.3623,48.6603],[2.3617,48.6594],[2.363,48.6589],[2.3635,48.6587],[2.3641,48.6585],[2.3654,48.6579],[2.3656,48.6577],[2.3659,48.6573],[2.3659,48.6572],[2.3645,48.6551],[2.3642,48.6545],[2.3641,48.6542],[2.3638,48.654],[2.3636,48.6538],[2.3633,48.6537],[2.3615,48.6532],[2.361,48.6518],[2.3598,48.6509],[2.3583,48.6496],[2.3596,48.6495],[2.361,48.6494],[2.3619,48.6493],[2.3635,48.6492],[2.3629,48.6486],[2.3628,48.6485],[2.3623,48.6481]]]}},"r":"1 programme · 4 logements disponibles","p":[{"n":"Le Clos D'harnoncourt","s":"le-clos-d-harnoncourt","k":false,"a":48.661,"o":2.342,"z":false,"u":"morsang-sur-orge/le-clos-d-harnoncourt/","l":"2e trimestre 2027","d":"4 logements disponibles"},{"n":"Arborea","s":"arborea","k":true,"a":48.656,"o":2.351,"z":true,"u":"morsang-sur-orge/arborea/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=dfa69b4ce7"></script>
+<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

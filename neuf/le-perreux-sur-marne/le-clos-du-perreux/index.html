@@ -133,12 +133,12 @@ section.typo{overflow-x:auto}
 .form3d[hidden],.ok3d[hidden]{display:none}
 .ok3d button.plein{border:0;background:#fff;color:var(--bleu);border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:1rem}
 .form3d{display:grid;gap:10px;margin:0 0 1rem;max-width:460px}
-.form3d label{display:grid;gap:4px;color:#fff;font-weight:600}
-.form3d input:not([type=checkbox]){padding:11px 12px;border:0;border-radius:6px;font:inherit;color:#161A1E;background:#fff}
-.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--teinte)}
+.form3d label{display:grid;gap:4px;color:var(--texte,#161A1E);font-weight:600}
+.form3d input:not([type=checkbox]){padding:11px 12px;border:1px solid var(--trait);border-radius:6px;font:inherit;color:#161A1E;background:#fff}
+.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--discret)}
 .form3d .accord input{margin-top:4px;flex:none}
-.form3d .erreur3d{margin:0;color:#fff;font-weight:600;min-height:1.2em}
-.form3d button.plein{justify-self:start;background:#fff;color:var(--bleu);border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.form3d .erreur3d{margin:0;color:#9B2C2C;font-weight:600;min-height:1.2em}
+.form3d button.plein{justify-self:start;background:var(--bleu);color:#fff;border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
 .carte{height:420px;border-radius:8px;border:1px solid var(--trait);margin:0 0 .6rem;z-index:0}
 .carte-zone{position:relative}
 .maplibregl-map{font-family:var(--body);border-radius:8px}
@@ -233,7 +233,22 @@ tr.vise td{background:var(--teinte)}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
+.contact-bas{margin:2rem 0 0;color:var(--discret)}
+.contact-bas p{margin:0}
+.acces-hote{margin:10px 0 0}
+.acces-hote:empty{display:none}
+.acces{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:16px 16px 14px}
+.acces h3{margin:0 0 .4rem;font-size:1.15rem}
+.acces .acces-sous{margin:0 0 .9rem;color:var(--discret)}
+.acces .acces-contact{margin:.2rem 0 0;font-size:.9rem;color:var(--discret)}
+.volet .acces{margin:0 8px}
+.volet3d .volet-barre .ferme3d{margin:0 0 0 auto}
+.volet-lot{margin:0;padding:2px 12px 10px;font-weight:600;color:var(--bleu);line-height:1.45}
+.volet-actions:empty{display:none}
+.astuce-plan{display:none;margin:6px 0 0;font-size:.82rem;color:var(--discret)}
+@media(max-width:700px){.astuce-plan{display:block}.volet .acces{margin:0}}
+.immeuble .vue .note.consigne{margin:.5rem 0 0;font-size:.9rem}
 .bouton-plein{background:var(--bleu);color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none}
 .retour-carte{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--trait);border-radius:6px;padding:10px 14px;background:var(--carte)}
 .reperes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 1.6rem}
@@ -329,19 +344,13 @@ footer a{color:var(--discret)}
       <h1>Le Clos du Perreux</h1>
       <hr class="filet">
       <p class="chapo">Un programme neuf, livré au 3e trimestre 2028.</p>
-      <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T4</span><span class="puce">T5+</span></div>
+      <p class="cles">15 logements · T1 au T5+ · 26 à 87 m² · livraison 3e trim. 2028 · 8 min à pied de Neuilly-Plaisance (RER A)</p>
+      
     </div>
-    <div class="hero-actions"><a class="bouton-plein" href="#compte">Recevoir les plans</a><a class="retour-carte" href="/neuf/?ville=le-perreux-sur-marne&amp;vue=ville#carte">Retour à la carte de Le Perreux-sur-Marne</a></div>
   </header>
-  <div class="reperes">
-    <div class="repere-cle"><b>15</b><span>logements disponibles</span></div>
-    <div class="repere-cle"><b>3e trim. 2028</b><span>livraison prévue</span></div>
-    <div class="repere-cle"><b>26 à 87 m²</b><span>surfaces disponibles</span></div>
-    <div class="repere-cle"><b>8 min</b><span>à pied de Neuilly-Plaisance (RER A)</span></div>
-  </div>
   <section class="immeuble" id="immeuble">
    <div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">Maquette</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
-   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Le Clos du Perreux" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div></div>
+   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Le Clos du Perreux" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>
    
       <div class="vue">
     
@@ -364,50 +373,52 @@ footer a{color:var(--discret)}
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
     <section class="typo"><h3>T1 · 4 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-efc048da117a"><td>26,06 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="efc048da117a" data-s="26.06">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="efc048da117a">Plan</button></td></tr>
-  <tr id="l-b261428a3994"><td>28,1 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="b261428a3994" data-s="28.1">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="b261428a3994">Plan</button></td></tr>
-  <tr id="l-e26c09e116b1"><td>28,1 m²</td><td>non précisé</td><td>Extérieur</td><td class="prix-lot" data-lot="e26c09e116b1" data-s="28.1">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="e26c09e116b1">Plan</button></td></tr>
-  <tr id="l-f172188a7710"><td>29,26 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="f172188a7710" data-s="29.26">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f172188a7710">Plan</button></td></tr>
+  <tr id="l-efc048da117a"><td>26,06 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="efc048da117a" data-s="26.06">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="efc048da117a">Voir</button></td></tr>
+  <tr id="l-b261428a3994"><td>28,1 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="b261428a3994" data-s="28.1">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="b261428a3994">Voir</button></td></tr>
+  <tr id="l-e26c09e116b1"><td>28,1 m²</td><td>non précisé</td><td>Extérieur</td><td class="prix-lot" data-lot="e26c09e116b1" data-s="28.1">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="e26c09e116b1">Voir</button></td></tr>
+  <tr id="l-f172188a7710"><td>29,26 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="f172188a7710" data-s="29.26">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f172188a7710">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T2 · 3 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-f6dfaa83d186"><td>35,96 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="f6dfaa83d186" data-s="35.96">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f6dfaa83d186">Plan</button></td></tr>
-  <tr id="l-9c7a1d8281e3"><td>38,62 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="9c7a1d8281e3" data-s="38.62">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="9c7a1d8281e3">Plan</button></td></tr>
-  <tr id="l-223f15419aee"><td>39,41 m²</td><td>non précisé</td><td>Extérieur</td><td class="prix-lot" data-lot="223f15419aee" data-s="39.41">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="223f15419aee">Plan</button></td></tr>
+  <tr id="l-f6dfaa83d186"><td>35,96 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="f6dfaa83d186" data-s="35.96">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f6dfaa83d186">Voir</button></td></tr>
+  <tr id="l-9c7a1d8281e3"><td>38,62 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="9c7a1d8281e3" data-s="38.62">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="9c7a1d8281e3">Voir</button></td></tr>
+  <tr id="l-223f15419aee"><td>39,41 m²</td><td>non précisé</td><td>Extérieur</td><td class="prix-lot" data-lot="223f15419aee" data-s="39.41">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="223f15419aee">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T3 · 2 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-17f153c124e9"><td>60 m²</td><td>4e</td><td>Extérieur</td><td class="prix-lot" data-lot="17f153c124e9" data-s="60">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="17f153c124e9">Plan</button></td></tr>
-  <tr id="l-cc82c36f152d"><td>60,92 m²</td><td>1er</td><td>Extérieur</td><td class="prix-lot" data-lot="cc82c36f152d" data-s="60.92">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="cc82c36f152d">Plan</button></td></tr>
+  <tr id="l-17f153c124e9"><td>60 m²</td><td>4e</td><td>Extérieur</td><td class="prix-lot" data-lot="17f153c124e9" data-s="60">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="17f153c124e9">Voir</button></td></tr>
+  <tr id="l-cc82c36f152d"><td>60,92 m²</td><td>1er</td><td>Extérieur</td><td class="prix-lot" data-lot="cc82c36f152d" data-s="60.92">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="cc82c36f152d">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T4 · 5 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-36df0ffe7790"><td>81,83 m²</td><td>1er</td><td>Extérieur</td><td class="prix-lot" data-lot="36df0ffe7790" data-s="81.83">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="36df0ffe7790">Plan</button></td></tr>
-  <tr id="l-5e2a5aa7bc8c"><td>81,83 m²</td><td>2e</td><td>Extérieur</td><td class="prix-lot" data-lot="5e2a5aa7bc8c" data-s="81.83">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="5e2a5aa7bc8c">Plan</button></td></tr>
-  <tr id="l-d795b8aa069f"><td>81,83 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="d795b8aa069f" data-s="81.83">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="d795b8aa069f">Plan</button></td></tr>
-  <tr id="l-ae5c3cc4a2e4"><td>83,69 m²</td><td>5e</td><td>Extérieur</td><td class="prix-lot" data-lot="ae5c3cc4a2e4" data-s="83.69">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="ae5c3cc4a2e4">Plan</button></td></tr>
-  <tr id="l-efbfe6b6d3ce"><td>86,57 m²</td><td>non précisé</td><td>Extérieur</td><td class="prix-lot" data-lot="efbfe6b6d3ce" data-s="86.57">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="efbfe6b6d3ce">Plan</button></td></tr>
+  <tr id="l-36df0ffe7790"><td>81,83 m²</td><td>1er</td><td>Extérieur</td><td class="prix-lot" data-lot="36df0ffe7790" data-s="81.83">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="36df0ffe7790">Voir</button></td></tr>
+  <tr id="l-5e2a5aa7bc8c"><td>81,83 m²</td><td>2e</td><td>Extérieur</td><td class="prix-lot" data-lot="5e2a5aa7bc8c" data-s="81.83">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="5e2a5aa7bc8c">Voir</button></td></tr>
+  <tr id="l-d795b8aa069f"><td>81,83 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="d795b8aa069f" data-s="81.83">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="d795b8aa069f">Voir</button></td></tr>
+  <tr id="l-ae5c3cc4a2e4"><td>83,69 m²</td><td>5e</td><td>Extérieur</td><td class="prix-lot" data-lot="ae5c3cc4a2e4" data-s="83.69">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="ae5c3cc4a2e4">Voir</button></td></tr>
+  <tr id="l-efbfe6b6d3ce"><td>86,57 m²</td><td>non précisé</td><td>Extérieur</td><td class="prix-lot" data-lot="efbfe6b6d3ce" data-s="86.57">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="efbfe6b6d3ce">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T5+ · 1 logement</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-73ab10c5a13c"><td>86,43 m²</td><td>5e</td><td>Extérieur</td><td class="prix-lot" data-lot="73ab10c5a13c" data-s="86.43">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="73ab10c5a13c">Plan</button></td></tr>
+  <tr id="l-73ab10c5a13c"><td>86,43 m²</td><td>5e</td><td>Extérieur</td><td class="prix-lot" data-lot="73ab10c5a13c" data-s="86.43">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="73ab10c5a13c">Voir</button></td></tr>
   </tbody></table></section>
    </div>
   </section>
   
-<section class="appel" id="compte" data-p="3d868c8a89c8" data-lots="" data-plans="efc048da117a,b261428a3994,e26c09e116b1,f172188a7710,f6dfaa83d186,9c7a1d8281e3,223f15419aee,17f153c124e9,cc82c36f152d,36df0ffe7790,5e2a5aa7bc8c,d795b8aa069f,ae5c3cc4a2e4,efbfe6b6d3ce,73ab10c5a13c">
-    <h2>Voir les plans de ces logements</h2>
-    <p>Créez votre accès en une minute : vous voyez les plans de ces logements. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
-    <form id="f3d" class="form3d" novalidate data-prog="Le Clos du Perreux" data-ville="Le Perreux-sur-Marne">
-      <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-      <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
-      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
-      <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
-      <p class="erreur3d" id="f3d-err" role="alert"></p>
-      <button type="submit" class="plein">Créer mon accès</button>
-    </form>
-    <div id="f3d-ok" class="ok3d" hidden><p>Votre accès est créé : touchez « Plan » sur un logement pour voir son plan.</p></div>
-    <div class="boutons"><a class="creux" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Le%20Clos%20du%20Perreux%20%C3%A0%20Le%20Perreux-sur-Marne">Écrire un e-mail</a></div>
+<section class="contact-bas" id="compte" data-p="3d868c8a89c8" data-lots="" data-plans="efc048da117a,b261428a3994,e26c09e116b1,f172188a7710,f6dfaa83d186,9c7a1d8281e3,223f15419aee,17f153c124e9,cc82c36f152d,36df0ffe7790,5e2a5aa7bc8c,d795b8aa069f,ae5c3cc4a2e4,efbfe6b6d3ce,73ab10c5a13c">
+    <p>Une question sur ce programme ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Le%20Clos%20du%20Perreux%20%C3%A0%20Le%20Perreux-sur-Marne">Écrire</a></p>
+    <div class="acces" id="acces" hidden>
+      <h3 id="acces-titre">Voir le plan</h3>
+      <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <form id="f3d" class="form3d" novalidate data-prog="Le Clos du Perreux" data-ville="Le Perreux-sur-Marne">
+        <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+        <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <p class="erreur3d" id="f3d-err" role="alert"></p>
+        <button type="submit" class="plein">Voir le plan</button>
+      </form>
+      <p class="acces-contact">Vous préférez nous parler ? <a href="tel:+33614550273">Appeler</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Le%20Clos%20du%20Perreux%20%C3%A0%20Le%20Perreux-sur-Marne">Écrire</a></p>
+    </div>
   </section>
   <p class="note" id="mention-tva" hidden>* TVA 5,5 % : prix réservé aux acheteurs éligibles, sous conditions de ressources.</p>
   <p class="note">Disponibilités et prix relevés le 30 novembre 2026 ; ils changent chaque semaine et sont confirmés par votre conseiller.</p>
@@ -415,8 +426,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"efc048da117a","t":"T1","s":26.06,"e":3,"x":"Extérieur"},{"i":"b261428a3994","t":"T1","s":28.1,"e":3,"x":"Extérieur"},{"i":"e26c09e116b1","t":"T1","s":28.1,"e":null,"x":"Extérieur"},{"i":"f172188a7710","t":"T1","s":29.26,"e":4,"x":""},{"i":"f6dfaa83d186","t":"T2","s":35.96,"e":3,"x":"Extérieur"},{"i":"9c7a1d8281e3","t":"T2","s":38.62,"e":3,"x":"Extérieur"},{"i":"223f15419aee","t":"T2","s":39.41,"e":null,"x":"Extérieur"},{"i":"17f153c124e9","t":"T3","s":60,"e":4,"x":"Extérieur"},{"i":"cc82c36f152d","t":"T3","s":60.92,"e":1,"x":"Extérieur"},{"i":"36df0ffe7790","t":"T4","s":81.83,"e":1,"x":"Extérieur"},{"i":"5e2a5aa7bc8c","t":"T4","s":81.83,"e":2,"x":"Extérieur"},{"i":"d795b8aa069f","t":"T4","s":81.83,"e":3,"x":"Extérieur"},{"i":"ae5c3cc4a2e4","t":"T4","s":83.69,"e":5,"x":"Extérieur"},{"i":"efbfe6b6d3ce","t":"T4","s":86.57,"e":null,"x":"Extérieur"},{"i":"73ab10c5a13c","t":"T5+","s":86.43,"e":5,"x":"Extérieur"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=dfa69b4ce7" defer></script>
-<script src="/neuf/visite3d.js?v=dfa69b4ce7" defer></script>
+<script src="/neuf/programme.js?v=a48ada5bac" defer></script>
+<script src="/neuf/visite3d.js?v=a48ada5bac" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

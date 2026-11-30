@@ -133,12 +133,12 @@ section.typo{overflow-x:auto}
 .form3d[hidden],.ok3d[hidden]{display:none}
 .ok3d button.plein{border:0;background:#fff;color:var(--bleu);border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:1rem}
 .form3d{display:grid;gap:10px;margin:0 0 1rem;max-width:460px}
-.form3d label{display:grid;gap:4px;color:#fff;font-weight:600}
-.form3d input:not([type=checkbox]){padding:11px 12px;border:0;border-radius:6px;font:inherit;color:#161A1E;background:#fff}
-.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--teinte)}
+.form3d label{display:grid;gap:4px;color:var(--texte,#161A1E);font-weight:600}
+.form3d input:not([type=checkbox]){padding:11px 12px;border:1px solid var(--trait);border-radius:6px;font:inherit;color:#161A1E;background:#fff}
+.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--discret)}
 .form3d .accord input{margin-top:4px;flex:none}
-.form3d .erreur3d{margin:0;color:#fff;font-weight:600;min-height:1.2em}
-.form3d button.plein{justify-self:start;background:#fff;color:var(--bleu);border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.form3d .erreur3d{margin:0;color:#9B2C2C;font-weight:600;min-height:1.2em}
+.form3d button.plein{justify-self:start;background:var(--bleu);color:#fff;border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
 .carte{height:420px;border-radius:8px;border:1px solid var(--trait);margin:0 0 .6rem;z-index:0}
 .carte-zone{position:relative}
 .maplibregl-map{font-family:var(--body);border-radius:8px}
@@ -233,7 +233,22 @@ tr.vise td{background:var(--teinte)}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
+.contact-bas{margin:2rem 0 0;color:var(--discret)}
+.contact-bas p{margin:0}
+.acces-hote{margin:10px 0 0}
+.acces-hote:empty{display:none}
+.acces{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:16px 16px 14px}
+.acces h3{margin:0 0 .4rem;font-size:1.15rem}
+.acces .acces-sous{margin:0 0 .9rem;color:var(--discret)}
+.acces .acces-contact{margin:.2rem 0 0;font-size:.9rem;color:var(--discret)}
+.volet .acces{margin:0 8px}
+.volet3d .volet-barre .ferme3d{margin:0 0 0 auto}
+.volet-lot{margin:0;padding:2px 12px 10px;font-weight:600;color:var(--bleu);line-height:1.45}
+.volet-actions:empty{display:none}
+.astuce-plan{display:none;margin:6px 0 0;font-size:.82rem;color:var(--discret)}
+@media(max-width:700px){.astuce-plan{display:block}.volet .acces{margin:0}}
+.immeuble .vue .note.consigne{margin:.5rem 0 0;font-size:.9rem}
 .bouton-plein{background:var(--bleu);color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none}
 .retour-carte{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--trait);border-radius:6px;padding:10px 14px;background:var(--carte)}
 .reperes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 1.6rem}
@@ -329,19 +344,13 @@ footer a{color:var(--discret)}
       <h1>Ile En Seine - Pa9 - L&#39;estuaire</h1>
       <hr class="filet">
       <p class="chapo">Un programme neuf, déjà livré.</p>
-      <div class="puces"><span class="puce">T1</span><span class="puce">T2</span><span class="puce">T3</span><span class="puce">T5+</span></div>
+      <p class="cles">20 logements · T1 au T5+ · 34 à 110 m² · déjà livré · 12 min à pied de Carrefour Pleyel (M13)</p>
+      
     </div>
-    <div class="hero-actions"><a class="bouton-plein" href="#compte">Recevoir les plans</a><a class="retour-carte" href="/neuf/?ville=l-ile-saint-denis&amp;vue=ville#carte">Retour à la carte de L&#39;Île-Saint-Denis</a></div>
   </header>
-  <div class="reperes">
-    <div class="repere-cle"><b>20</b><span>logements disponibles</span></div>
-    <div class="repere-cle"><b>Livré</b><span>programme déjà livré</span></div>
-    <div class="repere-cle"><b>34 à 110 m²</b><span>surfaces disponibles</span></div>
-    <div class="repere-cle"><b>12 min</b><span>à pied de Carrefour Pleyel (M13)</span></div>
-  </div>
   <section class="immeuble" id="immeuble">
    <div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">Maquette</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
-   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Ile En Seine - Pa9 - L&#39;estuaire" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div></div>
+   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Ile En Seine - Pa9 - L&#39;estuaire" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>
    
       <div class="vue">
     
@@ -364,52 +373,54 @@ footer a{color:var(--discret)}
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T1">T1</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
     <section class="typo"><h3>T1 · 4 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-75712149ffb5"><td>33,99 m²</td><td>5e</td><td>Extérieur</td><td class="prix-lot" data-lot="75712149ffb5" data-s="33.99">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="75712149ffb5">Plan</button></td></tr>
-  <tr id="l-64aff21936dc"><td>34 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="64aff21936dc" data-s="34">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="64aff21936dc">Plan</button></td></tr>
-  <tr id="l-ac4ddeaf708c"><td>34 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="ac4ddeaf708c" data-s="34">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="ac4ddeaf708c">Plan</button></td></tr>
-  <tr id="l-f179d3a2d384"><td>34 m²</td><td>4e</td><td>Extérieur</td><td class="prix-lot" data-lot="f179d3a2d384" data-s="34">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f179d3a2d384">Plan</button></td></tr>
+  <tr id="l-75712149ffb5"><td>33,99 m²</td><td>5e</td><td>Extérieur</td><td class="prix-lot" data-lot="75712149ffb5" data-s="33.99">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="75712149ffb5">Voir</button></td></tr>
+  <tr id="l-64aff21936dc"><td>34 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="64aff21936dc" data-s="34">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="64aff21936dc">Voir</button></td></tr>
+  <tr id="l-ac4ddeaf708c"><td>34 m²</td><td>3e</td><td>Extérieur</td><td class="prix-lot" data-lot="ac4ddeaf708c" data-s="34">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="ac4ddeaf708c">Voir</button></td></tr>
+  <tr id="l-f179d3a2d384"><td>34 m²</td><td>4e</td><td>Extérieur</td><td class="prix-lot" data-lot="f179d3a2d384" data-s="34">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f179d3a2d384">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T2 · 2 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-8e18b7265c56"><td>38,4 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="8e18b7265c56" data-s="38.4">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="8e18b7265c56">Plan</button></td></tr>
-  <tr id="l-ff522b632ab0"><td>39 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="ff522b632ab0" data-s="39">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="ff522b632ab0">Plan</button></td></tr>
+  <tr id="l-8e18b7265c56"><td>38,4 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="8e18b7265c56" data-s="38.4">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="8e18b7265c56">Voir</button></td></tr>
+  <tr id="l-ff522b632ab0"><td>39 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="ff522b632ab0" data-s="39">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="ff522b632ab0">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T3 · 6 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-1d5a38051fb5"><td>60,13 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="1d5a38051fb5" data-s="60.13">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="1d5a38051fb5">Plan</button></td></tr>
-  <tr id="l-c1fdf2adc0f2"><td>60,13 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="c1fdf2adc0f2" data-s="60.13">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="c1fdf2adc0f2">Plan</button></td></tr>
-  <tr id="l-0a87b00ddcf2"><td>61 m²</td><td>3e</td><td>—</td><td class="prix-lot" data-lot="0a87b00ddcf2" data-s="61">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="0a87b00ddcf2">Plan</button></td></tr>
-  <tr id="l-7e44a9359d53"><td>61 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="7e44a9359d53" data-s="61">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="7e44a9359d53">Plan</button></td></tr>
-  <tr id="l-952cde9d4f20"><td>61 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="952cde9d4f20" data-s="61">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="952cde9d4f20">Plan</button></td></tr>
-  <tr id="l-f7792414e60c"><td>61 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="f7792414e60c" data-s="61">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="f7792414e60c">Plan</button></td></tr>
+  <tr id="l-1d5a38051fb5"><td>60,13 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="1d5a38051fb5" data-s="60.13">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="1d5a38051fb5">Voir</button></td></tr>
+  <tr id="l-c1fdf2adc0f2"><td>60,13 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="c1fdf2adc0f2" data-s="60.13">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="c1fdf2adc0f2">Voir</button></td></tr>
+  <tr id="l-0a87b00ddcf2"><td>61 m²</td><td>3e</td><td>—</td><td class="prix-lot" data-lot="0a87b00ddcf2" data-s="61">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="0a87b00ddcf2">Voir</button></td></tr>
+  <tr id="l-7e44a9359d53"><td>61 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="7e44a9359d53" data-s="61">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="7e44a9359d53">Voir</button></td></tr>
+  <tr id="l-952cde9d4f20"><td>61 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="952cde9d4f20" data-s="61">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="952cde9d4f20">Voir</button></td></tr>
+  <tr id="l-f7792414e60c"><td>61 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="f7792414e60c" data-s="61">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="f7792414e60c">Voir</button></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T5+ · 8 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-0079dbd2eb82"><td>100 m²</td><td>7e</td><td>—</td><td class="prix-lot" data-lot="0079dbd2eb82" data-s="100">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="0079dbd2eb82">Plan</button></td></tr>
-  <tr id="l-569fb9c5273b"><td>100 m²</td><td>7e</td><td>—</td><td class="prix-lot" data-lot="569fb9c5273b" data-s="100">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="569fb9c5273b">Plan</button></td></tr>
-  <tr id="l-018d76969e54"><td>110 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="018d76969e54" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="018d76969e54">Plan</button></td></tr>
-  <tr id="l-20e450f94379"><td>110 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="20e450f94379" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="20e450f94379">Plan</button></td></tr>
-  <tr id="l-3e1924464fc2"><td>110 m²</td><td>3e</td><td>—</td><td class="prix-lot" data-lot="3e1924464fc2" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="3e1924464fc2">Plan</button></td></tr>
-  <tr id="l-49ec92588ad7"><td>110 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="49ec92588ad7" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="49ec92588ad7">Plan</button></td></tr>
-  <tr id="l-545da02a3f35"><td>110 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="545da02a3f35" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="545da02a3f35">Plan</button></td></tr>
-  <tr id="l-5b1038e856a1"><td>110 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="5b1038e856a1" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-plan="5b1038e856a1">Plan</button></td></tr>
+  <tr id="l-0079dbd2eb82"><td>100 m²</td><td>7e</td><td>—</td><td class="prix-lot" data-lot="0079dbd2eb82" data-s="100">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="0079dbd2eb82">Voir</button></td></tr>
+  <tr id="l-569fb9c5273b"><td>100 m²</td><td>7e</td><td>—</td><td class="prix-lot" data-lot="569fb9c5273b" data-s="100">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="569fb9c5273b">Voir</button></td></tr>
+  <tr id="l-018d76969e54"><td>110 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="018d76969e54" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="018d76969e54">Voir</button></td></tr>
+  <tr id="l-20e450f94379"><td>110 m²</td><td>4e</td><td>—</td><td class="prix-lot" data-lot="20e450f94379" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="20e450f94379">Voir</button></td></tr>
+  <tr id="l-3e1924464fc2"><td>110 m²</td><td>3e</td><td>—</td><td class="prix-lot" data-lot="3e1924464fc2" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="3e1924464fc2">Voir</button></td></tr>
+  <tr id="l-49ec92588ad7"><td>110 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="49ec92588ad7" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="49ec92588ad7">Voir</button></td></tr>
+  <tr id="l-545da02a3f35"><td>110 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="545da02a3f35" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="545da02a3f35">Voir</button></td></tr>
+  <tr id="l-5b1038e856a1"><td>110 m²</td><td>5e</td><td>—</td><td class="prix-lot" data-lot="5b1038e856a1" data-s="110">…</td><td class="plan"><button type="button" class="lien-visite" data-voir="5b1038e856a1">Voir</button></td></tr>
   </tbody></table></section>
    </div>
   </section>
   
-<section class="appel" id="compte" data-p="7f530c6dcadc" data-lots="" data-plans="75712149ffb5,64aff21936dc,ac4ddeaf708c,f179d3a2d384,8e18b7265c56,ff522b632ab0,1d5a38051fb5,c1fdf2adc0f2,0a87b00ddcf2,7e44a9359d53,952cde9d4f20,f7792414e60c,0079dbd2eb82,569fb9c5273b,018d76969e54,20e450f94379,3e1924464fc2,49ec92588ad7,545da02a3f35,5b1038e856a1">
-    <h2>Voir les plans de ces logements</h2>
-    <p>Créez votre accès en une minute : vous voyez les plans de ces logements. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
-    <form id="f3d" class="form3d" novalidate data-prog="Ile En Seine - Pa9 - L&#39;estuaire" data-ville="L&#39;Île-Saint-Denis">
-      <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-      <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
-      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
-      <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
-      <p class="erreur3d" id="f3d-err" role="alert"></p>
-      <button type="submit" class="plein">Créer mon accès</button>
-    </form>
-    <div id="f3d-ok" class="ok3d" hidden><p>Votre accès est créé : touchez « Plan » sur un logement pour voir son plan.</p></div>
-    <div class="boutons"><a class="creux" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Ile%20En%20Seine%20-%20Pa9%20-%20L'estuaire%20%C3%A0%20L'%C3%8Ele-Saint-Denis">Écrire un e-mail</a></div>
+<section class="contact-bas" id="compte" data-p="7f530c6dcadc" data-lots="" data-plans="75712149ffb5,64aff21936dc,ac4ddeaf708c,f179d3a2d384,8e18b7265c56,ff522b632ab0,1d5a38051fb5,c1fdf2adc0f2,0a87b00ddcf2,7e44a9359d53,952cde9d4f20,f7792414e60c,0079dbd2eb82,569fb9c5273b,018d76969e54,20e450f94379,3e1924464fc2,49ec92588ad7,545da02a3f35,5b1038e856a1">
+    <p>Une question sur ce programme ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Ile%20En%20Seine%20-%20Pa9%20-%20L'estuaire%20%C3%A0%20L'%C3%8Ele-Saint-Denis">Écrire</a></p>
+    <div class="acces" id="acces" hidden>
+      <h3 id="acces-titre">Voir le plan</h3>
+      <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <form id="f3d" class="form3d" novalidate data-prog="Ile En Seine - Pa9 - L&#39;estuaire" data-ville="L&#39;Île-Saint-Denis">
+        <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+        <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <p class="erreur3d" id="f3d-err" role="alert"></p>
+        <button type="submit" class="plein">Voir le plan</button>
+      </form>
+      <p class="acces-contact">Vous préférez nous parler ? <a href="tel:+33614550273">Appeler</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Ile%20En%20Seine%20-%20Pa9%20-%20L'estuaire%20%C3%A0%20L'%C3%8Ele-Saint-Denis">Écrire</a></p>
+    </div>
   </section>
   <p class="note" id="mention-tva" hidden>* TVA 5,5 % : prix réservé aux acheteurs éligibles, sous conditions de ressources.</p>
   <p class="note">Disponibilités et prix relevés le 30 novembre 2026 ; ils changent chaque semaine et sont confirmés par votre conseiller.</p>
@@ -417,8 +428,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"75712149ffb5","t":"T1","s":33.99,"e":5,"x":"Extérieur"},{"i":"64aff21936dc","t":"T1","s":34,"e":1,"x":""},{"i":"ac4ddeaf708c","t":"T1","s":34,"e":3,"x":"Extérieur"},{"i":"f179d3a2d384","t":"T1","s":34,"e":4,"x":"Extérieur"},{"i":"8e18b7265c56","t":"T2","s":38.4,"e":4,"x":""},{"i":"ff522b632ab0","t":"T2","s":39,"e":5,"x":""},{"i":"1d5a38051fb5","t":"T3","s":60.13,"e":2,"x":""},{"i":"c1fdf2adc0f2","t":"T3","s":60.13,"e":1,"x":""},{"i":"0a87b00ddcf2","t":"T3","s":61,"e":3,"x":""},{"i":"7e44a9359d53","t":"T3","s":61,"e":4,"x":""},{"i":"952cde9d4f20","t":"T3","s":61,"e":2,"x":""},{"i":"f7792414e60c","t":"T3","s":61,"e":1,"x":""},{"i":"0079dbd2eb82","t":"T5+","s":100,"e":7,"x":""},{"i":"569fb9c5273b","t":"T5+","s":100,"e":7,"x":""},{"i":"018d76969e54","t":"T5+","s":110,"e":1,"x":""},{"i":"20e450f94379","t":"T5+","s":110,"e":4,"x":""},{"i":"3e1924464fc2","t":"T5+","s":110,"e":3,"x":""},{"i":"49ec92588ad7","t":"T5+","s":110,"e":5,"x":""},{"i":"545da02a3f35","t":"T5+","s":110,"e":2,"x":""},{"i":"5b1038e856a1","t":"T5+","s":110,"e":5,"x":""}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=dfa69b4ce7" defer></script>
-<script src="/neuf/visite3d.js?v=dfa69b4ce7" defer></script>
+<script src="/neuf/programme.js?v=a48ada5bac" defer></script>
+<script src="/neuf/visite3d.js?v=a48ada5bac" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

@@ -134,12 +134,12 @@ section.typo{overflow-x:auto}
 .form3d[hidden],.ok3d[hidden]{display:none}
 .ok3d button.plein{border:0;background:#fff;color:var(--bleu);border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:1rem}
 .form3d{display:grid;gap:10px;margin:0 0 1rem;max-width:460px}
-.form3d label{display:grid;gap:4px;color:#fff;font-weight:600}
-.form3d input:not([type=checkbox]){padding:11px 12px;border:0;border-radius:6px;font:inherit;color:#161A1E;background:#fff}
-.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--teinte)}
+.form3d label{display:grid;gap:4px;color:var(--texte,#161A1E);font-weight:600}
+.form3d input:not([type=checkbox]){padding:11px 12px;border:1px solid var(--trait);border-radius:6px;font:inherit;color:#161A1E;background:#fff}
+.form3d .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--discret)}
 .form3d .accord input{margin-top:4px;flex:none}
-.form3d .erreur3d{margin:0;color:#fff;font-weight:600;min-height:1.2em}
-.form3d button.plein{justify-self:start;background:#fff;color:var(--bleu);border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.form3d .erreur3d{margin:0;color:#9B2C2C;font-weight:600;min-height:1.2em}
+.form3d button.plein{justify-self:start;background:var(--bleu);color:#fff;border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
 .carte{height:420px;border-radius:8px;border:1px solid var(--trait);margin:0 0 .6rem;z-index:0}
 .carte-zone{position:relative}
 .maplibregl-map{font-family:var(--body);border-radius:8px}
@@ -234,7 +234,22 @@ tr.vise td{background:var(--teinte)}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 1.2rem}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cles{margin:0 0 .8rem;font-weight:600;color:var(--bleu);line-height:1.5}
+.contact-bas{margin:2rem 0 0;color:var(--discret)}
+.contact-bas p{margin:0}
+.acces-hote{margin:10px 0 0}
+.acces-hote:empty{display:none}
+.acces{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:16px 16px 14px}
+.acces h3{margin:0 0 .4rem;font-size:1.15rem}
+.acces .acces-sous{margin:0 0 .9rem;color:var(--discret)}
+.acces .acces-contact{margin:.2rem 0 0;font-size:.9rem;color:var(--discret)}
+.volet .acces{margin:0 8px}
+.volet3d .volet-barre .ferme3d{margin:0 0 0 auto}
+.volet-lot{margin:0;padding:2px 12px 10px;font-weight:600;color:var(--bleu);line-height:1.45}
+.volet-actions:empty{display:none}
+.astuce-plan{display:none;margin:6px 0 0;font-size:.82rem;color:var(--discret)}
+@media(max-width:700px){.astuce-plan{display:block}.volet .acces{margin:0}}
+.immeuble .vue .note.consigne{margin:.5rem 0 0;font-size:.9rem}
 .bouton-plein{background:var(--bleu);color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none}
 .retour-carte{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--trait);border-radius:6px;padding:10px 14px;background:var(--carte)}
 .reperes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 1.6rem}
@@ -388,7 +403,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"levallois-perret","villes":[{"v":"Levallois-Perret","s":"levallois-perret","cp":"92300","i":"92044","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3038,48.8942],[2.3033,48.8939],[2.3018,48.8932],[2.3006,48.8926],[2.2986,48.8917],[2.2981,48.8914],[2.2973,48.8911],[2.2955,48.8901],[2.295,48.8899],[2.294,48.8897],[2.2929,48.8896],[2.2916,48.8895],[2.2911,48.8893],[2.2905,48.889],[2.2856,48.8866],[2.2845,48.8856],[2.2836,48.8864],[2.2832,48.8869],[2.2816,48.8883],[2.2788,48.8909],[2.2777,48.8921],[2.2777,48.8921],[2.2771,48.8927],[2.2768,48.8929],[2.2738,48.8958],[2.2732,48.8963],[2.2726,48.8969],[2.2716,48.8978],[2.2713,48.8982],[2.2711,48.8984],[2.2723,48.8989],[2.2737,48.8993],[2.2745,48.8996],[2.2755,48.8999],[2.2794,48.9008],[2.2826,48.9016],[2.2834,48.9019],[2.2843,48.9023],[2.2854,48.9028],[2.2862,48.9031],[2.2874,48.9036],[2.2929,48.9005],[2.2939,48.8999],[2.2953,48.8991],[2.2982,48.8975],[2.2993,48.8968],[2.301,48.8958],[2.3038,48.8942]]]}},"r":"2 programmes · 42 logements disponibles","p":[{"n":"Signature Levallois","s":"signature-levallois","k":false,"a":48.891,"o":2.284,"z":false,"u":"levallois-perret/signature-levallois/","l":"1er trimestre 2028","d":"35 logements disponibles"},{"n":"28 Vergniaud","s":"28-vergniaud","k":false,"a":48.889,"o":2.283,"z":false,"u":"levallois-perret/28-vergniaud/","l":"2e trimestre 2028","d":"7 logements disponibles"},{"n":"Écrin Levallois","s":"ecrin-levallois","k":true,"a":48.895,"o":2.287,"z":true,"u":"levallois-perret/ecrin-levallois/","l":"","d":"Grille sur demande"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=dfa69b4ce7"></script>
+<script type="module" src="/neuf/carte.js?v=a48ada5bac"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;
