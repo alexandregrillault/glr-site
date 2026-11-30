@@ -190,20 +190,21 @@
   // Plan 3D posé DANS l'immeuble (message {glr3d:'lot', lot, dedans:true}) : même formulaire, même téléchargement, mais pas de volet ;
   // le texte du fichier est renvoyé au cadre de l'immeuble ({glr3d:'plan3d', lot, html}), ou html:null si le client abandonne ou si ça échoue.
   var dedansLot = null; // le logement dont l'immeuble attend la réponse
+  function direImmeuble(msg) { try { if (haut && haut.cadre && haut.cadre.contentWindow && haut.cadre.getAttribute('src')) haut.cadre.contentWindow.postMessage(msg, location.origin); } catch (e) {} }
   function repondreImmeuble(lot, html) {
     if (dedansLot === lot) dedansLot = null;
-    try { if (haut && haut.cadre && haut.cadre.contentWindow && haut.cadre.getAttribute('src')) haut.cadre.contentWindow.postMessage({ glr3d: 'plan3d', lot: lot, html: html }, location.origin); } catch (e) {}
+    direImmeuble({ glr3d: 'plan3d', lot: lot, html: html });
   }
   function abandonnerDedans() { if (dedansLot) repondreImmeuble(dedansLot, null); }
   function ouvrirDedans(lot) {
     if (dedansLot && dedansLot !== lot) abandonnerDedans();
     dedansLot = lot;
     var jeton = lireJeton();
-    if (!jeton) { attente = { lot: lot, mode: 'visite', dedans: true }; versFormulaire('Pour voir ce logement, créez votre accès : cela prend une minute.'); return; }
+    if (!jeton) { attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('Pour voir ce logement, créez votre accès : cela prend une minute.'); return; }
     recupererVisite(lot, jeton)
       .then(function (r) {
         if (dedansLot !== lot) return;
-        if (r.statut === 401) { ecrireJeton(''); rouvrirFormulaire(); attente = { lot: lot, mode: 'visite', dedans: true }; versFormulaire('Votre accès a expiré : recréez-le en une minute.'); return; }
+        if (r.statut === 401) { ecrireJeton(''); rouvrirFormulaire(); attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('Votre accès a expiré : recréez-le en une minute.'); return; }
         if (!r.blob) { repondreImmeuble(lot, null); return; }
         return r.blob.text().then(function (t) { if (dedansLot !== lot) return; if (bas && bas.lot === lot) fermer(); repondreImmeuble(lot, t); });
       })
@@ -300,6 +301,10 @@
       if (!dHaut) return;
       var cle = ev.data.lot; if (cle !== null && !(typeof cle === 'string' && clesOk.indexOf(cle) > -1)) return;
       surligner(cle); return;
+    }
+    if (ev.data.glr3d === 'pret') { // l'immeuble est prêt : on lui dit quels logements ont leur plan 3D aujourd'hui et combien la fiche en compte
+      if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length });
+      return;
     }
     if (ev.data.glr3d === 'immeuble') { abandonnerDedans(); fermer(); ouvrirImmeuble(false); }
     else if (ev.data.glr3d === 'lot' && typeof ev.data.lot === 'string' && clesOk.indexOf(ev.data.lot) > -1) {
