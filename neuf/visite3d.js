@@ -159,7 +159,7 @@
   var MSG_OUVERTURE = 'Chargement\u2026';
   // mode : 'plan' (plan du promoteur) ou 'visite' (visite 3D du logement)
   function ouvrirLot(lot, mode, page) {
-    abandonnerDedans(); // une demande de l'immeuble encore en attente (formulaire) est rendue : la page ne la garde pas
+    if (dedansLot !== lot) abandonnerDedans(); // une demande de l'immeuble pour un AUTRE logement, encore en attente (formulaire), est rendue : la page ne la garde pas
     var jeton = lireJeton();
     if (!jeton) { // pas encore d'accès : le formulaire s'ouvre dans le volet, sous la ligne touchée
       var vf = placer(lot); if (!vf) return;
@@ -244,15 +244,19 @@
   function ouvrirDedans(lot) {
     if (dedansLot && dedansLot !== lot) abandonnerDedans();
     dedansLot = lot;
-    if (bas && bas.tr.parentNode) { var gd = dedansLot; dedansLot = null; fermer(); dedansLot = gd; } // l'immeuble prend le logement : le volet d'un autre logement se ferme, sans passer par « Fermer »
+    var memeVolet = !!(bas && bas.tr.parentNode && bas.lot === lot); // « Voir » dans la liste : le volet de CE logement reste ouvert, l'immeuble le montre aussi
+    if (bas && bas.tr.parentNode && !memeVolet) { var gd = dedansLot; dedansLot = null; fermer(); dedansLot = gd; } // l'immeuble prend le logement : le volet d'un autre logement se ferme, sans passer par « Fermer »
     var jeton = lireJeton();
+    if (!jeton && memeVolet) { // le formulaire est déjà ouvert dans le volet de ce logement : on le garde là, et le plan arrivera dans l'immeuble après l'envoi
+      attente = attente || { lot: lot, mode: 'visite' }; attente.dedansAussi = true; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); return;
+    }
     if (!jeton) { attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('', document.getElementById('acces-imm'), lot); return; }
     recupererVisite(lot, jeton)
       .then(function (r) {
         if (dedansLot !== lot) return;
         if (r.statut === 401) { ecrireJeton(''); attente = { lot: lot, mode: 'visite', dedans: true }; direImmeuble({ glr3d: 'plan3d', lot: lot, attente: 'acces' }); versFormulaire('Votre accès a expiré : recréez-le en une minute.', document.getElementById('acces-imm'), lot); return; }
         if (!r.blob) { repondreImmeuble(lot, null); return; }
-        return r.blob.text().then(function (t) { if (dedansLot !== lot) return; if (bas && bas.lot === lot) { dedansLot = null; fermer(); } repondreImmeuble(lot, t); });
+        return r.blob.text().then(function (t) { if (dedansLot !== lot) return; repondreImmeuble(lot, t); });
       })
       .catch(function () { if (dedansLot === lot) repondreImmeuble(lot, null); });
   }
@@ -407,7 +411,7 @@
         ecrireJeton(j.jeton); go.disabled = false; go.textContent = 'Voir le plan';
         document.getElementById('f3d-err').textContent = '';
         var a = attente; attente = null; cacherAcces(true); // le logement ou le plan demandé s'ouvre là où le client a touché ; sinon l'immeuble
-        if (a && a.masse) ouvrirMasse(); else if (a && a.dedans) ouvrirDedans(a.lot); else if (a) ouvrirLot(a.lot, a.mode); else if (haut) ouvrirImmeuble(false);
+        if (a && a.masse) ouvrirMasse(); else if (a && a.dedans) ouvrirDedans(a.lot); else if (a) { ouvrirLot(a.lot, a.mode); if (a.dedansAussi) ouvrirDedans(a.lot); } else if (haut) ouvrirImmeuble(false);
       })
       .catch(function (e) {
         go.disabled = false; go.textContent = 'Voir le plan';
