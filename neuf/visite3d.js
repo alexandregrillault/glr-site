@@ -343,7 +343,7 @@
     var p = window.GLR_PRIX && window.GLR_PRIX[cle], r = window.GLR_PRIX_R && window.GLR_PRIX_R[cle];
     var h = '<span class="qui">' + l.t + (l.s != null ? ' · ' + String(l.s).replace('.', ',') + ' m²' : '') + '<small>' + [e, l.x].filter(Boolean).join(' · ') + '</small></span><span class="px">' +
       (p || r ? (p ? '<span>' + euros(p) + ' <small>TVA 20 %</small></span>' : '') + (r ? '<span>' + euros(r) + ' <small>TVA 5,5 %*</small></span>' : '') : '<span>Prix sur demande</span>') + '</span>' +
-      (numeros[cle] ? '<span class="num">Lot ' + numeros[cle].replace(/[<>&"]/g, '') + '</span>' : '');
+      (numeros[cle] ? '<span class="num">Lot ' + numeros[cle].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' : '');
     z.innerHTML = h; z.hidden = false;
   }
   function lireNumero(lot, blob) {

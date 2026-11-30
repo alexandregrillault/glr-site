@@ -53,7 +53,7 @@ function verifier(d, fichier) {
   const interdits = ['prix', 'prix_lot', 'lots', 'plan', 'plans', 'plan_url', 'plan_masse', 'commission', 'commission_pct', 'extranet', 'lat', 'lng'];
   const vus = JSON.stringify(d).match(new RegExp('"(' + interdits.join('|') + ')"', 'g'));
   if (vus) throw new Error(fichier + ' : champs interdits sur une page publique ' + [...new Set(vus)].join(', '));
-  const permis = ['id', 'typo', 'pieces', 'surface', 'etage', 'exterieur', 'statut', 'v3d', 'p2d'];
+  const permis = ['id', 'typo', 'pieces', 'surface', 'etage', 'exterieur', 'statut', 'v3d', 'p2d', 'numero'];
   for (const p of d.programmes) {
     if (p.rue != null) throw new Error(fichier + ' : ' + p.slug + ' : « rue » n\'est plus permis (plus de vue de la rue, décision du 30/11/2026)');
     for (const c of [p.position && p.position.latitude, p.position && p.position.longitude]) if (typeof c === 'number' && Math.abs(c * 1e3 - Math.round(c * 1e3)) > 1e-6) throw new Error(fichier + ' : ' + p.slug + ' : coordonnée à plus de 3 décimales');

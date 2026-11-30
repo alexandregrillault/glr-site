@@ -56,7 +56,7 @@ function controlerChamps(d, ville) {
     if (p.visite_3d != null && p.visite_3d !== true) arret(nom + p.slug + ' : visite_3d doit valoir true ou être absent');
     if (p.pm != null && p.pm !== true) arret(nom + p.slug + ' : pm doit valoir true ou être absent'); // pm : « ce programme a un plan de masse du promoteur » (vrai seulement, jamais de lien ; plan_masse est interdit)
     for (const l of p.logements || []) {
-      if (l.numero != null && !/^[A-Za-z0-9-]{1,12}$/.test(String(l.numero))) arret(nom + p.slug + ' : numéro de lot invalide');
+      if (l.numero != null && !/^[^<>"`\u0000-\u001f]{1,30}$/.test(String(l.numero))) arret(nom + p.slug + ' : numéro de lot invalide « ' + l.numero + ' »');
       const en_trop = Object.keys(l).filter(k => !LOGEMENT_PERMIS.includes(k));
       if (en_trop.length) arret(nom + p.slug + ' : champs de logement non permis ' + en_trop.join(', '));
       if (l.p2d != null && l.p2d !== true) arret(nom + p.slug + ' : p2d doit valoir true ou être absent');
