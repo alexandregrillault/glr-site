@@ -341,7 +341,11 @@
       surligner(cle); return;
     }
     if (ev.data.glr3d === 'pret') { // l'immeuble est prêt : on lui dit quels logements ont leur plan 3D aujourd'hui et combien la fiche en compte
-      if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length });
+      if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length });
+      return;
+    }
+    if (ev.data.glr3d === 'ouvrir') { // « Voir le plan du promoteur » dans l'immeuble : le volet du logement s'ouvre sur son plan (avec le formulaire à cet endroit si pas d'accès)
+      if (dHaut && ev.data.onglet === 'plan' && typeof ev.data.lot === 'string' && clesPlan.indexOf(ev.data.lot) > -1) ouvrirLot(ev.data.lot, 'plan');
       return;
     }
     if (ev.data.glr3d === 'immeuble') { abandonnerDedans(); fermer(); ouvrirImmeuble(false); }
