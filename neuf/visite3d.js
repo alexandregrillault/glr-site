@@ -35,7 +35,8 @@
   // hote : élément où poser le formulaire ; lot : logement demandé (pour le titre) ou 'masse'
   function versFormulaire(t, hote, lot) {
     if (!acces || !hote) return;
-    var ti = document.getElementById('acces-titre'); if (ti) ti.textContent = lot === 'masse' ? 'Voir le plan de masse' : titreLogement(lot);
+    var ti = document.getElementById('acces-titre'); if (ti) ti.textContent = lot === 'masse' ? 'Voir le plan de masse' : lot === 'selection' ? 'Parler de ma s\u00e9lection avec un conseiller' : titreLogement(lot);
+    var bt = acces.querySelector('button[type=submit]'); if (bt) bt.textContent = lot === 'selection' ? '\u00catre recontact\u00e9' : 'Voir le plan';
     var e = document.getElementById('f3d-err'); if (e) e.textContent = (t && /expir/.test(t)) ? t : '';
     hote.appendChild(acces); acces.hidden = false; debut = Date.now();
     var r = acces.getBoundingClientRect();
@@ -333,18 +334,39 @@
     return lignes[cle] || null;
   }
   function euros(n) { return Math.round(n).toLocaleString('fr-FR').replace(/ /g, ' ') + ' €'; }
-  function majPastille() {
-    var z = document.getElementById('pastille'); if (!z) return;
-    var cle = survolLot || choisiLot, l = cle && donneesLot(cle);
+  function echap(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var LIB = { ajouter: 'Ajouter à ma sélection', dedans: 'Dans ma sélection' }; // libellés faciles à changer
+  var SELCLE = 'glr3d_sel_' + prog, selection = [];
+  function lireSelection() { try { var a = JSON.parse(localStorage.getItem(SELCLE) || '[]'); selection = (Array.isArray(a) ? a : []).filter(function (k, i, t) { return /^[0-9a-f]{12}$/.test(k) && donneesLot(k) && t.indexOf(k) === i; }); } catch (e) { selection = []; } }
+  function ecrireSelection() { try { localStorage.setItem(SELCLE, JSON.stringify(selection)); } catch (e) {} }
+  function majPastille() { // ligne choisie dans l'immeuble : elle ressort dans la liste
     document.querySelectorAll('tr.choisi').forEach(function (t) { t.classList.remove('choisi'); });
     if (choisiLot) { var tc = document.getElementById('l-' + choisiLot); if (tc) tc.classList.add('choisi'); }
-    if (!l) { z.hidden = true; z.innerHTML = ''; return; }
-    var e = l.e == null ? '' : l.e === 0 ? 'rez-de-chaussée' : l.e + (l.e === 1 ? 'er' : 'e') + ' étage';
-    var p = window.GLR_PRIX && window.GLR_PRIX[cle], r = window.GLR_PRIX_R && window.GLR_PRIX_R[cle];
-    var h = '<span class="qui">' + l.t + (l.s != null ? ' · ' + String(l.s).replace('.', ',') + ' m²' : '') + '<small>' + [e, l.x].filter(Boolean).join(' · ') + '</small></span><span class="px">' +
-      (p || r ? (p ? '<span>' + euros(p) + ' <small>TVA 20 %</small></span>' : '') + (r ? '<span>' + euros(r) + ' <small>TVA 5,5 %*</small></span>' : '') : '<span>Prix sur demande</span>') + '</span>' +
-      (numeros[cle] ? '<span class="num">Lot ' + numeros[cle].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' : '');
-    z.innerHTML = h; z.hidden = false;
+  }
+  function majSelection() {
+    var ul = document.getElementById('sel-liste'); if (!ul) return;
+    document.querySelectorAll('[data-sel]').forEach(function (b) { var d = selection.indexOf(b.getAttribute('data-sel')) > -1; b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.textContent = d ? LIB.dedans : LIB.ajouter; });
+    ul.innerHTML = selection.map(function (cle) {
+      var l = donneesLot(cle); if (!l) return '';
+      var e = l.e == null ? '' : l.e === 0 ? 'rez-de-chaussée' : l.e + (l.e === 1 ? 'er' : 'e') + ' étage';
+      var p = window.GLR_PRIX && window.GLR_PRIX[cle], r = window.GLR_PRIX_R && window.GLR_PRIX_R[cle];
+      return '<li><span class="qui">' + echap(l.t) + (l.s != null ? ' · ' + String(l.s).replace('.', ',') + ' m²' : '') + '<small>' + echap([e, l.x].filter(Boolean).join(' · ')) + '</small></span>' +
+        (numeros[cle] ? '<span class="num">Lot ' + echap(numeros[cle]) + '</span>' : '') + '<button type="button" class="retirer" data-retirer="' + cle + '">Retirer</button><span class="px">' +
+        (p || r ? (p ? '<span>' + euros(p) + ' <small>TVA 20 %</small></span>' : '') + (r ? '<span>' + euros(r) + ' <small>TVA 5,5 %*</small></span>' : '') : '<span>Prix sur demande</span>') + '</span></li>';
+    }).join('');
+    var n = selection.length;
+    document.getElementById('sel-vide').hidden = n > 0; document.getElementById('sel-parler').hidden = n === 0;
+    document.getElementById('sel-n').textContent = n ? '(' + n + ')' : '';
+    var bs = document.getElementById('barre-sel'); if (bs) { bs.hidden = n === 0; document.getElementById('barre-n').textContent = '(' + n + ')'; }
+    if (n === 0) cacherSelectionForm();
+  }
+  function cacherSelectionForm() { var ok = document.getElementById('sel-ok'); if (ok) ok.hidden = true; if (attente && attente.conseiller) { attente = null; cacherAcces(); } }
+  function basculerSelection(cle, voulu) {
+    if (!donneesLot(cle)) return;
+    var i = selection.indexOf(cle), ajout = voulu === undefined ? i < 0 : !!voulu;
+    if (ajout && i < 0) selection.push(cle); else if (!ajout && i > -1) selection.splice(i, 1); else return;
+    var ok = document.getElementById('sel-ok'); if (ok) ok.hidden = true;
+    ecrireSelection(); majSelection(); direImmeuble({ glr3d: 'selection', selection: selection.slice() });
   }
   function lireNumero(lot, blob) {
     try { blob.text().then(function (t) { var m = t.match(/<title>[^<]*?\bLot\s+([A-Za-z0-9-]{1,12})/); if (m) { numeros[lot] = m[1]; majPastille(); envoyerDispo(); } }); } catch (e) {}
@@ -361,9 +383,10 @@
   }
   function envoyerDispo() {
     if (!haut || haut.ouvert !== 'immeuble' || haut.attendPret || !haut.cadre.getAttribute('src')) return;
-    direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length, infos: infosLots() });
+    direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length, infos: infosLots(), selection: selection.slice() });
   }
-  window.addEventListener('glr-prix', envoyerDispo);
+  window.addEventListener('glr-prix', function () { majSelection(); envoyerDispo(); });
+  lireSelection(); majSelection();
   var ligneVisee = null;
   function surligner(cle) {
     if (ligneVisee) { ligneVisee.classList.remove('vise'); ligneVisee = null; }
@@ -394,13 +417,14 @@
     }
     if (ev.data.glr3d === 'pret') {
       if (dHaut) { haut.attendPret = false; if (montrerLot) { var ml = montrerLot; montrerLot = null; setTimeout(function () { direImmeuble(lireJeton() ? { glr3d: 'montrer', lot: ml } : { glr3d: 'montrer', lot: ml, plan: false }); }, 50); } } // l'immeuble est prêt : on lui dit quels logements ont leur plan 3D aujourd'hui et combien la fiche en compte
-      if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length, infos: infosLots() });
+      if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length, infos: infosLots(), selection: selection.slice() });
       return;
     }
     if (ev.data.glr3d === 'ouvrir') { // « Voir le plan du promoteur » dans l'immeuble : le volet du logement s'ouvre sur son plan (avec le formulaire à cet endroit si pas d'accès)
       if (dHaut && ev.data.onglet === 'plan' && typeof ev.data.lot === 'string' && clesPlan.indexOf(ev.data.lot) > -1) ouvrirLot(ev.data.lot, 'plan');
       return;
     }
+    if (ev.data.glr3d === 'selection') { if (dHaut && typeof ev.data.lot === 'string' && typeof ev.data.dans === 'boolean') basculerSelection(ev.data.lot, ev.data.dans); return; }
     if (ev.data.glr3d === 'immeuble') { abandonnerDedans(); fermer(); ouvrirImmeuble(false); }
     else if (ev.data.glr3d === 'lot' && typeof ev.data.lot === 'string' && clesOk.indexOf(ev.data.lot) > -1) {
       choisiLot = ev.data.lot; survolLot = null; majPastille();
@@ -411,6 +435,10 @@
     var t = ev.target.closest ? ev.target : null; if (!t) return;
     var zi = t.closest('.planbox img');
     if (zi && zi.getAttribute('src')) { ev.preventDefault(); try { window.open(zi.getAttribute('src'), '_blank'); } catch (e) {} return; } // un toucher sur le plan l'ouvre en grand (pincer-zoom du navigateur)
+    var bsel = t.closest('[data-sel]'); if (bsel) { basculerSelection(bsel.getAttribute('data-sel')); return; }
+    var bret = t.closest('[data-retirer]'); if (bret) { basculerSelection(bret.getAttribute('data-retirer'), false); return; }
+    if (t.closest('#sel-parler')) { attente = { conseiller: true }; versFormulaire('', document.getElementById('acces-sel'), 'selection'); return; }
+    if (t.closest('#barre-sel')) { var zs = document.getElementById('selection'); if (zs) zs.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var b = t.closest('[data-masse]');
     if (b) { ev.preventDefault(); if (b.getAttribute('data-masse') === 'masse') ouvrirMasse(); else fermerMasse(); return; }
     b = t.closest('[data-voir]');
@@ -440,6 +468,7 @@
     function v(n) { var e = f.elements[n]; return e && e.value ? String(e.value).trim() : ''; } // un champ absent ne fait jamais planter l'envoi
     var d = { action: 'inscrire', prenom: v('prenom'), telephone: v('telephone'), email: v('email'), accord: !!(f.elements.accord && f.elements.accord.checked), p: prog,
       programme: f.getAttribute('data-prog') || '', ville: f.getAttribute('data-ville') || '', societe: '', hp_glr: '', delai_ms: Date.now() - debut };
+    var conseiller = !!(attente && attente.conseiller); if (conseiller && selection.length) d.selection = selection.slice();
     if (!d.prenom) { err.textContent = 'Indiquez votre prénom.'; return; }
     if (d.telephone.replace(/\D/g, '').length < 9) { err.textContent = 'Indiquez un numéro de téléphone valide.'; return; }
     if (!/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(d.email)) { err.textContent = d.email ? 'L’adresse e-mail ne semble pas valide.' : 'Indiquez votre e-mail.'; return; }
@@ -448,13 +477,14 @@
     fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { if (r.status === 429) throw new Error('429'); return r.json().then(function (j) { if (!r.ok || !j || !jetonValide(j.jeton)) throw new Error('x'); return j; }); })
       .then(function (j) {
-        ecrireJeton(j.jeton); go.disabled = false; go.textContent = 'Voir le plan';
+        ecrireJeton(j.jeton); go.disabled = false; go.textContent = conseiller ? '\u00catre recontact\u00e9' : 'Voir le plan';
         document.getElementById('f3d-err').textContent = '';
+        if (conseiller) { attente = null; cacherAcces(true); var ok = document.getElementById('sel-ok'); if (ok) ok.hidden = false; return; }
         var a = attente; attente = null; cacherAcces(true); // le logement ou le plan demandé s'ouvre là où le client a touché ; sinon l'immeuble
         if (a && a.masse) ouvrirMasse(); else if (a && a.dedans) ouvrirDedans(a.lot); else if (a) { ouvrirLot(a.lot, a.mode); if (a.dedansAussi) montrerDansImmeuble(a.lot); } else if (haut) ouvrirImmeuble(false);
       })
       .catch(function (e) {
-        go.disabled = false; go.textContent = 'Voir le plan';
+        go.disabled = false; go.textContent = conseiller ? '\u00catre recontact\u00e9' : 'Voir le plan';
         err.textContent = e.message === '429' ? 'Trop d’envois d’un coup : réessayez dans quelques minutes.' : 'L’envoi n’a pas marché. Réessayez, ou appelez-nous.';
       });
   }
