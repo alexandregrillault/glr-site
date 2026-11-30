@@ -39,10 +39,8 @@ function verifier(d, fichier) {
   if (vus) throw new Error(fichier + ' : champs interdits sur une page publique ' + [...new Set(vus)].join(', '));
   const permis = ['id', 'typo', 'pieces', 'surface', 'etage', 'exterieur', 'statut', 'v3d', 'p2d'];
   for (const p of d.programmes) {
-    if (p.rue != null) {
-      const r = p.rue, ok = r && typeof r === 'object' && !Array.isArray(r) && Object.keys(r).sort().join() === 'latitude,longitude' && [r.latitude, r.longitude].every(n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n * 1e5 - Math.round(n * 1e5)) < 1e-6) && r.latitude >= 48.1 && r.latitude <= 49.3 && r.longitude >= 1.4 && r.longitude <= 3.6;
-      if (!ok) throw new Error(fichier + ' : ' + p.slug + ' : rue doit être {latitude, longitude} en Île-de-France, 5 décimales au plus');
-    }
+    if (p.rue != null) throw new Error(fichier + ' : ' + p.slug + ' : « rue » n\'est plus permis (plus de vue de la rue, décision du 30/11/2026)');
+    for (const c of [p.position && p.position.latitude, p.position && p.position.longitude]) if (typeof c === 'number' && Math.abs(c * 1e3 - Math.round(c * 1e3)) > 1e-6) throw new Error(fichier + ' : ' + p.slug + ' : coordonnée à plus de 3 décimales');
     if (p.pm != null && p.pm !== true) throw new Error(fichier + ' : ' + p.slug + ' : pm doit valoir true ou être absent');
     if (!/^[a-z0-9-]+$/.test(p.slug || '')) throw new Error(fichier + ' : slug de programme invalide ' + p.slug);
     // Clés publiques seulement (substr(md5('glr-neuf:' || id), 1, 12)) : jamais l'identifiant interne de la pige
@@ -278,9 +276,6 @@ tr.vise td{background:var(--teinte)}
 .hero .sur{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
 .hero .chapo{margin:0 0 .9rem}
 .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
-.voir-rue{margin:12px 0 0}
-.voir-rue a{display:inline-block;padding:11px 18px;border:1px solid var(--bleu);border-radius:6px;color:var(--bleu);background:#fff;font-weight:600;text-decoration:none}
-@media(max-width:480px){.voir-rue a{display:block;text-align:center;min-height:44px;box-sizing:border-box;line-height:22px}}
 .bouton-plein{background:var(--bleu);color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none}
 .retour-carte{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--trait);border-radius:6px;padding:10px 14px;background:var(--carte)}
 .reperes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 1.6rem}
@@ -566,7 +561,6 @@ function pageProgramme(d, p) {
       <hr class="filet">
       <p class="chapo">${p.picking ? 'Nous pouvons vous obtenir la grille de ce programme sur demande.' : `${p.promoteur ? 'Un programme ' + esc(p.promoteur) : 'Un programme neuf'}${p.quartier ? ', quartier ' + esc(p.quartier) : ''}${p.livraison ? (dejaLivre(p) ? ', déjà livré' : ', livré au ' + esc(p.livraison)) : ''}.`}</p>
       <div class="puces">${(p.typologies || []).map(t => `<span class="puce">${esc(t)}</span>`).join('')}${(p.dispositifs || []).filter(x => !/LLI|LMNP/i.test(x)).map(t => `<span class="puce laiton">${esc(t)}</span>`).join('')}${p.picking ? '<span class="puce laiton" title="Programme proposé sans mandat de commercialisation">Picking</span>' : ''}</div>
-      ${p.rue ? `<p class="voir-rue"><a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=${p.rue.latitude},${p.rue.longitude}" target="_blank" rel="noopener noreferrer">Voir la rue</a></p>` : ''}
     </div>
     <div class="hero-actions">${p.visite_3d ? '<button type="button" class="bouton-plein" data-3d="immeuble">Voir en 3D</button>' : ''}<a class="bouton-plein" href="#compte">Recevoir les plans</a><a class="retour-carte" href="/neuf/?ville=${esc(d.slug)}&amp;vue=ville#carte">Retour à la carte de ${esc(d.ville)}</a></div>
   </header>
