@@ -123,7 +123,7 @@
       .then(function (b) {
         if (!b || haut.ouvert !== 'immeuble') return;
         haut.libere(); haut.lienBlob = URL.createObjectURL(new Blob([b], { type: 'text/html;charset=utf-8' }));
-        haut.cadre.src = haut.lienBlob; haut.z.classList.add('charge'); haut.message('');
+        haut.attendPret = true; haut.cadre.src = haut.lienBlob; haut.z.classList.add('charge'); haut.message('');
       })
       .catch(function () { if (haut.ouvert === 'immeuble') { haut.ouvert = null; secours(); } });
   }
@@ -227,6 +227,14 @@
   // Plan 3D posé DANS l'immeuble (message {glr3d:'lot', lot, dedans:true}) : même formulaire, même téléchargement, mais pas de volet ;
   // le texte du fichier est renvoyé au cadre de l'immeuble ({glr3d:'plan3d', lot, html}), ou html:null si le client abandonne ou si ça échoue.
   var dedansLot = null; // le logement dont l'immeuble attend la réponse
+  // « Voir » dans la liste : l'immeuble du haut montre aussi ce logement (étage ouvert, logement repéré). La page ne défile pas : le client reste sur sa ligne.
+  // Si l'immeuble n'est pas encore chargé, la demande attend son message « pret ».
+  var montrerLot = null;
+  function montrerDansImmeuble(lot) {
+    if (!haut) return;
+    if (haut.ouvert === 'immeuble' && haut.cadre.getAttribute('src') && haut.cadre.contentWindow && !haut.attendPret) direImmeuble({ glr3d: 'montrer', lot: lot });
+    else montrerLot = lot;
+  }
   function direImmeuble(msg) { try { if (haut && haut.cadre && haut.cadre.contentWindow && haut.cadre.getAttribute('src')) haut.cadre.contentWindow.postMessage(msg, location.origin); } catch (e) {} }
   function repondreImmeuble(lot, html) {
     if (dedansLot === lot) dedansLot = null;
@@ -341,7 +349,8 @@
       var cle = ev.data.lot; if (cle !== null && !(typeof cle === 'string' && clesOk.indexOf(cle) > -1)) return;
       surligner(cle); return;
     }
-    if (ev.data.glr3d === 'pret') { // l'immeuble est prêt : on lui dit quels logements ont leur plan 3D aujourd'hui et combien la fiche en compte
+    if (ev.data.glr3d === 'pret') {
+      if (dHaut) { haut.attendPret = false; if (montrerLot) { var ml = montrerLot; montrerLot = null; setTimeout(function () { direImmeuble({ glr3d: 'montrer', lot: ml }); }, 50); } } // l'immeuble est prêt : on lui dit quels logements ont leur plan 3D aujourd'hui et combien la fiche en compte
       if (dHaut) direImmeuble({ glr3d: 'dispo', lots: clesOk.slice(), plans: clesPlan.slice(), total: document.querySelectorAll('table.lots tr[id^="l-"]').length });
       return;
     }
@@ -361,7 +370,7 @@
     var b = t.closest('[data-masse]');
     if (b) { ev.preventDefault(); if (b.getAttribute('data-masse') === 'masse') ouvrirMasse(); else fermerMasse(); return; }
     b = t.closest('[data-voir]');
-    if (b) { ev.preventDefault(); ouvrirLot(b.getAttribute('data-voir'), bas && bas.ouvert && bas.ouvert.indexOf('plan:') === 0 ? 'plan' : 'visite'); return; } // un volet est déjà ouvert : on reste sur le même onglet
+    if (b) { ev.preventDefault(); montrerDansImmeuble(b.getAttribute('data-voir')); ouvrirLot(b.getAttribute('data-voir'), bas && bas.ouvert && bas.ouvert.indexOf('plan:') === 0 ? 'plan' : 'visite'); return; } // un volet est déjà ouvert : on reste sur le même onglet
     b = t.closest('[data-3d]');
     if (b) { ev.preventDefault(); var l3 = b.getAttribute('data-3d'); if (l3 === 'immeuble') ouvrirImmeuble(false); else ouvrirLot(l3, 'visite'); return; }
     b = t.closest('[data-plan]');
