@@ -109,6 +109,7 @@ function lire(f) { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return
   const aEcrire = [];
   for (const v of villes) {
     const d = v.json;
+    if (Array.isArray(d.programmes)) d.programmes = d.programmes.filter(p => !p.picking); // décision d'Alex du 30/11/2026 : plus de programmes « picking » (sans mandat) sur le site
     for (const p of d.programmes || []) delete p.rue; // décision d'Alex du 30/11/2026 : plus de vue de la rue, le point précis n'est jamais écrit
     if (!/^[a-z0-9-]+$/.test(v.slug || '')) arret('slug invalide ' + v.slug);
     if (d.slug !== v.slug) arret(v.slug + ' : le JSON porte un autre slug (' + d.slug + ')');

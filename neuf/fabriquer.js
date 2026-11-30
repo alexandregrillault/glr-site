@@ -772,6 +772,7 @@ const villes = fs.readdirSync(dossier).filter(f => f.endsWith('.json') && VILLES
     if (p.picking || !(p.logements || []).length) continue;
     p.nb_lots_libres = p.logements.length;
   }
+  d.programmes = d.programmes.filter(p => !p.picking); // plus de programmes « picking » sur le site (décision d'Alex du 30/11/2026)
   d.chiffres.nb_lots_libres = d.programmes.reduce((n, p) => n + (p.picking ? 0 : (p.logements || []).length || 0), 0) || d.chiffres.nb_lots_libres;
   return d;
 }).filter(d => {
