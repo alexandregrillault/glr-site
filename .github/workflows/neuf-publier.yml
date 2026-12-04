@@ -28,10 +28,13 @@ jobs:
       - name: Générer
         run: node neuf/publier.js
       # Dernier garde-fou : rien en dehors de neuf/ ne doit avoir changé.
+      # --no-renames : sans cela, une page qui disparaît et une autre qui apparaît sont présentées par git comme un
+      # renommage (« R  neuf/a/index.html -> neuf/b/index.html ») et le contrôle s'arrêtait à tort (échecs des 02/12 et 04/12/2026).
+      # Chaque chemin est ainsi jugé seul : un vrai fichier hors de neuf/ arrête toujours.
       - name: Contrôler ce qui change
         run: |
           git add -A neuf
-          if git status --porcelain | grep -v '^[AMD]  neuf/' | grep -q .; then
+          if git status --porcelain --no-renames | grep -v -E '^[AMD]  neuf/' | grep -q .; then
             echo "Des fichiers hors de neuf/ ont changé, arrêt."; git status --short; exit 1
           fi
           if git diff --cached --quiet; then echo "Rien n'a changé."; fi
