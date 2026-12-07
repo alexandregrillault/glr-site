@@ -127,6 +127,10 @@ function lire(f) { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return
       continue;
     }
     { const m = releveManquant(d, v.ville || v.slug); if (m) { console.log('Ville laissée de côté, relevé de cartes manquant : ' + (v.ville || v.slug) + ' (' + m + ')'); continue; } }
+    // Une ville qui n'a plus aucun programme arrive sans code postal (la base le tire des programmes) : on garde celui d'hier,
+    // sinon on la laisse de côté. Sans cela, fabriquer.js s'arrête pour TOUTES les villes (07/12/2026, Bailly).
+    if (d.cp == null && avant) d.cp = JSON.parse(avant).cp;
+    if (d.cp == null) { console.log('Ville laissée de côté, code postal manquant (plus aucun programme ?) : ' + (v.ville || v.slug)); continue; }
     // Le fichier de données est public (servi tel quel) : aucun nom de promoteur ni de commercialisateur n'y figure (décision d'Alex du 25/11/2026).
     // On garde le nombre de vrais promoteurs, compté avant d'effacer.
     { const COMM = /^(iselection|accueil immobilier|valority|wemo)\b|agr[ée]gateur/i;
