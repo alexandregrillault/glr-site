@@ -392,7 +392,8 @@ footer a{color:var(--discret)}
   </header>
   <section class="atouts" aria-label="Les avantages du programme"><div class="atout"><h3>Transports</h3><p class="transport"><span class="ligne rer" style="background:#E2231A;color:#fff" role="img" aria-label="RER A">A</span><span><b>Le Parc de Saint-Maur</b><small>RER A</small></span><em>11 min à pied</em></p></div><div class="atout"><h3>Livraison</h3><p class="gros">Déjà livré</p></div><div class="atout"><h3>Les logements</h3><ul class="liste-atouts"><li><b>3 logements disponibles</b><small>T4 au T5+ · 86 à 93 m²</small></li><li><b>Tous avec extérieur</b></li></ul></div></section>
   <section class="immeuble" id="immeuble">
-   
+   <div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">Maquette</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
+   <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de Les 2 Élégantes - Uli" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>
    
       <div class="vue">
     
@@ -409,37 +410,55 @@ footer a{color:var(--discret)}
     <div class="fiche-lot" id="bulle" aria-live="polite">Choisissez un étage à gauche, touchez un logement, ou passez sur une ligne de la liste.</div>
     <p class="note">Plan et maquette dessinés automatiquement à partir des logements disponibles : la forme réelle du bâtiment et la place exacte des logements sur l’étage peuvent différer.</p>
    </div>
-   
+   </div>
    <div class="listes">
-    
+    <section class="selection" id="selection" aria-label="Ma sélection" aria-live="polite">
+      <h2>Ma sélection <span id="sel-n"></span></h2>
+      <p class="sel-vide" id="sel-vide">Choisissez les logements qui vous intéressent : ils s’ajoutent ici, et nous en parlons ensemble.</p>
+      <ul class="sel-liste" id="sel-liste"></ul>
+      <button type="button" class="sel-parler" id="sel-parler" hidden>En parler avec un conseiller</button>
+      <div class="acces-hote" id="acces-sel"></div>
+      <p class="sel-ok" id="sel-ok" hidden>Merci. Un conseiller GLR vous rappelle pour parler de ces logements.</p>
+    </section>
     <h2 class="titre-listes">Les logements disponibles</h2>
     <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T4">T4</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
     <section class="typo"><h3>T4 · 1 logement</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-9e48daf7efcf"><td>93,19 m²</td><td>3e</td><td>Terrasse</td><td class="prix-lot" data-lot="9e48daf7efcf" data-s="93.19">…</td><td class="plan"><div class="actions-lot"></div></td></tr>
+  <tr id="l-9e48daf7efcf"><td>93,19 m²</td><td>3e</td><td>Terrasse</td><td class="prix-lot" data-lot="9e48daf7efcf" data-s="93.19">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-visite" data-voir="9e48daf7efcf">Voir</button><button type="button" class="lien-selection" data-sel="9e48daf7efcf" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   </tbody></table></section>
     <section class="typo"><h3>T5+ · 2 logements</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  <tr id="l-1ed4d0df3609"><td>86,19 m²</td><td>3e</td><td>Terrasse</td><td class="prix-lot" data-lot="1ed4d0df3609" data-s="86.19">…</td><td class="plan"><div class="actions-lot"></div></td></tr>
-  <tr id="l-8b2fd3a137bb"><td>92,96 m²</td><td>3e</td><td>Terrasse</td><td class="prix-lot" data-lot="8b2fd3a137bb" data-s="92.96">…</td><td class="plan"><div class="actions-lot"></div></td></tr>
+  <tr id="l-1ed4d0df3609"><td>86,19 m²</td><td>3e</td><td>Terrasse</td><td class="prix-lot" data-lot="1ed4d0df3609" data-s="86.19">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-visite" data-voir="1ed4d0df3609">Voir</button><button type="button" class="lien-selection" data-sel="1ed4d0df3609" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
+  <tr id="l-8b2fd3a137bb"><td>92,96 m²</td><td>3e</td><td>Terrasse</td><td class="prix-lot" data-lot="8b2fd3a137bb" data-s="92.96">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-visite" data-voir="8b2fd3a137bb">Voir</button><button type="button" class="lien-selection" data-sel="8b2fd3a137bb" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   </tbody></table></section>
    </div>
   </section>
   
-
-  <section class="appel" id="compte">
-    <h2>Voir les plans de ces logements</h2>
-    <p>Les plans de chaque logement sont réservés à votre espace client. Il se crée en une minute ; en attendant, appelez-nous et nous vous les envoyons.</p>
-    <div class="boutons"><a class="plein" href="tel:+33614550273">Appeler le 06 14 55 02 73</a><a class="creux" href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Les%202%20%C3%89l%C3%A9gantes%20-%20Uli%20%C3%A0%20Saint-Maur-des-Foss%C3%A9s">Écrire un e-mail</a></div>
+<div class="barre-sel" id="barre-sel" hidden><button type="button">Ma sélection <b id="barre-n"></b></button></div>
+<section class="contact-bas" id="compte" data-p="7f46ce2cdcc4" data-lots="" data-plans="9e48daf7efcf,1ed4d0df3609,8b2fd3a137bb">
+    <p>Une question sur ce programme ? <a href="tel:+33614550273">Appeler le 06 14 55 02 73</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Les%202%20%C3%89l%C3%A9gantes%20-%20Uli%20%C3%A0%20Saint-Maur-des-Foss%C3%A9s">Écrire</a></p>
+    <div class="acces" id="acces" hidden>
+      <h3 id="acces-titre">Voir le plan</h3>
+      <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <form id="f3d" class="form3d" novalidate data-prog="Les 2 Élégantes - Uli" data-ville="Saint-Maur-des-Fossés">
+        <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+        <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <p class="erreur3d" id="f3d-err" role="alert"></p>
+        <button type="submit" class="plein">Voir le plan</button>
+      </form>
+      <p class="acces-contact">Vous préférez nous parler ? <a href="tel:+33614550273">Appeler</a> · <a href="mailto:agl@glrimmobilier.com?subject=Plans%20de%20Les%202%20%C3%89l%C3%A9gantes%20-%20Uli%20%C3%A0%20Saint-Maur-des-Foss%C3%A9s">Écrire</a></p>
+    </div>
   </section>
   <p class="note" id="mention-tva" hidden>* TVA 5,5 % : prix réservé aux acheteurs éligibles, sous conditions de ressources.</p>
-  <p class="note">Disponibilités et prix relevés le 9 décembre 2026 ; ils changent chaque semaine et sont confirmés par votre conseiller.</p>
+  <p class="note">Disponibilités et prix relevés le 11 décembre 2026 ; ils changent chaque semaine et sont confirmés par votre conseiller.</p>
 </main>
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"9e48daf7efcf","t":"T4","s":93.19,"e":3,"x":"Terrasse","n":"A09"},{"i":"1ed4d0df3609","t":"T5+","s":86.19,"e":3,"x":"Terrasse","n":"A10"},{"i":"8b2fd3a137bb","t":"T5+","s":92.96,"e":3,"x":"Terrasse","n":"B09"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script src="/neuf/programme.js?v=c1fd63b2d5" defer></script>
-
+<script src="/neuf/visite3d.js?v=c1fd63b2d5" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;
