@@ -264,17 +264,23 @@
   }
   // Plan du promoteur : la fonction répond soit par le fichier lui-même (image ou PDF), soit par du JSON {url, expire, pages}
   // avec un lien signé vers une image (&page=n pour les plans de plusieurs pages) : les deux sont acceptés.
-  function chargerPlan(v, lot, n, jeton, doc) {
+  function chargerPlan(v, lot, n, jeton, doc, silencieux) {
     var masseOn = doc === 'masse';
     var relance = function () { if (masseOn) ouvrirMasse(n > 1 ? n : 0); else ouvrirLot(lot, 'plan', n > 1 ? n : 0); };
     var cle = masseOn ? 'masse' : 'plan:' + lot, req = ++v.req;
     v.libere(); v.ouvert = cle; v.lot = lot; v.page = n; if (n === 1) v.nb = 1; v.onglet(lot, 'plan'); v.majPager();
     v.message(masseOn ? 'Chargement du plan de masse\u2026' : 'Chargement du plan\u2026');
     var actuel = function () { return v.ouvert === cle && req === v.req; };
-    aller(FN + '?p=' + encodeURIComponent(prog) + (masseOn ? '' : '&l=' + encodeURIComponent(lot)) + '&t=' + encodeURIComponent(jeton) + '&doc=' + (masseOn ? 'masse' : 'plan') + (n > 1 ? '&page=' + n : ''))
+    aller(FN + '?p=' + encodeURIComponent(prog) + (masseOn ? '' : '&l=' + encodeURIComponent(lot)) + (jeton ? '&t=' + encodeURIComponent(jeton) : '') + '&doc=' + (masseOn ? 'masse' : 'plan') + (n > 1 ? '&page=' + n : ''))
       .then(function (r) {
         if (!actuel()) return null;
+        if (r.status === 401 && masseOn && !jeton) { // plan de masse demandé sans accès : la fonction l'exige encore (visible par tous voulu par Alex le 18/12/2026) -> formulaire, ou rien en silence à l'ouverture de la page
+          v.ouvert = null; v.message('');
+          if (silencieux) { fermerMasse(); return null; }
+          attente = { masse: true }; versFormulaire('', document.getElementById('acces-masse'), 'masse'); return null;
+        }
         if (r.status === 401) { expire(v, lot, 'plan'); return null; }
+        if (r.status === 404 && silencieux) { fermerMasse(); return null; }
         if (r.status === 404) { v.ouvert = null; v.message(masseOn ? 'Ce plan de masse n\u2019est pas encore disponible. Appelez-nous, nous vous l\u2019envoyons.' : 'Ce plan n\u2019est pas disponible. Appelez-nous, nous vous l\u2019envoyons.'); return null; }
         if (r.status === 503) { v.ouvert = null; v.message('Le serveur est occupé.', relance); return null; }
         if (r.status === 429) { v.ouvert = null; v.message('Trop de demandes d\u2019un coup.', relance); return null; }
@@ -304,14 +310,14 @@
   // ---- Plan de masse du promoteur (image convertie, après le formulaire) : onglet « Plan de masse » à côté de l'immeuble / de la maquette ----
   var zm = document.querySelector('.vue-masse .immeuble3d'), masse = zm ? vue(zm) : null, bloc = document.getElementById('immeuble');
   function majOngletsMasse(actif) { document.querySelectorAll('[data-masse]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-masse') === actif ? 'true' : 'false'); }); }
-  function ouvrirMasse(page) {
+  function ouvrirMasse(page, auto) {
     if (!masse || !bloc) return;
     var jeton = lireJeton();
     bloc.classList.add('masse-on'); majOngletsMasse('masse');
-    if (!jeton) { attente = { masse: true }; versFormulaire('', document.getElementById('acces-masse'), 'masse'); return; }
     cacherAcces(true);
-    chargerPlan(masse, 'masse', page || 1, jeton, 'masse');
+    chargerPlan(masse, 'masse', page || 1, jeton, 'masse', !!auto); // sans jeton : on essaie quand même (le plan de masse doit être visible par tous)
   }
+  if (masse) setTimeout(function () { if (!masse.ouvert) ouvrirMasse(0, true); }, 0); // le plan de masse s'affiche à l'ouverture de la fiche quand la fonction le sert sans accès
   function fermerMasse() { if (!masse) return; masse.libere(); masse.ouvert = null; masse.req++; masse.message(''); if (bloc) bloc.classList.remove('masse-on'); majOngletsMasse('vue'); }
   // L'immeuble (1,4 Mo) n'est chargé que lorsqu'il arrive à l'écran, ou au toucher du bouton : jamais à l'ouverture de la page.
   if (haut && 'IntersectionObserver' in window) {
