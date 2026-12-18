@@ -17,6 +17,9 @@ const AFFICHER = { prixAPartirDe: false, prixM2: false };
 const VERSION_JS = require('crypto').createHash('sha1').update(['carte.js', 'immeuble3d.js', 'maquette.js', 'programme.js', 'visite3d.js'].map(n => fs.readFileSync(path.join(__dirname, n), 'utf8')).join('\n')).digest('hex').slice(0, 10);
 const PRIX_URL = 'https://hydqfbxdtpmbuooexekp.supabase.co/functions/v1/neuf-prix';
 // Adresse de base des perspectives des programmes (<base>/<clé>.webp, 960 × 640) pour la liste de l'accueil. Vide = pas d'image (endroit à décider avec Alex).
+// Immeuble 3D et maquette automatique en haut de fiche : en SOMMEIL depuis le 18/12/2026 (Alex : « je veux pas que ça soit mis en ligne du tout »).
+// true = comportement du 27/11 (immeuble de Plans 3D ou maquette, liste d'étages, scripts programme.js / three) ; false = aucune maquette, aucun immeuble, aucun de ces scripts.
+const IMMEUBLE_3D = false;
 const IMAGES_BASE = 'https://hydqfbxdtpmbuooexekp.supabase.co/storage/v1/object/public/perspectives/';
 // Programmes qui ont une perspective dans l'espace public : clés publiques seulement, écrites par la session Pige et robots (neuf/donnees/perspectives.json,
 // tableau de clés). Fichier absent ou vide = aucune photo : les pages restent telles qu'avant. Pas de photo = pas d'image inventée (Alex, 18/12/2026).
@@ -651,6 +654,7 @@ function pageProgramme(d, p) {
   const avantages = cartes.length ? `<section class="atouts" aria-label="Les avantages du programme">${cartes.join('')}</section>` : '';
   return `${tete({ titre, description, url, test: d.test })}\n<main class="page-prog">
   <p class="fil"><a href="/">Accueil</a> › <a href="/neuf/">Immobilier neuf</a> › <a href="../">${esc(d.ville)}</a> › ${esc(p.nom)}</p>
+  <div class="lien-retour"><style>.lien-retour{margin:0 0 .8rem}.lien-retour a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--trait);border-radius:6px;color:var(--bleu);font-weight:600;text-decoration:none;background:var(--carte)}</style><a href="../">← Retour à la carte de ${esc(d.ville)}</a></div>
   <header class="hero">
     <div>
       <p class="sur">Programme neuf · ${esc(d.ville)} (${esc(d.cp)})</p>
@@ -659,10 +663,12 @@ function pageProgramme(d, p) {
       <p class="chapo">${p.picking ? 'Nous pouvons vous obtenir la grille de ce programme sur demande.' : `${p.promoteur ? 'Un programme ' + esc(p.promoteur) : 'Un programme neuf'}${p.quartier ? ', quartier ' + esc(p.quartier) : ''}${p.livraison ? (dejaLivre(p) ? ', déjà livré' : ', livré au ' + esc(p.livraison)) : ''}.`}</p>
     </div>
   </header>
+  ${!IMMEUBLE_3D && p.image ? `<figure class="perspective perspective-tete"><style>.perspective-tete{margin:0 0 1.2rem;max-width:860px}.perspective-tete img{aspect-ratio:3/2;object-fit:cover;max-height:520px}</style><img src="${esc(p.image)}" alt="Perspective de ${esc(p.nom)}" width="960" height="640" onerror="this.parentNode.remove()"><figcaption>Perspective du promoteur, non contractuelle.</figcaption></figure>` : ''}
   ${avantages}
-  ${typos.length ? `<section class="immeuble" id="immeuble">
-   ${p.pm === true ? `<div class="colonne-imm"><div class="onglets3d onglets-masse"><button type="button" data-masse="vue" aria-pressed="true">${p.visite_3d ? 'Immeuble 3D' : 'Maquette'}</button><button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
+  ${typos.length ? `<section class="immeuble" id="immeuble">${!IMMEUBLE_3D && p.pm !== true ? '<style>@media(min-width:960px){.immeuble{display:block}}</style>' : ''}
+   ${p.pm === true ? `<div class="colonne-imm"><div class="onglets3d onglets-masse">${IMMEUBLE_3D ? `<button type="button" data-masse="vue" aria-pressed="true">${p.visite_3d ? 'Immeuble 3D' : 'Maquette'}</button>` : ''}<button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
    <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de ${esc(p.nom)}" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>` : ''}
+   ${IMMEUBLE_3D ? `
    ${p.visite_3d ? `<div class="vue vue3d">
     ${zoneDocs()}
    </div>` : ''}
@@ -695,6 +701,7 @@ function pageProgramme(d, p) {
     <div class="fiche-lot" id="bulle" aria-live="polite">Choisissez un étage à gauche, touchez un logement, ou passez sur une ligne de la liste.</div>
     <p class="note">Plan et maquette dessinés automatiquement à partir des logements disponibles : la forme réelle du bâtiment et la place exacte des logements sur l’étage peuvent différer.</p>
    </div>`}
+` : ''}
    ${p.pm === true ? '</div>' : ''}
    <div class="listes">
     ${acces ? `<section class="selection" id="selection" aria-label="Ma sélection" aria-live="polite">
@@ -710,7 +717,7 @@ function pageProgramme(d, p) {
     ${typos.map(tableau).join('\n    ')}
    </div>
   </section>
-  ${p.image ? `<figure class="perspective"><img src="${esc(p.image)}" alt="Perspective de ${esc(p.nom)}" loading="lazy"><figcaption>Perspective du promoteur, non contractuelle.</figcaption></figure>` : ''}` : `<h2>Les logements</h2><p>La grille de ce programme est envoyée sur demande.</p>`}
+  ${IMMEUBLE_3D && p.image ? `<figure class="perspective"><img src="${esc(p.image)}" alt="Perspective de ${esc(p.nom)}" loading="lazy"><figcaption>Perspective du promoteur, non contractuelle.</figcaption></figure>` : ''}` : `<h2>Les logements</h2><p>La grille de ce programme est envoyée sur demande.</p>`}
 ${acces ? '<div class="barre-sel" id="barre-sel" hidden><button type="button">Ma sélection <b id="barre-n"></b></button></div>' : ''}
 ${acces ? `<section class="contact-bas" id="compte" data-p="${esc(p.pige_id || '')}" data-lots="${esc((p.logements || []).filter(l => l.v3d && l.id).map(l => l.id).join(','))}" data-plans="${esc(idsPlan)}">
     <p>Une question sur ce programme ? <a href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a> · <a href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans de ' + p.nom + ' à ' + d.ville)}">Écrire</a></p>
@@ -740,8 +747,8 @@ ${acces ? `<section class="contact-bas" id="compte" data-p="${esc(p.pige_id || '
 </main>
 ${pied}
 ${typos.length ? `${`<script type="application/json" id="logements-data">${JSON.stringify((p.logements || []).map(l => ({ i: l.id == null ? '' : String(l.id), t: l.typo, s: l.surface, e: l.etage == null ? null : l.etage, x: l.exterieur || '', n: l.numero ? String(l.numero) : '' }))).replace(/</g, '\\u003c')}</script>`}
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-${p.visite_3d ? '' : '<script src="/neuf/programme.js?v=' + VERSION_JS + '" defer></script>'}
+${IMMEUBLE_3D ? `<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+${p.visite_3d ? '' : '<script src="/neuf/programme.js?v=' + VERSION_JS + '" defer></script>'}` : (acces ? '' : `<script>(function(){var bs=document.querySelectorAll('.immeuble .filtres button');bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t')||'';bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});document.querySelectorAll('section.typo').forEach(function(sec){sec.style.display=!t||sec.querySelector('h3').textContent.indexOf(t+' ')===0?'':'none'})})})})();</script>`)}
 ${acces ? '<script src="/neuf/visite3d.js?v=' + VERSION_JS + '" defer></script>' : ''}
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+'\u00a0€'};
