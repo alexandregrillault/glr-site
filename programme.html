@@ -477,35 +477,9 @@ const BOOKING_LINK  = "https://calendar.app.google/VFPp8KiMXyifDXPv7";
 const RDV_PAGE = "https://www.glrimmobilier.com/rdv/";
 
 /* ============================================================
-   2) PROGRAMME DE SECOURS — utilisé seulement si Supabase ne répond pas.
-      L'URL ?prog=<slug> affiche le programme de la table « programmes ».
+   2) Plus de programme d'exemple (18/12/2026) : un programme inconnu affiche un message simple, jamais un faux programme ni un prix.
    ============================================================ */
-const PROGRAMMES = {
-  "villa-aurea": {
-    nom:"Villa Auréa",
-    ville:"Élancourt",
-    dept:"Yvelines (78)",
-    eyebrow:"Vente en avant-première",
-    livraison:"1ᵉʳ trim. 2029",
-    prixMin:"234 000",
-    pitch:"Des appartements neufs du 2 au 5 pièces — terrasses, balcons et jardins privatifs — au cœur d'un quartier préservé, à quelques minutes des transports et de Versailles.",
-    image:"https://media-js.nexity.fr/MDIA_01_000042550_ae8f3f2c-f4a4-4dd5-93af-e689be50f8182_1920x1080.webp",
-    dispositifs:["PTZ","Jeanbrun","LMNP","LLI"],
-    typologies:[
-      {type:"2 pièces",        surface:"dès 45 m²",  prix:"234 000"},
-      {type:"3 pièces",        surface:"dès 65 m²",  prix:"299 000"},
-      {type:"4 pièces",        surface:"dès 68 m²",  prix:"312 000"},
-      {type:"5 pièces duplex", surface:"dès 100 m²", prix:"421 000"}
-    ],
-    atouts:[
-      {titre:"Espaces extérieurs généreux", texte:"Terrasse, balcon ou jardin privatif pour chaque logement."},
-      {titre:"Tout à proximité",            texte:"Commerces, écoles et transports à quelques minutes à pied."},
-      {titre:"Connecté à Paris",            texte:"10 min en bus jusqu'à la gare (Transilien U & N), proche Versailles et Saint-Quentin."},
-      {titre:"Pensé pour durer",            texte:"Architecture moderne, parkings sécurisés en sous-sol et local vélos."}
-    ],
-    quartier:"Au cœur du quartier de la Sente des Réaux, un cadre préservé près de l'Étang de la Boissière : espaces verts, aménagements paysagers et services à portée de main."
-  }
-};
+const PROGRAMMES = {};
 
 /* ============================================================
    3) RENDU — rien à modifier en dessous
@@ -875,12 +849,13 @@ function renderEmplacement(pub){
 (async function(){
   const slug = new URLSearchParams(location.search).get('prog');
   let [p, pub] = await Promise.all([fetchProgramme(slug), fetchPublic(slug)]);
-  if(!p){
-    const keys = Object.keys(PROGRAMMES);
-    p = PROGRAMMES[slug] || PROGRAMMES[keys[0]];
-    pub = null;
+  if(!p) p = PROGRAMMES[slug];
+  if(!p){ // programme inconnu (lien ancien, faute de frappe) : message simple, aucun contenu d'exemple, aucun prix
+    document.title = 'Programme indisponible · GLR Immobilier';
+    const rdv = RDV_PAGE + '?v=theophile';
+    document.body.innerHTML = '<main style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;text-align:center"><div style="max-width:520px"><p style="font-family:var(--serif);font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0 0 14px">Ce programme n\u2019est plus disponible.</p><p style="color:var(--muted,#616B75);margin:0 0 26px">Nous avons d\u2019autres programmes neufs en \u00cele-de-France. Parcourez-les, ou prenez rendez-vous : un conseiller vous aide.</p><p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0"><a href="/neuf/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;background:#005875;color:#fff;font-weight:600;text-decoration:none">Voir les programmes neufs</a><a href="' + rdv + '" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;border:1px solid #005875;color:#005875;font-weight:600;text-decoration:none">Prendre rendez-vous avec un conseiller</a></p></div></main>';
+    return;
   }
-  if(!p) return;
   p.slug = slug;
   // Le texte « quartier » sert à la fois de nom de quartier (court) et de description (long)
   if(p.quartier && p.quartier.length > 60){ p.quartierTexte = p.quartier; p.quartier = ''; }
