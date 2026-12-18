@@ -204,8 +204,17 @@ button.repere:hover{scale:1.25;transition:scale .15s}
 .leaflet-popup-content{font-family:var(--body);font-size:.9rem;line-height:1.45}
 .leaflet-popup-content b{font-family:var(--display);font-weight:500;font-size:1.05rem}
 .leaflet-popup-content a.voir{display:inline-block;margin-top:6px;font-weight:600}
-.typo{margin:0 0 1.4rem}
-.typo h3{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:0 0 .5rem}
+.typo{margin:0 0 12px;border:1px solid var(--trait);border-radius:10px;background:var(--carte);overflow:hidden}
+.typo-tete{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 16px}
+.typo h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.15;margin:0}
+.typo-infos{grid-column:1;margin:0;color:var(--discret);font-size:.95rem}
+.typo-infos b{color:var(--texte);font-weight:600}
+.typo-voir{grid-row:1/3;grid-column:2;font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer}
+.typo-voir[aria-expanded=true]{background:var(--bleu);color:#fff}
+.typo-corps{border-top:1px solid var(--trait);overflow-x:auto}
+.typo-corps[hidden]{display:none}
+.typo-corps table.lots{border:0;border-radius:0}
+@media(max-width:560px){.typo-tete{grid-template-columns:1fr;gap:6px}.typo-voir{grid-row:auto;grid-column:1;width:100%}}
 table.lots{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow:hidden;font-size:.92rem}
 table.lots th{text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--laiton-texte);padding:9px 10px;border-bottom:1px solid var(--trait)}
 table.lots td{padding:9px 10px;border-bottom:1px solid var(--trait)}
@@ -451,7 +460,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"levallois-perret","villes":[{"v":"Levallois-Perret","s":"levallois-perret","cp":"92300","i":"92044","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3038,48.8942],[2.3033,48.8939],[2.3018,48.8932],[2.3006,48.8926],[2.2986,48.8917],[2.2981,48.8914],[2.2973,48.8911],[2.2955,48.8901],[2.295,48.8899],[2.294,48.8897],[2.2929,48.8896],[2.2916,48.8895],[2.2911,48.8893],[2.2905,48.889],[2.2856,48.8866],[2.2845,48.8856],[2.2836,48.8864],[2.2832,48.8869],[2.2816,48.8883],[2.2788,48.8909],[2.2777,48.8921],[2.2777,48.8921],[2.2771,48.8927],[2.2768,48.8929],[2.2738,48.8958],[2.2732,48.8963],[2.2726,48.8969],[2.2716,48.8978],[2.2713,48.8982],[2.2711,48.8984],[2.2723,48.8989],[2.2737,48.8993],[2.2745,48.8996],[2.2755,48.8999],[2.2794,48.9008],[2.2826,48.9016],[2.2834,48.9019],[2.2843,48.9023],[2.2854,48.9028],[2.2862,48.9031],[2.2874,48.9036],[2.2929,48.9005],[2.2939,48.8999],[2.2953,48.8991],[2.2982,48.8975],[2.2993,48.8968],[2.301,48.8958],[2.3038,48.8942]]]}},"r":"4 programmes · 44 logements disponibles","p":[{"n":"Le Dôme Marjolin Ms","s":"le-dome-marjolin-ms","k":false,"a":48.897,"o":2.291,"z":false,"u":"levallois-perret/le-dome-marjolin-ms/","l":"Livré","d":"1 logement disponible"},{"n":"28 Vergniaud","s":"28-vergniaud","k":false,"a":48.889,"o":2.283,"z":false,"u":"levallois-perret/28-vergniaud/","l":"2e trimestre 2028","d":"7 logements disponibles"},{"n":"Signature Levallois","s":"signature-levallois","k":false,"a":48.891,"o":2.284,"z":false,"u":"levallois-perret/signature-levallois/","l":"4e trimestre 2028","d":"35 logements disponibles"},{"n":"Carré Jules Verne Ms Hors Perl","s":"carre-jules-verne-ms-hors-perl","k":false,"a":48.894,"o":2.287,"z":false,"u":"levallois-perret/carre-jules-verne-ms-hors-perl/","l":"1er trimestre 2029","d":"1 logement disponible"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=2d9e01fb26"></script>
+<script type="module" src="/neuf/carte.js?v=dc2ad8b485"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

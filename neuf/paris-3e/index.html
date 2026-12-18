@@ -204,8 +204,17 @@ button.repere:hover{scale:1.25;transition:scale .15s}
 .leaflet-popup-content{font-family:var(--body);font-size:.9rem;line-height:1.45}
 .leaflet-popup-content b{font-family:var(--display);font-weight:500;font-size:1.05rem}
 .leaflet-popup-content a.voir{display:inline-block;margin-top:6px;font-weight:600}
-.typo{margin:0 0 1.4rem}
-.typo h3{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:0 0 .5rem}
+.typo{margin:0 0 12px;border:1px solid var(--trait);border-radius:10px;background:var(--carte);overflow:hidden}
+.typo-tete{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 16px}
+.typo h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.15;margin:0}
+.typo-infos{grid-column:1;margin:0;color:var(--discret);font-size:.95rem}
+.typo-infos b{color:var(--texte);font-weight:600}
+.typo-voir{grid-row:1/3;grid-column:2;font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer}
+.typo-voir[aria-expanded=true]{background:var(--bleu);color:#fff}
+.typo-corps{border-top:1px solid var(--trait);overflow-x:auto}
+.typo-corps[hidden]{display:none}
+.typo-corps table.lots{border:0;border-radius:0}
+@media(max-width:560px){.typo-tete{grid-template-columns:1fr;gap:6px}.typo-voir{grid-row:auto;grid-column:1;width:100%}}
 table.lots{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow:hidden;font-size:.92rem}
 table.lots th{text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--laiton-texte);padding:9px 10px;border-bottom:1px solid var(--trait)}
 table.lots td{padding:9px 10px;border-bottom:1px solid var(--trait)}
@@ -430,7 +439,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"paris-3e","villes":[{"v":"Paris 3e","s":"paris-3e","cp":"75003","i":"75103","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3502,48.862],[2.3507,48.8629],[2.351,48.8634],[2.3514,48.8642],[2.352,48.8652],[2.3525,48.8662],[2.353,48.867],[2.3533,48.8676],[2.3537,48.8684],[2.3543,48.8693],[2.355,48.8692],[2.3558,48.869],[2.3565,48.8688],[2.3593,48.8684],[2.3622,48.868],[2.3633,48.8678],[2.3639,48.8675],[2.3643,48.8673],[2.3648,48.8664],[2.3649,48.8662],[2.3652,48.8657],[2.3667,48.8632],[2.3667,48.8631],[2.3669,48.8625],[2.3673,48.861],[2.3681,48.8576],[2.3682,48.8569],[2.3685,48.8558],[2.3683,48.8558],[2.3669,48.856],[2.3649,48.8563],[2.3643,48.8565],[2.3629,48.8569],[2.3618,48.8572],[2.3608,48.8577],[2.3594,48.8583],[2.3588,48.8587],[2.3573,48.8598],[2.357,48.86],[2.3567,48.8601],[2.3535,48.8612],[2.3502,48.862]]]}},"r":"1 programme · 6 logements disponibles","p":[{"n":"Le Turenne","s":"le-turenne","k":false,"a":48.861,"o":2.365,"z":false,"u":"paris-3e/le-turenne/","l":"4e trimestre 2026","d":"6 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=2d9e01fb26"></script>
+<script type="module" src="/neuf/carte.js?v=dc2ad8b485"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

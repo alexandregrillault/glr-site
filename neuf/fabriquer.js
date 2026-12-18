@@ -15,7 +15,7 @@ const AFFICHER = { prixAPartirDe: false, prixM2: false };
 // Les prix ne sont JAMAIS écrits dans les pages ni dans le dépôt : la page les demande à l'ouverture
 // à l'edge function ci-dessous (limite contre l'aspiration en masse). Fonction à créer par la session CRM.
 // Empreinte des scripts communs : l'adresse des scripts change dès qu'un script change, donc la page et ses scripts changent toujours ensemble (cache de 10 minutes de GitHub Pages)
-const VERSION_JS = require('crypto').createHash('sha1').update(['carte.js', 'immeuble3d.js', 'maquette.js', 'programme.js', 'visite3d.js'].map(n => fs.readFileSync(path.join(__dirname, n), 'utf8')).join('\n')).digest('hex').slice(0, 10);
+const VERSION_JS = require('crypto').createHash('sha1').update(['carte.js', 'carte-idf.js', 'immeuble3d.js', 'maquette.js', 'programme.js', 'visite3d.js'].map(n => fs.readFileSync(path.join(__dirname, n), 'utf8')).join('\n')).digest('hex').slice(0, 10);
 const PRIX_URL = 'https://hydqfbxdtpmbuooexekp.supabase.co/functions/v1/neuf-prix';
 // Adresse de base des perspectives des programmes (<base>/<clé>.webp, 960 × 640) pour la liste de l'accueil. Vide = pas d'image (endroit à décider avec Alex).
 // Immeuble 3D et maquette automatique en haut de fiche : en SOMMEIL depuis le 18/12/2026 (Alex : « je veux pas que ça soit mis en ligne du tout »).
@@ -271,8 +271,17 @@ button.repere:hover{scale:1.25;transition:scale .15s}
 .leaflet-popup-content{font-family:var(--body);font-size:.9rem;line-height:1.45}
 .leaflet-popup-content b{font-family:var(--display);font-weight:500;font-size:1.05rem}
 .leaflet-popup-content a.voir{display:inline-block;margin-top:6px;font-weight:600}
-.typo{margin:0 0 1.4rem}
-.typo h3{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:0 0 .5rem}
+.typo{margin:0 0 12px;border:1px solid var(--trait);border-radius:10px;background:var(--carte);overflow:hidden}
+.typo-tete{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 16px}
+.typo h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.15;margin:0}
+.typo-infos{grid-column:1;margin:0;color:var(--discret);font-size:.95rem}
+.typo-infos b{color:var(--texte);font-weight:600}
+.typo-voir{grid-row:1/3;grid-column:2;font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer}
+.typo-voir[aria-expanded=true]{background:var(--bleu);color:#fff}
+.typo-corps{border-top:1px solid var(--trait);overflow-x:auto}
+.typo-corps[hidden]{display:none}
+.typo-corps table.lots{border:0;border-radius:0}
+@media(max-width:560px){.typo-tete{grid-template-columns:1fr;gap:6px}.typo-voir{grid-row:auto;grid-column:1;width:100%}}
 table.lots{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow:hidden;font-size:.92rem}
 table.lots th{text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--laiton-texte);padding:9px 10px;border-bottom:1px solid var(--trait)}
 table.lots td{padding:9px 10px;border-bottom:1px solid var(--trait)}
@@ -633,10 +642,12 @@ function pageProgramme(d, p) {
       <p class="etat3d" hidden></p>
       <iframe title="Immeuble 3D de ${esc(p.nom)}" allow="fullscreen"></iframe>
     </div><div class="acces-hote" id="acces-imm"></div>`;
-  const tableau = t => `<section class="typo"><h3>${esc(t)} · ${pluriel(groupes[t].length, 'logement', 'logements')}</h3>
-  <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
+  const fourchette = ls => { const x = ls.map(l => l.surface).filter(v => v != null); if (!x.length) return ''; const a = Math.round(Math.min(...x)), b = Math.round(Math.max(...x)); return a === b ? a + '\u00a0m²' : 'de ' + a + ' à ' + b + '\u00a0m²'; };
+  // Une carte par typologie, logements repliés (Alex, 18/12/2026 : « il faudrait que tu listes par typologie plutôt, parce que là, tous les lots à la ligne, ça fait pas beau »)
+  const tableau = (t, k) => `<section class="typo"><div class="typo-tete"><h3>${esc(t)} · ${pluriel(groupes[t].length, 'logement', 'logements')}</h3><p class="typo-infos">${fourchette(groupes[t])}<span class="typo-des"></span></p><button type="button" class="typo-voir" aria-expanded="false" aria-controls="typo-${k}" data-lib="${groupes[t].length > 1 ? 'Voir les ' + groupes[t].length + ' logements' : 'Voir le logement'}">${groupes[t].length > 1 ? 'Voir les ' + groupes[t].length + ' logements' : 'Voir le logement'}</button></div>
+  <div class="typo-corps" id="typo-${k}" hidden><table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
   ${groupes[t].sort((a, b) => (a.surface || 0) - (b.surface || 0)).map(l => `<tr id="l-${esc(l.id == null ? '' : l.id)}"><td>${l.surface != null ? nb(l.surface) + '\u00a0m²' : '—'}</td><td>${etage(l.etage)}</td><td>${esc(l.exterieur || '—')}</td><td class="prix-lot" data-lot="${esc(l.id == null ? '' : l.id)}" data-s="${l.surface || ''}">…</td><td class="plan"><div class="actions-lot">${IMMEUBLE_3D && (l.p2d || (p.visite_3d && l.v3d)) && l.id ? `<button type="button" class="lien-visite" data-voir="${esc(l.id)}">Voir</button>` : ''}${acces && l.id ? `<button type="button" class="lien-selection" data-sel="${esc(l.id)}" aria-pressed="false">Ajouter à ma sélection</button>` : ''}</div></td></tr>`).join('\n  ')}
-  </tbody></table></section>`;
+  </tbody></table></div></section>`;
   const typosLigne = typos.length > 1 ? typos[0] + ' au ' + typos[typos.length - 1] : typos[0] || '';
   const dispo = (p.dispositifs || []).filter(x => !/LLI|LMNP/i.test(x));
   const cles = [p.nb_lots_libres ? pluriel(p.nb_lots_libres, 'logement', 'logements') : '', typosLigne, surfaces,
@@ -716,7 +727,6 @@ function pageProgramme(d, p) {
       <p class="sel-ok" id="sel-ok" hidden>Merci. Un conseiller GLR vous rappelle pour parler de ces logements.</p>
     </section>` : ''}
     <h2 class="titre-listes">Les logements disponibles</h2>
-    <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button>${typos.map(t => `<button type="button" aria-pressed="false" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
     ${typos.map(tableau).join('\n    ')}
    </div>
   </section>
@@ -773,72 +783,31 @@ var a={},b={},red=${(p.dispositifs || []).some(x => /5,5/.test(x)) ? 'true' : 'f
 
 const DEPS = [['75', 'Paris'], ['77', 'Seine-et-Marne'], ['78', 'Yvelines'], ['91', 'Essonne'], ['92', 'Hauts-de-Seine'], ['93', 'Seine-Saint-Denis'], ['94', 'Val-de-Marne'], ['95', 'Val-d’Oise']];
 let versionContours = '0';
+let versionPoints = '0';
 function pageIndex(villes) {
   const test = villes.some(d => d.test);
   const url = SITE + '/neuf/';
-  const sansAccent = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const DV = villes.map(d => ({ ...donneesVille(d, true), c: undefined })); // les contours (1,2 Mo) sont dans /neuf/contours.json, chargé par la carte
-  const V = villes.map(d => ({ v: d.ville, s: d.slug, cp: d.cp, k: sansAccent(d.ville + ' ' + d.cp),
-    r: `${pluriel(d.chiffres.nb_programmes, 'programme', 'programmes')} · ${nb(d.chiffres.nb_lots_libres)} logements disponibles` }));
-  return `${tete({ titre: 'Immobilier neuf en Île-de-France : tous les programmes par ville | GLR Immobilier', description: 'Cherchez une ville et voyez tous ses programmes neufs sur la carte : logements disponibles, typologies, livraisons. Plans présentés en rendez-vous.', url, test, carte: true })}
+  const nbProg = villes.reduce((n, d) => n + donneesVille(d).p.length, 0);
+  // Carte d'Île-de-France ouverte directement sur tous les programmes en points bleus (Alex, 18/12/2026) ; les liens des villes restent dans la page, repliés.
+  return `${tete({ titre: 'Immobilier neuf en Île-de-France : tous les programmes sur la carte | GLR Immobilier', description: `${nb(nbProg)} programmes neufs dans ${villes.length} villes d'Île-de-France, sur une seule carte : logements disponibles, livraisons. Plans présentés en rendez-vous.`, url, test })}
 <main>
   <p class="fil"><a href="/">Accueil</a> › Immobilier neuf</p>
-  <h1>Tous les programmes neufs, ville par ville</h1>
+  <h1>Tous les programmes neufs, sur une seule carte</h1>
   <hr class="filet">
-  <p class="chapo">Tapez une ville ou touchez la carte.</p>
-  <div class="recherche">
-    <label for="q">Quelle ville ?</label>
-    <input id="q" type="search" autocomplete="off" placeholder="Ex. Aubervilliers ou 93300" role="combobox" aria-expanded="false" aria-controls="props" aria-autocomplete="list">
-    <ul id="props" class="propositions" role="listbox"></ul>
-  </div>
-  <div class="resume" id="resume" aria-live="polite"></div>
-  ${blocCarte(true, true)}
-  <h2>Les villes suivies</h2>
+  <p class="chapo">${nb(nbProg)} programmes dans ${villes.length} villes. Chaque point bleu est un programme que nous pouvons vous présenter : zoomez, touchez un point, ou cherchez votre ville.</p>
+  <div id="carte-idf" data-points="/neuf/points.json?v=${versionPoints}"></div>
+  <details class="toutes-villes"><summary>Voir toutes les villes</summary>
   <div class="deps" id="deps">
-${DEPS.map(([n, nom]) => { const vs = villes.filter(d => (d.cp || '').slice(0, 2) === n); return vs.length ? `    <details class="dep"><summary>${esc(nom)} <span>${pluriel(vs.length, 'ville', 'villes')}</span></summary><ul>
-${vs.map(d => `      <li data-k="${esc(sansAccent(d.ville + ' ' + d.cp))}"><a href="/neuf/${d.slug}/">${esc(d.ville)}</a> <span>${pluriel(d.chiffres.nb_programmes, 'programme', 'programmes')}</span></li>`).join('\n')}
+${DEPS.map(([n, nom]) => { const vs = villes.filter(d => (d.cp || '').slice(0, 2) === n); return vs.length ? `    <details class="dep"><summary>${esc(nom)} <span>${n === '75' ? pluriel(vs.length, 'arrondissement', 'arrondissements') : pluriel(vs.length, 'ville', 'villes')}</span></summary><ul>
+${vs.map(d => `      <li><a href="/neuf/${d.slug}/">${esc(d.ville)}</a> <span>${pluriel(d.chiffres.nb_programmes, 'programme', 'programmes')}</span></li>`).join('\n')}
     </ul></details>` : ''; }).join('\n')}
   </div>
+  </details>
+  <p class="note-carte">Emplacements arrondis ; disponibilités mises à jour chaque semaine et confirmées par votre conseiller.</p>
+  <style>.toutes-villes{margin:1.6rem 0 0;border:1px solid var(--trait);border-radius:10px;background:var(--carte);padding:0 16px}.toutes-villes>summary{cursor:pointer;font-family:var(--display);font-weight:500;font-size:1.2rem;padding:14px 0;min-height:44px}.toutes-villes .deps{margin:0 0 10px}.note-carte{font-size:.82rem;color:var(--discret);margin:1rem 0 0}</style>
 </main>
 ${pied}
-${LIBS}
-<script type="application/json" id="carte-data">${JSON.stringify({ villes: DV, contours: '/neuf/contours.json?v=' + versionContours }).replace(/</g, '\\u003c')}</script>
-<link rel="preload" href="/neuf/contours.json?v=${versionContours}" as="fetch" crossorigin>
-<script type="module" src="/neuf/carte.js?v=${VERSION_JS}"></script>
-<script>
-(function(){
-var V=${JSON.stringify(V).replace(/</g, '\\u003c')};
-var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var sa=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()};
-var q=document.getElementById('q'),ul=document.getElementById('props'),res=document.getElementById('resume'),choix=-1,liste=[];
-function montrer(v){
-  res.className='resume';res.style.display='block';
-  res.innerHTML='<b>'+e(v.v)+'</b> <span>('+e(v.cp)+')</span><p>'+e(v.r)+'</p><a class="bouton" href="'+e(v.s)+'/">Voir les programmes de '+e(v.v)+'</a>';
-  var essai=0,go=function(){if(window.GLRCarte)window.GLRCarte.ville(v.s,true);else if(essai++<40)setTimeout(go,250)};go();
-  try{history.replaceState(null,'','?ville='+v.s)}catch(_){}
-}
-function absente(t){res.className='resume absente';res.style.display='block';
-  res.innerHTML='<b>'+e(t)+'</b><p>Cette ville n\u2019a pas encore sa page. Nous suivons aussi ses programmes neufs : appelez-nous ou écrivez-nous, nous vous envoyons ce qui existe.</p><a class="bouton" href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a>';}
-function filtrerListe(t){var ds=document.querySelectorAll('#deps details');ds.forEach(function(dd){var n=0;dd.querySelectorAll('li').forEach(function(li){var ok=!t||li.getAttribute('data-k').indexOf(t)>-1;li.style.display=ok?'':'none';if(ok)n++});dd.style.display=n?'':'none';if(t)dd.open=true;else dd.open=false});}
-function proposer(){var t=sa(q.value);choix=-1;filtrerListe(t);liste=t?V.filter(function(v){return v.k.indexOf(t)>-1}):[];
-  ul.innerHTML=liste.map(function(v,i){return '<li role="option" id="o'+i+'" aria-selected="false">'+e(v.v)+'<small>'+e(v.cp)+'</small></li>'}).join('');
-  ul.style.display=liste.length?'block':'none';q.setAttribute('aria-expanded',liste.length?'true':'false');
-  [].forEach.call(ul.children,function(li,i){li.addEventListener('mousedown',function(ev){ev.preventDefault();valider(liste[i])})});}
-function valider(v){ul.style.display='none';q.setAttribute('aria-expanded','false');if(v){q.value=v.v;montrer(v);}else if(q.value.trim())absente(q.value.trim());}
-function marquer(){[].forEach.call(ul.children,function(li,i){li.setAttribute('aria-selected',i===choix?'true':'false')});}
-q.addEventListener('input',proposer);
-q.addEventListener('keydown',function(ev){
-  if(ev.key==='ArrowDown'&&liste.length){choix=(choix+1)%liste.length;marquer();ev.preventDefault();}
-  else if(ev.key==='ArrowUp'&&liste.length){choix=(choix-1+liste.length)%liste.length;marquer();ev.preventDefault();}
-  else if(ev.key==='Enter'){ev.preventDefault();var t=sa(q.value);valider(liste[choix>-1?choix:0]||V.filter(function(v){return sa(v.v)===t})[0]);}
-  else if(ev.key==='Escape'){ul.style.display='none';}});
-q.addEventListener('blur',function(){ul.style.display='none'});
-window.GLRSansPage=function(n){absente(n);res.scrollIntoView({behavior:'smooth',block:'nearest'})};
-window.GLRChoixVille=function(s){var v=V.filter(function(x){return x.s===s})[0];if(v){q.value=v.v;montrer(v);}};
-window.GLRDirect=new URLSearchParams(location.search).get('vue')==='ville';
-var d=new URLSearchParams(location.search).get('ville');if(d){var v=V.filter(function(x){return x.s===d})[0];if(v){q.value=v.v;montrer(v);if(window.GLRDirect)setTimeout(function(){document.getElementById('carte').scrollIntoView({block:'center'})},60);}}
-})();
-</script>
+<script src="/neuf/carte-idf.js?v=${VERSION_JS}" defer></script>
 </body>
 </html>
 `;
@@ -897,6 +866,19 @@ villes.sort((a, b) => a.ville.localeCompare(b.ville, 'fr'));
   const texte = JSON.stringify(tous);
   fs.writeFileSync(path.join(ICI, 'contours.json'), texte);
   versionContours = require('crypto').createHash('sha1').update(texte).digest('hex').slice(0, 10);
+}
+{ // Points de la carte d'Île-de-France (accueil et /neuf/) : rien que du public, positions à 3 décimales, clé de la photo quand elle existe.
+  // villes : [{v, s, cp, n, b:[ouest, sud, est, nord]}] ; points : [lon, lat, nom, n° de ville, 'ville/programme/', livraison, disponibilité, clé photo]
+  const vs = [], pts = []; let lots = 0;
+  villes.forEach(d => {
+    const dv = donneesVille(d), ps = dv.p; if (!ps.length) return;
+    const k = vs.length; lots += d.chiffres.nb_lots_libres || 0;
+    vs.push({ v: d.ville, s: d.slug, cp: d.cp, n: ps.length, b: [Math.min(...ps.map(p => p.o)), Math.min(...ps.map(p => p.a)), Math.max(...ps.map(p => p.o)), Math.max(...ps.map(p => p.a))] });
+    ps.forEach(p => { const src = d.programmes.find(x => x.slug === p.s) || {}; pts.push([p.o, p.a, p.n, k, p.u, p.l, p.d, src.image ? String(src.pige_id) : '']); });
+  });
+  const texte = JSON.stringify({ villes: vs, points: pts, lots });
+  fs.writeFileSync(path.join(ICI, 'points.json'), texte);
+  versionPoints = require('crypto').createHash('sha1').update(texte).digest('hex').slice(0, 10);
 }
 { // Index des villes pour le champ « Quelle ville ? » de l'accueil (décision d'Alex du 18/12/2026) : nom + clé, ordre alphabétique.
   // Le champ mène à la page /neuf/<ville>/ ; aucune donnée de programme ici.

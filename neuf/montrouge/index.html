@@ -204,8 +204,17 @@ button.repere:hover{scale:1.25;transition:scale .15s}
 .leaflet-popup-content{font-family:var(--body);font-size:.9rem;line-height:1.45}
 .leaflet-popup-content b{font-family:var(--display);font-weight:500;font-size:1.05rem}
 .leaflet-popup-content a.voir{display:inline-block;margin-top:6px;font-weight:600}
-.typo{margin:0 0 1.4rem}
-.typo h3{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:0 0 .5rem}
+.typo{margin:0 0 12px;border:1px solid var(--trait);border-radius:10px;background:var(--carte);overflow:hidden}
+.typo-tete{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 16px}
+.typo h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.15;margin:0}
+.typo-infos{grid-column:1;margin:0;color:var(--discret);font-size:.95rem}
+.typo-infos b{color:var(--texte);font-weight:600}
+.typo-voir{grid-row:1/3;grid-column:2;font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer}
+.typo-voir[aria-expanded=true]{background:var(--bleu);color:#fff}
+.typo-corps{border-top:1px solid var(--trait);overflow-x:auto}
+.typo-corps[hidden]{display:none}
+.typo-corps table.lots{border:0;border-radius:0}
+@media(max-width:560px){.typo-tete{grid-template-columns:1fr;gap:6px}.typo-voir{grid-row:auto;grid-column:1;width:100%}}
 table.lots{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow:hidden;font-size:.92rem}
 table.lots th{text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--laiton-texte);padding:9px 10px;border-bottom:1px solid var(--trait)}
 table.lots td{padding:9px 10px;border-bottom:1px solid var(--trait)}
@@ -456,7 +465,7 @@ footer a{color:var(--discret)}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/json" id="carte-data">{"ville":"montrouge","villes":[{"v":"Montrouge","s":"montrouge","cp":"92120","i":"92049","c":{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[2.3027,48.8111],[2.3001,48.8113],[2.3004,48.8117],[2.3008,48.812],[2.3017,48.813],[2.3025,48.8137],[2.303,48.8141],[2.3044,48.8152],[2.3047,48.8154],[2.3058,48.8162],[2.3071,48.8171],[2.3076,48.8175],[2.3087,48.8183],[2.3097,48.819],[2.3108,48.8199],[2.3111,48.8201],[2.3115,48.8204],[2.3123,48.821],[2.3138,48.8221],[2.3141,48.8223],[2.3206,48.8209],[2.3217,48.8206],[2.3256,48.8198],[2.3304,48.8187],[2.3325,48.8182],[2.3319,48.817],[2.3291,48.8138],[2.3287,48.8134],[2.3285,48.8131],[2.3282,48.8128],[2.3265,48.8107],[2.3256,48.8096],[2.3252,48.8096],[2.3236,48.8097],[2.3219,48.8097],[2.3194,48.81],[2.3191,48.81],[2.318,48.8099],[2.3175,48.8099],[2.3144,48.8101],[2.3132,48.8102],[2.3124,48.8103],[2.3104,48.8105],[2.3081,48.8106],[2.3071,48.8108],[2.307,48.8108],[2.3061,48.8109],[2.3045,48.811],[2.303,48.8111],[2.3027,48.8111]]]}},"r":"5 programmes · 127 logements disponibles","p":[{"n":"(studea) Résidence Étudiante Studéa Porte D'Orléans","s":"studea-residence-etudiante-studea-porte-d-orleans","k":false,"a":48.817,"o":2.326,"z":false,"u":"montrouge/studea-residence-etudiante-studea-porte-d-orleans/","l":"Livré","d":"1 logement disponible"},{"n":"Gravure","s":"gravure","k":false,"a":48.814,"o":2.304,"z":false,"u":"montrouge/gravure/","l":"4e trimestre 2028","d":"51 logements disponibles"},{"n":"Le 11","s":"le-11","k":false,"a":48.812,"o":2.308,"z":false,"u":"montrouge/le-11/","l":"4e trimestre 2028","d":"17 logements disponibles"},{"n":"8 Clos","s":"8-clos","k":false,"a":48.813,"o":2.309,"z":false,"u":"montrouge/8-clos/","l":"4e trimestre 2028","d":"13 logements disponibles"},{"n":"Métronome","s":"metronome","k":false,"a":48.815,"o":2.308,"z":false,"u":"montrouge/metronome/","l":"2e trimestre 2029","d":"45 logements disponibles"}]}]}</script>
-<script type="module" src="/neuf/carte.js?v=2d9e01fb26"></script>
+<script type="module" src="/neuf/carte.js?v=dc2ad8b485"></script>
 <script>
 (function(){var bs=document.querySelectorAll('.filtres button'),cs=document.querySelectorAll('.prog'),v=document.querySelector('.vide');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),n=0;

@@ -203,8 +203,17 @@ button.repere:hover{scale:1.25;transition:scale .15s}
 .leaflet-popup-content{font-family:var(--body);font-size:.9rem;line-height:1.45}
 .leaflet-popup-content b{font-family:var(--display);font-weight:500;font-size:1.05rem}
 .leaflet-popup-content a.voir{display:inline-block;margin-top:6px;font-weight:600}
-.typo{margin:0 0 1.4rem}
-.typo h3{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:0 0 .5rem}
+.typo{margin:0 0 12px;border:1px solid var(--trait);border-radius:10px;background:var(--carte);overflow:hidden}
+.typo-tete{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 16px}
+.typo h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.15;margin:0}
+.typo-infos{grid-column:1;margin:0;color:var(--discret);font-size:.95rem}
+.typo-infos b{color:var(--texte);font-weight:600}
+.typo-voir{grid-row:1/3;grid-column:2;font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer}
+.typo-voir[aria-expanded=true]{background:var(--bleu);color:#fff}
+.typo-corps{border-top:1px solid var(--trait);overflow-x:auto}
+.typo-corps[hidden]{display:none}
+.typo-corps table.lots{border:0;border-radius:0}
+@media(max-width:560px){.typo-tete{grid-template-columns:1fr;gap:6px}.typo-voir{grid-row:auto;grid-column:1;width:100%}}
 table.lots{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow:hidden;font-size:.92rem}
 table.lots th{text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--laiton-texte);padding:9px 10px;border-bottom:1px solid var(--trait)}
 table.lots td{padding:9px 10px;border-bottom:1px solid var(--trait)}
@@ -409,9 +418,8 @@ footer a{color:var(--discret)}
       <p class="sel-ok" id="sel-ok" hidden>Merci. Un conseiller GLR vous rappelle pour parler de ces logements.</p>
     </section>
     <h2 class="titre-listes">Les logements disponibles</h2>
-    <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T5+">T5+</button></div>
-    <section class="typo"><h3>T5+ · 13 logements</h3>
-  <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
+    <section class="typo"><div class="typo-tete"><h3>T5+ · 13 logements</h3><p class="typo-infos">de 89 à 110 m²<span class="typo-des"></span></p><button type="button" class="typo-voir" aria-expanded="false" aria-controls="typo-0" data-lib="Voir les 13 logements">Voir les 13 logements</button></div>
+  <div class="typo-corps" id="typo-0" hidden><table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
   <tr id="l-27d00eb94741"><td>89,08 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="27d00eb94741" data-s="89.08">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="27d00eb94741" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-2998058ff188"><td>89,08 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="2998058ff188" data-s="89.08">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="2998058ff188" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-2eb08d28e586"><td>89,08 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="2eb08d28e586" data-s="89.08">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="2eb08d28e586" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
@@ -425,7 +433,7 @@ footer a{color:var(--discret)}
   <tr id="l-21c0f45729d4"><td>109,97 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="21c0f45729d4" data-s="109.97">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="21c0f45729d4" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-544e7014ebc0"><td>109,97 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="544e7014ebc0" data-s="109.97">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="544e7014ebc0" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-cb4889eb248d"><td>109,97 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="cb4889eb248d" data-s="109.97">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="cb4889eb248d" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
-  </tbody></table></section>
+  </tbody></table></div></section>
    </div>
   </section>
   
@@ -456,7 +464,7 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"27d00eb94741","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M10"},{"i":"2998058ff188","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M26"},{"i":"2eb08d28e586","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M02"},{"i":"33a4befa5da0","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M22"},{"i":"494e1b7c9d2d","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M03"},{"i":"5335206f597e","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M04"},{"i":"c8ca9b9b12fc","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M06"},{"i":"efd0542bad39","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M23"},{"i":"fbec3a548704","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M07"},{"i":"fe9af58f0f2d","t":"T5+","s":89.08,"e":0,"x":"Jardin","n":"M25"},{"i":"21c0f45729d4","t":"T5+","s":109.97,"e":0,"x":"Jardin","n":"M08"},{"i":"544e7014ebc0","t":"T5+","s":109.97,"e":0,"x":"Jardin","n":"M17"},{"i":"cb4889eb248d","t":"T5+","s":109.97,"e":0,"x":"Jardin","n":"M05"}]</script>
 
-<script src="/neuf/visite3d.js?v=2d9e01fb26" defer></script>
+<script src="/neuf/visite3d.js?v=dc2ad8b485" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

@@ -203,8 +203,17 @@ button.repere:hover{scale:1.25;transition:scale .15s}
 .leaflet-popup-content{font-family:var(--body);font-size:.9rem;line-height:1.45}
 .leaflet-popup-content b{font-family:var(--display);font-weight:500;font-size:1.05rem}
 .leaflet-popup-content a.voir{display:inline-block;margin-top:6px;font-weight:600}
-.typo{margin:0 0 1.4rem}
-.typo h3{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:0 0 .5rem}
+.typo{margin:0 0 12px;border:1px solid var(--trait);border-radius:10px;background:var(--carte);overflow:hidden}
+.typo-tete{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 16px}
+.typo h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.15;margin:0}
+.typo-infos{grid-column:1;margin:0;color:var(--discret);font-size:.95rem}
+.typo-infos b{color:var(--texte);font-weight:600}
+.typo-voir{grid-row:1/3;grid-column:2;font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer}
+.typo-voir[aria-expanded=true]{background:var(--bleu);color:#fff}
+.typo-corps{border-top:1px solid var(--trait);overflow-x:auto}
+.typo-corps[hidden]{display:none}
+.typo-corps table.lots{border:0;border-radius:0}
+@media(max-width:560px){.typo-tete{grid-template-columns:1fr;gap:6px}.typo-voir{grid-row:auto;grid-column:1;width:100%}}
 table.lots{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow:hidden;font-size:.92rem}
 table.lots th{text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--laiton-texte);padding:9px 10px;border-bottom:1px solid var(--trait)}
 table.lots td{padding:9px 10px;border-bottom:1px solid var(--trait)}
@@ -409,18 +418,17 @@ footer a{color:var(--discret)}
       <p class="sel-ok" id="sel-ok" hidden>Merci. Un conseiller GLR vous rappelle pour parler de ces logements.</p>
     </section>
     <h2 class="titre-listes">Les logements disponibles</h2>
-    <div class="filtres" role="group" aria-label="Montrer une taille de logement"><button type="button" aria-pressed="true" data-t="">Tous</button><button type="button" aria-pressed="false" data-t="T2">T2</button><button type="button" aria-pressed="false" data-t="T3">T3</button><button type="button" aria-pressed="false" data-t="T4">T4</button></div>
-    <section class="typo"><h3>T2 · 6 logements</h3>
-  <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
+    <section class="typo"><div class="typo-tete"><h3>T2 · 6 logements</h3><p class="typo-infos">de 40 à 46 m²<span class="typo-des"></span></p><button type="button" class="typo-voir" aria-expanded="false" aria-controls="typo-0" data-lib="Voir les 6 logements">Voir les 6 logements</button></div>
+  <div class="typo-corps" id="typo-0" hidden><table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
   <tr id="l-d08ba56b721a"><td>40,2 m²</td><td>1er</td><td>—</td><td class="prix-lot" data-lot="d08ba56b721a" data-s="40.2">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="d08ba56b721a" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-6b0637520a05"><td>42,5 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="6b0637520a05" data-s="42.5">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="6b0637520a05" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-da65ccf98dbd"><td>43,8 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="da65ccf98dbd" data-s="43.8">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="da65ccf98dbd" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-595e64d34d73"><td>44,4 m²</td><td>2e</td><td>Balcon</td><td class="prix-lot" data-lot="595e64d34d73" data-s="44.4">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="595e64d34d73" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-a5891e74a691"><td>45,3 m²</td><td>2e</td><td>—</td><td class="prix-lot" data-lot="a5891e74a691" data-s="45.3">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="a5891e74a691" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-f075df3a9757"><td>45,5 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="f075df3a9757" data-s="45.5">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="f075df3a9757" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
-  </tbody></table></section>
-    <section class="typo"><h3>T3 · 8 logements</h3>
-  <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
+  </tbody></table></div></section>
+    <section class="typo"><div class="typo-tete"><h3>T3 · 8 logements</h3><p class="typo-infos">de 61 à 65 m²<span class="typo-des"></span></p><button type="button" class="typo-voir" aria-expanded="false" aria-controls="typo-1" data-lib="Voir les 8 logements">Voir les 8 logements</button></div>
+  <div class="typo-corps" id="typo-1" hidden><table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
   <tr id="l-3078331af038"><td>60,7 m²</td><td>RDC</td><td>—</td><td class="prix-lot" data-lot="3078331af038" data-s="60.7">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="3078331af038" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-05f2e5ee0cc7"><td>61,3 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="05f2e5ee0cc7" data-s="61.3">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="05f2e5ee0cc7" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-0d21f152cb2b"><td>62,3 m²</td><td>RDC</td><td>Jardin</td><td class="prix-lot" data-lot="0d21f152cb2b" data-s="62.3">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="0d21f152cb2b" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
@@ -429,12 +437,12 @@ footer a{color:var(--discret)}
   <tr id="l-1ae8a2883818"><td>63,6 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="1ae8a2883818" data-s="63.6">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="1ae8a2883818" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-9cb51540b159"><td>63,6 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="9cb51540b159" data-s="63.6">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="9cb51540b159" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-7be7b545791a"><td>64,7 m²</td><td>1er</td><td>Balcon</td><td class="prix-lot" data-lot="7be7b545791a" data-s="64.7">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="7be7b545791a" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
-  </tbody></table></section>
-    <section class="typo"><h3>T4 · 2 logements</h3>
-  <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
+  </tbody></table></div></section>
+    <section class="typo"><div class="typo-tete"><h3>T4 · 2 logements</h3><p class="typo-infos">de 80 à 84 m²<span class="typo-des"></span></p><button type="button" class="typo-voir" aria-expanded="false" aria-controls="typo-2" data-lib="Voir les 2 logements">Voir les 2 logements</button></div>
+  <div class="typo-corps" id="typo-2" hidden><table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
   <tr id="l-9999ba514549"><td>80,1 m²</td><td>2e</td><td>Terrasse</td><td class="prix-lot" data-lot="9999ba514549" data-s="80.1">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="9999ba514549" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
   <tr id="l-09f202dcdb21"><td>84,2 m²</td><td>2e</td><td>Terrasse</td><td class="prix-lot" data-lot="09f202dcdb21" data-s="84.2">…</td><td class="plan"><div class="actions-lot"><button type="button" class="lien-selection" data-sel="09f202dcdb21" aria-pressed="false">Ajouter à ma sélection</button></div></td></tr>
-  </tbody></table></section>
+  </tbody></table></div></section>
    </div>
   </section>
   
@@ -465,7 +473,7 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"d08ba56b721a","t":"T2","s":40.2,"e":1,"x":"","n":"LOT D-108"},{"i":"6b0637520a05","t":"T2","s":42.5,"e":1,"x":"Balcon","n":"LOT D-109"},{"i":"da65ccf98dbd","t":"T2","s":43.8,"e":2,"x":"Balcon","n":"LOT C-203"},{"i":"595e64d34d73","t":"T2","s":44.4,"e":2,"x":"Balcon","n":"LOT D-203"},{"i":"a5891e74a691","t":"T2","s":45.3,"e":2,"x":"","n":"LOT C-204"},{"i":"f075df3a9757","t":"T2","s":45.5,"e":1,"x":"Balcon","n":"LOT D-104"},{"i":"3078331af038","t":"T3","s":60.7,"e":0,"x":"","n":"LOT D-006"},{"i":"05f2e5ee0cc7","t":"T3","s":61.3,"e":1,"x":"Balcon","n":"LOT C-107"},{"i":"0d21f152cb2b","t":"T3","s":62.3,"e":0,"x":"Jardin","n":"LOT D-009"},{"i":"95bed98b0a34","t":"T3","s":62.5,"e":0,"x":"Jardin","n":"LOT C-004"},{"i":"ff761fcb1793","t":"T3","s":62.7,"e":1,"x":"Balcon","n":"LOT D-107"},{"i":"1ae8a2883818","t":"T3","s":63.6,"e":1,"x":"Balcon","n":"LOT D-110"},{"i":"9cb51540b159","t":"T3","s":63.6,"e":1,"x":"Balcon","n":"LOT C-110"},{"i":"7be7b545791a","t":"T3","s":64.7,"e":1,"x":"Balcon","n":"LOT C-102"},{"i":"9999ba514549","t":"T4","s":80.1,"e":2,"x":"Terrasse","n":"LOT D-205"},{"i":"09f202dcdb21","t":"T4","s":84.2,"e":2,"x":"Terrasse","n":"LOT C-202"}]</script>
 
-<script src="/neuf/visite3d.js?v=2d9e01fb26" defer></script>
+<script src="/neuf/visite3d.js?v=dc2ad8b485" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

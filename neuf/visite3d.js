@@ -144,7 +144,7 @@
   }
   function placer(lot) { // met le volet juste sous la ligne du logement ; renvoie l'affichage du volet, ou null si la ligne n'existe pas
     var ligne = document.getElementById('l-' + lot); if (!ligne) return null;
-    var sec = ligne.closest('section.typo'); if (sec && sec.style.display === 'none') sec.style.display = '';
+    var sec = ligne.closest('section.typo'); if (sec && sec.style.display === 'none') sec.style.display = ''; if (window.GLRTypoOuvrir) window.GLRTypoOuvrir(sec);
     if (!bas) { var tr = creerVolet(ligne.cells.length); bas = vue(tr.querySelector('.immeuble3d')); bas.tr = tr; }
     if (bas.tr.previousElementSibling !== ligne) {
       var avant = bas.ouvert; bas.libere(); bas.ouvert = null; bas.req++;
@@ -511,4 +511,30 @@
         err.textContent = e.message === '429' ? 'Trop d’envois d’un coup : réessayez dans quelques minutes.' : 'L’envoi n’a pas marché. Réessayez, ou appelez-nous.';
       });
   }
+})();
+
+// Logements rangés par typologie : une carte par type, repliée ; le bouton déplie la liste. « à partir de » = plus petit prix affiché du type.
+(function () {
+  var secs = document.querySelectorAll('section.typo'); if (!secs.length) return;
+  function regler(sec, ouvert) {
+    var b = sec.querySelector('.typo-voir'), c = sec.querySelector('.typo-corps'); if (!b || !c) return;
+    c.hidden = !ouvert; b.setAttribute('aria-expanded', ouvert ? 'true' : 'false'); b.textContent = ouvert ? 'Masquer' : b.getAttribute('data-lib');
+  }
+  window.GLRTypoOuvrir = function (sec) { if (sec) regler(sec, true); };
+  secs.forEach(function (sec) {
+    var b = sec.querySelector('.typo-voir'); if (!b) return;
+    b.addEventListener('click', function () { regler(sec, b.getAttribute('aria-expanded') !== 'true'); });
+  });
+  if (secs.length === 1) regler(secs[0], true); // un seul type : rien à replier
+  function prix() {
+    var a = window.GLR_PRIX || {}, r = window.GLR_PRIX_R || {};
+    secs.forEach(function (sec) {
+      var z = sec.querySelector('.typo-des'), min = Infinity; if (!z) return;
+      sec.querySelectorAll('td.prix-lot').forEach(function (c) { var k = c.getAttribute('data-lot'); [a[k], r[k]].forEach(function (v) { if (v > 0 && v < min) min = v; }); });
+      z.innerHTML = min < Infinity ? ' \u00b7 à partir de <b>' + Math.round(min).toLocaleString('fr-FR') + '\u00a0€</b>' : '';
+    });
+  }
+  window.addEventListener('glr-prix', prix); prix();
+  // lien direct vers un logement (#l-<clé>) : sa typologie s'ouvre
+  var h = location.hash && document.getElementById(location.hash.slice(1)); if (h && h.closest) window.GLRTypoOuvrir(h.closest('section.typo'));
 })();
