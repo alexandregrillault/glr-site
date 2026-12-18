@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { nettoyerNom } = require('./promoteurs.js'); // retire des noms de programme le mot du promoteur (décision d'Alex du 25/11/2026)
 
 const ICI = __dirname;
 const DONNEES = path.join(ICI, 'donnees');
@@ -136,7 +137,7 @@ function lire(f) { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return
     { const COMM = /^(iselection|accueil immobilier|valority|wemo)\b|agr[ée]gateur/i;
       const vrais = new Set((d.programmes || []).filter(p => !p.picking).map(p => String(p.promoteur || '').trim()).filter(n => n && !COMM.test(n)));
       if (d.chiffres) d.chiffres.nb_promoteurs = vrais.size; // seulement les programmes en vente (pas le picking), commercialisateurs exclus
-      for (const p of d.programmes || []) p.promoteur = ''; }
+      for (const p of d.programmes || []) { p.nom = nettoyerNom(p.nom, p.promoteur); p.promoteur = ''; } }
     aEcrire.push({ f, nouveau: JSON.stringify(d, null, 2) + '\n', avant, slug: v.slug });
   }
   const listeF = path.join(DONNEES, 'villes-publiees.json');

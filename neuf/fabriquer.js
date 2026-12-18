@@ -4,6 +4,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { nettoyerNom } = require('./promoteurs.js'); // jamais un nom de promoteur dans un nom de programme
 
 const ICI = __dirname;
 const SITE = 'https://www.glrimmobilier.com';
@@ -857,7 +858,7 @@ const villes = fs.readdirSync(dossier).filter(f => f.endsWith('.json') && VILLES
   // Jamais de nom de promoteur ni de commercialisateur sur les pages (décision d'Alex du 25/11/2026). On garde seulement le nombre de
   // vrais promoteurs (commercialisateurs exclus), compté avant d'effacer les noms, ou celui déjà écrit dans le fichier.
   { const vrais = new Set(d.programmes.map(p => String(p.promoteur || '').trim()).filter(n => n && !COMMERCIALISATEURS.test(n)));
-    for (const p of d.programmes) p.promoteur = '';
+    for (const p of d.programmes) { p.nom = nettoyerNom(p.nom, p.promoteur); p.promoteur = ''; }
     // Perspective du programme (une par programme, <IMAGES_BASE>/<clé publique>.webp) ; absente tant que IMAGES_BASE est vide.
     for (const p of d.programmes) p.image = IMAGES_BASE && PERSPECTIVES.has(String(p.pige_id || '')) ? IMAGES_BASE.replace(/\/$/, '') + '/' + p.pige_id + '.webp' : null; }
   for (const p of d.programmes) {
