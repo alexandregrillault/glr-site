@@ -25,7 +25,8 @@ const IMAGES_BASE = 'https://hydqfbxdtpmbuooexekp.supabase.co/storage/v1/object/
 // Programmes qui ont une perspective dans l'espace public : clés publiques seulement, écrites par la session Pige et robots (neuf/donnees/perspectives.json,
 // tableau de clés). Fichier absent ou vide = aucune photo : les pages restent telles qu'avant. Pas de photo = pas d'image inventée (Alex, 18/12/2026).
 const PERSPECTIVES = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(ICI, 'donnees', 'perspectives.json'), 'utf8')); return new Set((Array.isArray(j) ? j : []).filter(c => /^[0-9a-f]{12}$/.test(String(c)))); } catch (e) { return new Set(); } })();
-const CONTACT = { tel: '+33614550273', telAffiche: '06 14 55 02 73', mail: 'agl@glrimmobilier.com' };
+// Coordonnées de Théophile (Alex ne veut pas être appelé : décision du 18/12/2026) ; celles d'Alex restent sur la carte des associés de l'accueil, les données structurées et les mentions légales.
+const CONTACT = { tel: '+33611518553', telAffiche: '06 11 51 85 53', mail: 'trouyer@glrimmobilier.com' };
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nb = n => n == null ? '' : Number(n).toLocaleString('fr-FR').replace(/ /g, ' ');
