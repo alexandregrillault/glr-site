@@ -16,6 +16,8 @@ const AFFICHER = { prixAPartirDe: false, prixM2: false };
 // Empreinte des scripts communs : l'adresse des scripts change dès qu'un script change, donc la page et ses scripts changent toujours ensemble (cache de 10 minutes de GitHub Pages)
 const VERSION_JS = require('crypto').createHash('sha1').update(['carte.js', 'immeuble3d.js', 'maquette.js', 'programme.js', 'visite3d.js'].map(n => fs.readFileSync(path.join(__dirname, n), 'utf8')).join('\n')).digest('hex').slice(0, 10);
 const PRIX_URL = 'https://hydqfbxdtpmbuooexekp.supabase.co/functions/v1/neuf-prix';
+// Adresse de base des perspectives des programmes (<base>/<clé>.webp, 960 × 640) pour la liste de l'accueil. Vide = pas d'image (endroit à décider avec Alex).
+const IMAGES_BASE = '';
 const CONTACT = { tel: '+33614550273', telAffiche: '06 14 55 02 73', mail: 'agl@glrimmobilier.com' };
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -870,6 +872,31 @@ villes.sort((a, b) => a.ville.localeCompare(b.ville, 'fr'));
   const texte = JSON.stringify(tous);
   fs.writeFileSync(path.join(ICI, 'contours.json'), texte);
   versionContours = require('crypto').createHash('sha1').update(texte).digest('hex').slice(0, 10);
+}
+{ // Liste des programmes de l'accueil (décision d'Alex du 18/12/2026) : « Quelle ville ? » puis les programmes un par un,
+  // sans carte, sans lien vers la fiche, sans plan, sans lot, sans prix. Un index léger + un petit fichier par ville, chargé à la demande.
+  // Seuls des textes déjà prêts à afficher sortent d'ici : aucun champ interdit ne peut passer (même contrôle que les pages ville).
+  const dirListe = path.join(ICI, 'liste');
+  fs.mkdirSync(dirListe, { recursive: true });
+  const cleImage = x => /^[0-9a-f]{12}$/.test(String(x || '')) ? String(x) : '';
+  for (const d of villes) {
+    const progs = [...d.programmes].sort((a, b) => (a.livraison_cle || '').localeCompare(b.livraison_cle || '') || (b.nb_lots_libres || 0) - (a.nb_lots_libres || 0));
+    const sortie = { ville: d.ville, cp: d.cp, nb_programmes: progs.length, nb_logements: progs.reduce((n, p) => n + (p.nb_lots_libres || 0), 0),
+      programmes: progs.map(p => {
+        const t = p.typologies || [];
+        const typos = t.length > 1 ? t[0] + ' au ' + t[t.length - 1] : (t[0] || '');
+        const liv = p.livraison ? (dejaLivre(p) ? 'déjà livré' : 'livraison ' + p.livraison.replace(/ trimestre /, ' trim. ')) : '';
+        return { n: p.nom, i: cleImage(p.pige_id), m: [typos, liv].filter(Boolean).join(' · '),
+          g: p.gare ? (p.gare_minutes_a_pied ? p.gare_minutes_a_pied + '\u00a0min à pied ' : 'à proximité ') + deGare(p.gare) : '',
+          d: p.nb_lots_libres ? pluriel(p.nb_lots_libres, 'logement disponible', 'logements disponibles') : '' };
+      }) };
+    const vus = JSON.stringify(sortie).match(/"(prix|prix_lot|lots|plan|plans|plan_url|plan_masse|commission|commission_pct|extranet|lat|lng|promoteur)"/g);
+    if (vus) throw new Error(d.slug + ' : champs interdits dans la liste de l\'accueil ' + [...new Set(vus)].join(', '));
+    fs.writeFileSync(path.join(dirListe, d.slug + '.json'), JSON.stringify(sortie));
+  }
+  // Index des villes (nom + clé), dans l'ordre alphabétique. « images » : adresse de base des perspectives (une seule constante,
+  // vide tant que l'endroit en ligne n'est pas décidé : les cartes s'affichent alors sans image).
+  fs.writeFileSync(path.join(ICI, 'villes.json'), JSON.stringify({ images: IMAGES_BASE, villes: villes.map(d => [d.ville, d.slug]) }));
 }
 fs.writeFileSync(path.join(ICI, 'index.html'), pageIndex(villes));
 console.log(villes.length + ' pages ville fabriquées : ' + villes.map(d => d.slug).join(', '));

@@ -62,6 +62,14 @@ Par ville, trois relevés à fournir en plus du JSON (le robot) : contour de la 
 
 À savoir avant de généraliser (état au 25/11/2026) : Colombes est en **vraies données** depuis le 25/11/2026 (21 programmes, lues dans la base par `neuf/publier.js` avec la clé publique ; la liste des villes fabriquées est `donnees/villes-publiees.json`, à défaut Colombes seule) ; la maquette et le décor autour de l'immeuble sont génériques (forme réelle, orientation et vrais voisins inconnus) ; la fluidité sur un vrai téléphone n'a pas été mesurée ; `carte.js` garde en sommeil le code de l'ancienne vue quartier, à supprimer si Alex confirme.
 
+## Liste des programmes d'une ville sur l'accueil — décision d'Alex du 18/12/2026
+
+Alex : « il faut pas qu'ils puissent rentrer dans les plans, etc. Ils peuvent voir qu'on a tous les programmes » ; « il y a juste tous les programmes qui sont listés un par un » ; « mettre juste la tête du programme ».
+
+- Bloc « Tous les programmes neufs de votre ville » (`#programmes`, juste sous le haut de page de `index.html`) : champ « Quelle ville ? » (suggestions au clavier), puis les programmes de la ville **un par un** : image en tête, nom, typologies, livraison (« déjà livré »), transport, logements disponibles, un bouton « Recevoir les plans et les prix » vers `/rdv/?v=theophile&p=<programme>`. Rien d'autre : pas de carte, pas de lien vers la fiche, pas de plan, pas de lot, pas de prix, aucun nom de promoteur. Ville sans programme : message simple et bouton de rendez-vous.
+- Données : `fabriquer.js` fabrique `neuf/villes.json` (nom + clé de chaque ville fabriquée, et `images`) et un petit fichier `neuf/liste/<ville>.json` par ville, chargé à la demande. Ce sont des textes déjà prêts à afficher ; la fabrication refuse tout champ interdit (prix, plan, lot, commission, promoteur, coordonnées). Les villes sont celles qui ont une page `/neuf/` (278 au 18/12/2026) : les 297 fichiers de `donnees/` en comptent 295 avec une ville, dont 17 sans logement à montrer.
+- Images : la constante `IMAGES_BASE` de `fabriquer.js` donne l'adresse de base des perspectives (`<base>/<clé publique>.webp`, 960 × 640, une par programme, sans logo de promoteur, préparées par la session Pige et robots). **Vide tant qu'Alex n'a pas décidé de l'endroit en ligne** : les cartes s'affichent alors sans image, et une image absente est retirée toute seule. Aucune image n'est dans le dépôt. « Perspectives non contractuelles » s'affiche sous la liste seulement quand des images sont affichées.
+
 ## Vérifier avant de commiter
 
 Même recette que le CRM : `node --check` sur chaque bloc `<script>` (le script est dans `../glrimmobilier/CLAUDE.md`), rendu Playwright en 390 px et en bureau, et pour une page client, un passage avec des données simulées (`?t=` + réponse `?data=1` interceptée).
