@@ -496,7 +496,7 @@ function pageVille(d) {
   const url = `${SITE}/neuf/${d.slug}/`;
   const titre = `Immobilier neuf à ${d.ville} (${d.cp}) : ${c.nb_programmes} programmes | GLR Immobilier`;
   const description = `${c.nb_programmes} programmes neufs et ${nb(c.nb_lots_libres)} logements disponibles à ${d.ville}` +
-    (AFFICHER.prixM2 && c.prix_m2_moyen ? `, ${euros(c.prix_m2_moyen)}/m² en moyenne` : '') + `. Programmes, typologies et livraisons mis à jour chaque semaine ; plans à voir sur la fiche de chaque programme.`;
+    (AFFICHER.prixM2 && c.prix_m2_moyen ? `, ${euros(c.prix_m2_moyen)}/m² en moyenne` : '') + `. Programmes, typologies et livraisons mis à jour chaque semaine ; plans présentés en rendez-vous.`;
   const typosFiltre = ['T1', 'T2', 'T3', 'T4', 'T5+'].filter(t => d.programmes.some(p => (p.typologies || []).includes(t)));
   // Programmes « picking » (sans mandat, source picking ; les « nomandat » ne sont jamais fournis) : en fin de liste, grille sur demande.
   const progs = [...d.programmes].sort((a, b) => (a.picking ? 1 : 0) - (b.picking ? 1 : 0) || (a.livraison_cle || '').localeCompare(b.livraison_cle || '') || (b.nb_lots_libres || 0) - (a.nb_lots_libres || 0));
@@ -551,7 +551,7 @@ ${progsDemande.map(carteProgramme).join('\n')}
   </details>
 
   <section class="contact-bas" id="contact">
-    <p>Les plans se voient sur la fiche de chaque programme. Une question ? <a href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a> · <a href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans et prix à ' + d.ville)}">Écrire</a></p>
+    <p>Les plans sont présentés en rendez-vous avec un conseiller. Une question ? <a href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a> · <a href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans et prix à ' + d.ville)}">Écrire</a></p>
   </section>
   <p class="note">Disponibilités relevées le ${dateFr(d.maj)} ; elles changent chaque semaine et sont confirmées par votre conseiller.</p>
 </main>
@@ -624,7 +624,7 @@ function pageProgramme(d, p) {
   const surfaces = ss.length ? (Math.round(Math.min(...ss)) === Math.round(Math.max(...ss)) ? Math.round(ss[0]) + '\u00a0m²' : Math.round(Math.min(...ss)) + ' à ' + Math.round(Math.max(...ss)) + '\u00a0m²') : '';
   const etage = e => e == null ? 'non précisé' : e === 0 ? 'RDC' : e + (e === 1 ? 'er' : 'e');
   const plan2d = (p.logements || []).some(l => l.p2d && l.id); // au moins un logement a un plan du promoteur (jamais d'adresse : seulement ce drapeau)
-  const acces = (IMMEUBLE_3D && !!p.visite_3d) || plan2d || p.pm === true; // formulaire d'accès à la place de « appelez-nous »
+  const acces = typos.length > 0; // formulaire d'accès à la place de « appelez-nous »
   const idsPlan = (p.logements || []).filter(l => l.p2d && l.id).map(l => l.id).join(',');
   // Zone de l'immeuble 3D en haut de fiche (les plans et visites de logement s'ouvrent dans un volet sous leur ligne, construit par visite3d.js)
   const zoneDocs = () => `<div class="immeuble3d" id="visite3d">
@@ -633,7 +633,7 @@ function pageProgramme(d, p) {
     </div><div class="acces-hote" id="acces-imm"></div>`;
   const tableau = t => `<section class="typo"><h3>${esc(t)} · ${pluriel(groupes[t].length, 'logement', 'logements')}</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  ${groupes[t].sort((a, b) => (a.surface || 0) - (b.surface || 0)).map(l => `<tr id="l-${esc(l.id == null ? '' : l.id)}"><td>${l.surface != null ? nb(l.surface) + '\u00a0m²' : '—'}</td><td>${etage(l.etage)}</td><td>${esc(l.exterieur || '—')}</td><td class="prix-lot" data-lot="${esc(l.id == null ? '' : l.id)}" data-s="${l.surface || ''}">…</td><td class="plan"><div class="actions-lot">${(l.p2d || (IMMEUBLE_3D && p.visite_3d && l.v3d)) && l.id ? `<button type="button" class="lien-visite" data-voir="${esc(l.id)}">Voir</button>` : ''}${acces && l.id ? `<button type="button" class="lien-selection" data-sel="${esc(l.id)}" aria-pressed="false">Ajouter à ma sélection</button>` : ''}</div></td></tr>`).join('\n  ')}
+  ${groupes[t].sort((a, b) => (a.surface || 0) - (b.surface || 0)).map(l => `<tr id="l-${esc(l.id == null ? '' : l.id)}"><td>${l.surface != null ? nb(l.surface) + '\u00a0m²' : '—'}</td><td>${etage(l.etage)}</td><td>${esc(l.exterieur || '—')}</td><td class="prix-lot" data-lot="${esc(l.id == null ? '' : l.id)}" data-s="${l.surface || ''}">…</td><td class="plan"><div class="actions-lot">${IMMEUBLE_3D && (l.p2d || (p.visite_3d && l.v3d)) && l.id ? `<button type="button" class="lien-visite" data-voir="${esc(l.id)}">Voir</button>` : ''}${acces && l.id ? `<button type="button" class="lien-selection" data-sel="${esc(l.id)}" aria-pressed="false">Ajouter à ma sélection</button>` : ''}</div></td></tr>`).join('\n  ')}
   </tbody></table></section>`;
   const typosLigne = typos.length > 1 ? typos[0] + ' au ' + typos[typos.length - 1] : typos[0] || '';
   const dispo = (p.dispositifs || []).filter(x => !/LLI|LMNP/i.test(x));
@@ -722,9 +722,9 @@ function pageProgramme(d, p) {
 ${acces ? '<div class="barre-sel" id="barre-sel" hidden><button type="button">Ma sélection <b id="barre-n"></b></button></div>' : ''}
 ${acces ? `<section class="contact-bas" id="compte" data-p="${esc(p.pige_id || '')}" data-lots="${esc((p.logements || []).filter(l => IMMEUBLE_3D && l.v3d && l.id).map(l => l.id).join(','))}" data-plans="${esc(idsPlan)}">
     <p>Une question sur ce programme ? <a href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a> · <a href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans de ' + p.nom + ' à ' + d.ville)}">Écrire</a></p>
-    <div class="acces" id="acces" hidden>
-      <h3 id="acces-titre">Voir le plan</h3>
-      <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+    <div class="acces" id="acces">
+      <h3 id="acces-titre">Voir les plans avec un conseiller</h3>
+      <p class="acces-sous">Les plans se présentent en rendez-vous, en direct avec un conseiller. Laissez-nous vos coordonnées : nous vous rappelons.</p>
       <style>.form3d .accord{min-height:44px;padding:4px 0}.form3d .accord input{margin:0;width:24px;height:24px}.form3d input:not([type=checkbox]),.form3d button.plein{min-height:44px}</style>
       <form id="f3d" class="form3d" novalidate data-prog="${esc(p.nom)}" data-ville="${esc(d.ville)}">
         <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
@@ -734,13 +734,14 @@ ${acces ? `<section class="contact-bas" id="compte" data-p="${esc(p.pige_id || '
         <label class="accord"><input name="accord" type="checkbox"><span>J\u2019accepte d\u2019être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
         <label class="accord"><input name="accord_promoteurs" type="checkbox"><span>J\u2019accepte que GLR Immobilier transmette mes coordonnées aux promoteurs des programmes neufs de cette ville, afin d\u2019enregistrer ma demande auprès d\u2019eux.</span></label>
         <p class="erreur3d" id="f3d-err" role="alert"></p>
-        <button type="submit" class="plein">Voir le plan</button>
+        <button type="submit" class="plein">Être rappelé</button>
       </form>
       <p class="acces-contact">Vous préférez nous parler ? <a href="tel:${CONTACT.tel}">Appeler</a> · <a href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans de ' + p.nom + ' à ' + d.ville)}">Écrire</a></p>
     </div>
+    <div class="acces-ok" id="f3d-ok" hidden><h3>Merci, c’est noté.</h3><p>Un conseiller GLR Immobilier vous rappelle. Vous pouvez aussi choisir tout de suite un créneau : les plans vous sont présentés en rendez-vous.</p><p class="rdv-fiche"><a href="/rdv/?v=theophile&amp;p=${encodeURIComponent(p.nom + ' à ' + d.ville)}">Prendre rendez-vous avec un conseiller</a></p></div>
   </section>` : `  <section class="appel" id="compte">
-    <h2>Voir les plans de ces logements</h2>
-    <p>Les plans de chaque logement sont réservés à votre espace client. Il se crée en une minute ; en attendant, appelez-nous et nous vous les envoyons.</p>
+    <h2>Parler de ce programme</h2>
+    <p>Les plans sont présentés en rendez-vous, en direct avec un conseiller. Appelez-nous ou écrivez-nous.</p>
     <div class="boutons"><a class="plein" href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a><a class="creux" href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans de ' + p.nom + ' à ' + d.ville)}">Écrire un e-mail</a></div>
   </section>`}
   <p class="note" id="mention-tva" hidden>* TVA 5,5 % : prix réservé aux acheteurs éligibles, sous conditions de ressources.</p>
@@ -777,7 +778,7 @@ function pageIndex(villes) {
   const DV = villes.map(d => ({ ...donneesVille(d, true), c: undefined })); // les contours (1,2 Mo) sont dans /neuf/contours.json, chargé par la carte
   const V = villes.map(d => ({ v: d.ville, s: d.slug, cp: d.cp, k: sansAccent(d.ville + ' ' + d.cp),
     r: `${pluriel(d.chiffres.nb_programmes, 'programme', 'programmes')} · ${nb(d.chiffres.nb_lots_libres)} logements disponibles` }));
-  return `${tete({ titre: 'Immobilier neuf en Île-de-France : tous les programmes par ville | GLR Immobilier', description: 'Cherchez une ville et voyez tous ses programmes neufs sur la carte : logements disponibles, typologies, livraisons. Plans à voir sur la fiche de chaque programme.', url, test, carte: true })}
+  return `${tete({ titre: 'Immobilier neuf en Île-de-France : tous les programmes par ville | GLR Immobilier', description: 'Cherchez une ville et voyez tous ses programmes neufs sur la carte : logements disponibles, typologies, livraisons. Plans présentés en rendez-vous.', url, test, carte: true })}
 <main>
   <p class="fil"><a href="/">Accueil</a> › Immobilier neuf</p>
   <h1>Tous les programmes neufs, ville par ville</h1>

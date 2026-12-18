@@ -26,17 +26,18 @@
     var m = parseFloat(String(tr.cells[0].textContent).replace(',', '.')), et = tr.cells[1] ? tr.cells[1].textContent.trim() : '';
     return 'Voir le plan' + (typo ? ' du ' + typo : ' du logement') + (m ? ' de ' + Math.round(m) + '\u00a0m\u00b2' : '') + (et && et !== 'non précisé' ? ', ' + (et === 'RDC' ? 'rez-de-chaussée' : et + ' étage') : '');
   }
+  var basOuvert = true; // formulaire de demande de rappel, visible en bas de fiche tant qu'aucune demande n'est partie
   function cacherAcces(gardeAttente) {
     if (!acces || !accesBas) return;
     if (acces.parentNode !== accesBas) accesBas.appendChild(acces);
-    acces.hidden = true;
+    acces.hidden = !basOuvert;
     if (!gardeAttente) { attente = null; abandonnerDedans(); }
   }
   // hote : élément où poser le formulaire ; lot : logement demandé (pour le titre) ou 'masse'
   function versFormulaire(t, hote, lot) {
     if (!acces || !hote) return;
-    var ti = document.getElementById('acces-titre'); if (ti) ti.textContent = lot === 'masse' ? 'Voir le plan de masse' : lot === 'selection' ? 'Parler de ma s\u00e9lection avec un conseiller' : titreLogement(lot);
-    var bt = acces.querySelector('button[type=submit]'); if (bt) bt.textContent = lot === 'selection' ? '\u00catre recontact\u00e9' : 'Voir le plan';
+    var ti = document.getElementById('acces-titre'); if (ti) ti.textContent = lot === 'masse' ? 'Voir le plan de masse' : lot === 'selection' ? 'Parler de ma s\u00e9lection avec un conseiller' : 'Voir les plans avec un conseiller';
+    var bt = acces.querySelector('button[type=submit]'); if (bt) bt.textContent = lot === 'masse' ? 'Voir le plan' : '\u00catre rappel\u00e9';
     var e = document.getElementById('f3d-err'); if (e) e.textContent = (t && /expir/.test(t)) ? t : '';
     hote.appendChild(acces); acces.hidden = false; debut = Date.now();
     var r = acces.getBoundingClientRect();
@@ -492,14 +493,15 @@
     fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { if (r.status === 429) throw new Error('429'); return r.json().then(function (j) { if (!r.ok || !j || !jetonValide(j.jeton)) throw new Error('x'); return j; }); })
       .then(function (j) {
-        ecrireJeton(j.jeton); go.disabled = false; go.textContent = conseiller ? '\u00catre recontact\u00e9' : 'Voir le plan';
+        ecrireJeton(j.jeton); go.disabled = false; go.textContent = (attente && attente.masse) ? 'Voir le plan' : '\u00catre rappel\u00e9';
         document.getElementById('f3d-err').textContent = '';
         if (conseiller) { attente = null; cacherAcces(true); var ok = document.getElementById('sel-ok'); if (ok) ok.hidden = false; return; }
-        var a = attente; attente = null; cacherAcces(true); // le logement ou le plan demandé s'ouvre là où le client a touché ; sinon l'immeuble
-        if (a && a.masse) ouvrirMasse(); else if (a && a.dedans) ouvrirDedans(a.lot); else if (a) { ouvrirLot(a.lot, a.mode); if (a.dedansAussi) montrerDansImmeuble(a.lot); } else if (haut) ouvrirImmeuble(false);
+        var a = attente; attente = null; basOuvert = false; cacherAcces(true); // demande envoyée : message de remerciement + bouton de rendez-vous ; le plan de masse s'ouvre si c'est lui qui était demandé
+        var mer = document.getElementById('f3d-ok'); if (mer) mer.hidden = false;
+        if (a && a.masse) ouvrirMasse();
       })
       .catch(function (e) {
-        go.disabled = false; go.textContent = conseiller ? '\u00catre recontact\u00e9' : 'Voir le plan';
+        go.disabled = false; go.textContent = (attente && attente.masse) ? 'Voir le plan' : conseiller ? '\u00catre recontact\u00e9' : '\u00catre rappel\u00e9';
         err.textContent = e.message === '429' ? 'Trop d’envois d’un coup : réessayez dans quelques minutes.' : 'L’envoi n’a pas marché. Réessayez, ou appelez-nous.';
       });
   }
