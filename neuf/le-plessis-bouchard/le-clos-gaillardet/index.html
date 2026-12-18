@@ -452,11 +452,14 @@ footer a{color:var(--discret)}
     <div class="acces" id="acces" hidden>
       <h3 id="acces-titre">Voir le plan</h3>
       <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <style>.form3d .accord{min-height:44px;padding:4px 0}.form3d .accord input{margin:0;width:24px;height:24px}.form3d input:not([type=checkbox]),.form3d button.plein{min-height:44px}</style>
       <form id="f3d" class="form3d" novalidate data-prog="Le Clos Gaillardet" data-ville="Le Plessis-Bouchard">
         <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>Nom<input name="nom" autocomplete="family-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
         <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <label class="accord"><input name="accord_promoteurs" type="checkbox"><span>J’accepte que GLR Immobilier transmette mes coordonnées aux promoteurs des programmes neufs de cette ville, afin d’enregistrer ma demande auprès d’eux.</span></label>
         <p class="erreur3d" id="f3d-err" role="alert"></p>
         <button type="submit" class="plein">Voir le plan</button>
       </form>
@@ -469,8 +472,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"a13178e6cec1","t":"T2","s":41.8,"e":0,"x":"","n":"2002"},{"i":"6392f52853fb","t":"T2","s":43.5,"e":1,"x":"","n":"2106"},{"i":"7664035254ac","t":"T3","s":60,"e":1,"x":"","n":"2107"},{"i":"c399b0add13d","t":"T3","s":60.25,"e":1,"x":"","n":"2111"},{"i":"eef371411dd6","t":"T3","s":62.2,"e":1,"x":"","n":"2101"},{"i":"c4ae77f1f1c4","t":"T3","s":62.95,"e":1,"x":"","n":"2109"},{"i":"c5c2c4cff5d8","t":"T3","s":63,"e":2,"x":"","n":"2208"},{"i":"2afd65d5f565","t":"T3","s":66.25,"e":1,"x":"","n":"2104"},{"i":"8f0c12480f77","t":"T3","s":66.65,"e":1,"x":"","n":"2108"},{"i":"7f01d1ec1af5","t":"T4","s":79.5,"e":0,"x":"","n":"2008"},{"i":"5a6ed3bd7626","t":"T4","s":80.4,"e":2,"x":"","n":"2209"},{"i":"8e9aac1cddd4","t":"T4","s":80.8,"e":0,"x":"","n":"2005"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=c1fd63b2d5" defer></script>
-<script src="/neuf/visite3d.js?v=c1fd63b2d5" defer></script>
+<script src="/neuf/programme.js?v=482356b207" defer></script>
+<script src="/neuf/visite3d.js?v=482356b207" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

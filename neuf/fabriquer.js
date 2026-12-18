@@ -709,11 +709,14 @@ ${acces ? `<section class="contact-bas" id="compte" data-p="${esc(p.pige_id || '
     <div class="acces" id="acces" hidden>
       <h3 id="acces-titre">Voir le plan</h3>
       <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <style>.form3d .accord{min-height:44px;padding:4px 0}.form3d .accord input{margin:0;width:24px;height:24px}.form3d input:not([type=checkbox]),.form3d button.plein{min-height:44px}</style>
       <form id="f3d" class="form3d" novalidate data-prog="${esc(p.nom)}" data-ville="${esc(d.ville)}">
         <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>Nom<input name="nom" autocomplete="family-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
         <label class="accord"><input name="accord" type="checkbox"><span>J\u2019accepte d\u2019être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <label class="accord"><input name="accord_promoteurs" type="checkbox"><span>J\u2019accepte que GLR Immobilier transmette mes coordonnées aux promoteurs des programmes neufs de cette ville, afin d\u2019enregistrer ma demande auprès d\u2019eux.</span></label>
         <p class="erreur3d" id="f3d-err" role="alert"></p>
         <button type="submit" class="plein">Voir le plan</button>
       </form>

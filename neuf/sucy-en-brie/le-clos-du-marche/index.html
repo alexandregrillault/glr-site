@@ -445,11 +445,14 @@ footer a{color:var(--discret)}
     <div class="acces" id="acces" hidden>
       <h3 id="acces-titre">Voir le plan</h3>
       <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <style>.form3d .accord{min-height:44px;padding:4px 0}.form3d .accord input{margin:0;width:24px;height:24px}.form3d input:not([type=checkbox]),.form3d button.plein{min-height:44px}</style>
       <form id="f3d" class="form3d" novalidate data-prog="Le Clos Du Marché" data-ville="Sucy-en-Brie">
         <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>Nom<input name="nom" autocomplete="family-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
         <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <label class="accord"><input name="accord_promoteurs" type="checkbox"><span>J’accepte que GLR Immobilier transmette mes coordonnées aux promoteurs des programmes neufs de cette ville, afin d’enregistrer ma demande auprès d’eux.</span></label>
         <p class="erreur3d" id="f3d-err" role="alert"></p>
         <button type="submit" class="plein">Voir le plan</button>
       </form>
@@ -462,8 +465,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"f89600f06b53","t":"T3","s":63.32,"e":2,"x":"Extérieur","n":"E B207"},{"i":"4476fed76f63","t":"T3","s":64.26,"e":1,"x":"Extérieur","n":"E B106"},{"i":"8777945a1912","t":"T3","s":66.94,"e":3,"x":"Extérieur","n":"E A306"},{"i":"6f8953c78dc6","t":"T3","s":69.92,"e":1,"x":"Extérieur","n":"E B101"},{"i":"7e0ce57d68f4","t":"T3","s":70.64,"e":1,"x":"Extérieur","n":"E A106"},{"i":"b6324c86a0d6","t":"T3","s":70.65,"e":2,"x":"Extérieur","n":"E A206"},{"i":"524864ce7db9","t":"T3","s":72.81,"e":5,"x":"Extérieur","n":"E B502"},{"i":"a1cdac7776ad","t":"T4","s":78.66,"e":1,"x":"Extérieur","n":"E A103"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=c1fd63b2d5" defer></script>
-<script src="/neuf/visite3d.js?v=c1fd63b2d5" defer></script>
+<script src="/neuf/programme.js?v=482356b207" defer></script>
+<script src="/neuf/visite3d.js?v=482356b207" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

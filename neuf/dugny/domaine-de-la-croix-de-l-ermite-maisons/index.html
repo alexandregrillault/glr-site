@@ -458,11 +458,14 @@ footer a{color:var(--discret)}
     <div class="acces" id="acces" hidden>
       <h3 id="acces-titre">Voir le plan</h3>
       <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <style>.form3d .accord{min-height:44px;padding:4px 0}.form3d .accord input{margin:0;width:24px;height:24px}.form3d input:not([type=checkbox]),.form3d button.plein{min-height:44px}</style>
       <form id="f3d" class="form3d" novalidate data-prog="Domaine de la Croix de l&#39;Ermite - Maisons" data-ville="Dugny">
         <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>Nom<input name="nom" autocomplete="family-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
         <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <label class="accord"><input name="accord_promoteurs" type="checkbox"><span>J’accepte que GLR Immobilier transmette mes coordonnées aux promoteurs des programmes neufs de cette ville, afin d’enregistrer ma demande auprès d’eux.</span></label>
         <p class="erreur3d" id="f3d-err" role="alert"></p>
         <button type="submit" class="plein">Voir le plan</button>
       </form>
@@ -475,8 +478,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"3c7acd5511a9","t":"T4","s":80.59,"e":0,"x":"Extérieur","n":"M29"},{"i":"6f798dc29485","t":"T4","s":80.6,"e":0,"x":"Extérieur","n":"M28"},{"i":"7844b5f9c651","t":"T4","s":80.79,"e":0,"x":"Extérieur","n":"M12"},{"i":"01f40047ac39","t":"T4","s":83.28,"e":0,"x":"Extérieur","n":"M35"},{"i":"1cd32ef9209d","t":"T4","s":83.28,"e":0,"x":"Extérieur","n":"M25"},{"i":"52ce90f902bb","t":"T4","s":83.28,"e":0,"x":"Extérieur","n":"M24"},{"i":"5a1bdcccd708","t":"T4","s":83.28,"e":0,"x":"Extérieur","n":"M33"},{"i":"5c651fa0db83","t":"T4","s":83.28,"e":0,"x":"Extérieur","n":"M34"},{"i":"9f77aa100598","t":"T4","s":83.28,"e":0,"x":"Extérieur","n":"M31"},{"i":"cb8d76b0bece","t":"T4","s":83.28,"e":0,"x":"Extérieur","n":"M30"},{"i":"f1ac1abd9082","t":"T4","s":83.28,"e":0,"x":"Extérieur","n":"M32"},{"i":"066ecd42784e","t":"T4","s":83.6,"e":0,"x":"Extérieur","n":"M15"},{"i":"0f16ddc47629","t":"T4","s":83.6,"e":0,"x":"Extérieur","n":"M9"},{"i":"2d8918137afb","t":"T4","s":83.6,"e":0,"x":"Extérieur","n":"M17"},{"i":"585910521158","t":"T4","s":83.6,"e":0,"x":"Extérieur","n":"M16"},{"i":"6c33b5d5d6bd","t":"T4","s":83.6,"e":0,"x":"Extérieur","n":"M8"},{"i":"99a78ff208f7","t":"T4","s":83.6,"e":0,"x":"Extérieur","n":"M11"},{"i":"cb016609e87c","t":"T4","s":83.6,"e":0,"x":"Extérieur","n":"M10"},{"i":"ffb557e9307c","t":"T4","s":83.6,"e":0,"x":"Extérieur","n":"M14"},{"i":"1a1b867263c2","t":"T5+","s":92.44,"e":0,"x":"Extérieur","n":"M36"},{"i":"d5042c26f4e4","t":"T5+","s":93.17,"e":0,"x":"Extérieur","n":"M18"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=c1fd63b2d5" defer></script>
-<script src="/neuf/visite3d.js?v=c1fd63b2d5" defer></script>
+<script src="/neuf/programme.js?v=482356b207" defer></script>
+<script src="/neuf/visite3d.js?v=482356b207" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

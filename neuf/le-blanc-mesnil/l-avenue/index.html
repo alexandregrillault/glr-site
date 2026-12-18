@@ -467,11 +467,14 @@ footer a{color:var(--discret)}
     <div class="acces" id="acces" hidden>
       <h3 id="acces-titre">Voir le plan</h3>
       <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <style>.form3d .accord{min-height:44px;padding:4px 0}.form3d .accord input{margin:0;width:24px;height:24px}.form3d input:not([type=checkbox]),.form3d button.plein{min-height:44px}</style>
       <form id="f3d" class="form3d" novalidate data-prog="L&#39;avenue" data-ville="Le Blanc-Mesnil">
         <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>Nom<input name="nom" autocomplete="family-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
         <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <label class="accord"><input name="accord_promoteurs" type="checkbox"><span>J’accepte que GLR Immobilier transmette mes coordonnées aux promoteurs des programmes neufs de cette ville, afin d’enregistrer ma demande auprès d’eux.</span></label>
         <p class="erreur3d" id="f3d-err" role="alert"></p>
         <button type="submit" class="plein">Voir le plan</button>
       </form>
@@ -484,8 +487,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"453704df478d","t":"T1","s":30.21,"e":2,"x":"","n":"A210"},{"i":"9bfc772c0947","t":"T1","s":33.28,"e":1,"x":"","n":"C112"},{"i":"d22effcc00cf","t":"T1","s":34.71,"e":3,"x":"","n":"A301"},{"i":"f16b18032b76","t":"T1","s":35.24,"e":1,"x":"","n":"B112"},{"i":"d3a370b96ba8","t":"T2","s":41.66,"e":null,"x":"","n":"C004"},{"i":"c743915d5ded","t":"T2","s":42.53,"e":null,"x":"Extérieur","n":"C010"},{"i":"cee468b861cf","t":"T2","s":45.04,"e":null,"x":"","n":"B005"},{"i":"eedc1546080e","t":"T2","s":45.04,"e":null,"x":"","n":"C005"},{"i":"bae6c174f2c5","t":"T2","s":45.86,"e":2,"x":"Extérieur","n":"C203"},{"i":"bbe131361dea","t":"T2","s":49.07,"e":null,"x":"Extérieur","n":"C003"},{"i":"d84ea0f103be","t":"T2","s":55.92,"e":null,"x":"Extérieur","n":"C007"},{"i":"f37b681abe92","t":"T2","s":57.66,"e":null,"x":"Extérieur","n":"B007"},{"i":"022b78735e44","t":"T3","s":58.96,"e":3,"x":"Extérieur","n":"D306"},{"i":"21e8baa0aa57","t":"T3","s":59.87,"e":4,"x":"Extérieur","n":"D401"},{"i":"84dd60c55736","t":"T3","s":60.37,"e":3,"x":"Extérieur","n":"D307"},{"i":"e9a0e6099ea3","t":"T3","s":60.37,"e":1,"x":"Extérieur","n":"D107"},{"i":"cb03815b8dc9","t":"T3","s":60.56,"e":3,"x":"Extérieur","n":"B302"},{"i":"01496623caa1","t":"T3","s":69.59,"e":4,"x":"Extérieur","n":"C403"},{"i":"0742f2962417","t":"T4","s":71.86,"e":4,"x":"Extérieur","n":"D402"},{"i":"ddd46477cadf","t":"T4","s":86.34,"e":4,"x":"Extérieur","n":"C401"},{"i":"c91625a0f427","t":"T4","s":86.49,"e":4,"x":"Extérieur","n":"B406"},{"i":"9ed25ea30369","t":"T4","s":87.57,"e":4,"x":"Extérieur","n":"A403"},{"i":"a62e534c79cd","t":"T4","s":88.57,"e":4,"x":"Extérieur","n":"B401"},{"i":"e6d434f64115","t":"T4","s":90.97,"e":4,"x":"Extérieur","n":"A406"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=c1fd63b2d5" defer></script>
-<script src="/neuf/visite3d.js?v=c1fd63b2d5" defer></script>
+<script src="/neuf/programme.js?v=482356b207" defer></script>
+<script src="/neuf/visite3d.js?v=482356b207" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;

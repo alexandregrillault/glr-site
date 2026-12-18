@@ -463,16 +463,31 @@
     ev.preventDefault();
     try { envoyer(); } catch (e) { var er = document.getElementById('f3d-err'); if (er) er.textContent = 'L\u2019envoi n\u2019a pas marché. Réessayez, ou appelez-nous.'; }
   });
+  // Numéro français valide : 10 chiffres commençant par 0 (ou +33), sans suite évidente (06 00 00 00 00, 0612345678, 0123456789...).
+  function telValide(t) {
+    var c = String(t).replace(/\D/g, '');
+    if (c.indexOf('0033') === 0) c = c.slice(2);
+    if (c.indexOf('330') === 0 && c.length === 12) c = '0' + c.slice(3); else if (c.indexOf('33') === 0 && c.length === 11) c = '0' + c.slice(2);
+    if (!/^0[1-9]\d{8}$/.test(c)) return false;
+    var r = c.slice(2);
+    if (/^(\d)\1{7}$/.test(r)) return false;                 // un seul chiffre répété
+    if (/^(\d\d)\1{3}$/.test(r)) return false;               // deux chiffres répétés
+    var m = true, w = true; for (var i = 1; i < r.length; i++) { var x = (+r[i] - +r[i - 1] + 10) % 10; if (x !== 1) m = false; if (x !== 9) w = false; }
+    return !(m || w);                                          // suite montante ou descendante
+  }
   function envoyer() {
     var err = document.getElementById('f3d-err'), go = f.querySelector('button[type=submit]');
     function v(n) { var e = f.elements[n]; return e && e.value ? String(e.value).trim() : ''; } // un champ absent ne fait jamais planter l'envoi
-    var d = { action: 'inscrire', prenom: v('prenom'), telephone: v('telephone'), email: v('email'), accord: !!(f.elements.accord && f.elements.accord.checked), p: prog,
+    var d = { action: 'inscrire', prenom: v('prenom'), nom: v('nom'), accord_promoteurs: !!(f.elements.accord_promoteurs && f.elements.accord_promoteurs.checked), telephone: v('telephone'), email: v('email'), accord: !!(f.elements.accord && f.elements.accord.checked), p: prog,
       programme: f.getAttribute('data-prog') || '', ville: f.getAttribute('data-ville') || '', societe: '', hp_glr: '', delai_ms: Date.now() - debut };
     var conseiller = !!(attente && attente.conseiller); if (conseiller && selection.length) d.selection = selection.slice();
     if (!d.prenom) { err.textContent = 'Indiquez votre prénom.'; return; }
-    if (d.telephone.replace(/\D/g, '').length < 9) { err.textContent = 'Indiquez un numéro de téléphone valide.'; return; }
+    if (!d.nom) { err.textContent = 'Indiquez votre nom.'; return; }
+    if (!d.telephone.replace(/\D/g, '')) { err.textContent = 'Indiquez votre numéro de téléphone.'; return; }
+    if (!telValide(d.telephone)) { err.textContent = 'Ce numéro ne semble pas valide.'; return; }
     if (!/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(d.email)) { err.textContent = d.email ? 'L’adresse e-mail ne semble pas valide.' : 'Indiquez votre e-mail.'; return; }
     if (!d.accord) { err.textContent = 'Cochez la case pour que votre conseiller puisse vous recontacter.'; return; }
+    if (!d.accord_promoteurs) { err.textContent = 'Cochez la deuxième case pour que nous puissions enregistrer votre demande auprès des promoteurs.'; return; }
     err.textContent = ''; go.disabled = true; go.textContent = 'Envoi…';
     fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { if (r.status === 429) throw new Error('429'); return r.json().then(function (j) { if (!r.ok || !j || !jetonValide(j.jeton)) throw new Error('x'); return j; }); })

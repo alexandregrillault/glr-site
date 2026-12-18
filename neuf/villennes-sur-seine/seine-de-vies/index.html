@@ -474,11 +474,14 @@ footer a{color:var(--discret)}
     <div class="acces" id="acces" hidden>
       <h3 id="acces-titre">Voir le plan</h3>
       <p class="acces-sous">Créez votre accès en une minute. Un conseiller GLR Immobilier pourra vous rappeler pour vous aider.</p>
+      <style>.form3d .accord{min-height:44px;padding:4px 0}.form3d .accord input{margin:0;width:24px;height:24px}.form3d input:not([type=checkbox]),.form3d button.plein{min-height:44px}</style>
       <form id="f3d" class="form3d" novalidate data-prog="Seine De Vies" data-ville="Villennes-sur-Seine">
         <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
-        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>Nom<input name="nom" autocomplete="family-name" maxlength="80" required></label>
+        <label>Téléphone<input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
         <label class="accord"><input name="accord" type="checkbox"><span>J’accepte d’être recontacté par GLR Immobilier au sujet de ce programme.</span></label>
+        <label class="accord"><input name="accord_promoteurs" type="checkbox"><span>J’accepte que GLR Immobilier transmette mes coordonnées aux promoteurs des programmes neufs de cette ville, afin d’enregistrer ma demande auprès d’eux.</span></label>
         <p class="erreur3d" id="f3d-err" role="alert"></p>
         <button type="submit" class="plein">Voir le plan</button>
       </form>
@@ -491,8 +494,8 @@ footer a{color:var(--discret)}
 <footer>GLR Immobilier — logements neufs en Île-de-France · <a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a></footer>
 <script type="application/json" id="logements-data">[{"i":"1a05295da276","t":"T1","s":26.45,"e":1,"x":"","n":"09102"},{"i":"f5628e1c1ec0","t":"T1","s":27.87,"e":1,"x":"","n":"10108"},{"i":"483110504618","t":"T1","s":31.4,"e":0,"x":"Jardin","n":"09001"},{"i":"26b9b8688c9c","t":"T2","s":38.2,"e":2,"x":"Loggia","n":"10202"},{"i":"83cc525f9764","t":"T2","s":38.2,"e":3,"x":"Loggia","n":"10302"},{"i":"fc00434c05d3","t":"T2","s":38.2,"e":0,"x":"Jardin","n":"10002"},{"i":"53329c09bd56","t":"T2","s":39.97,"e":1,"x":"Loggia","n":"10104"},{"i":"2b1db3a32bde","t":"T2","s":40.57,"e":3,"x":"Terrasse","n":"09306"},{"i":"a01181242c54","t":"T3","s":57.68,"e":0,"x":"Jardin","n":"09002"},{"i":"593cdb1993f7","t":"T3","s":57.97,"e":0,"x":"Jardin","n":"09009"},{"i":"3fb2b1c7df19","t":"T3","s":58.82,"e":1,"x":"Balcon","n":"09109"},{"i":"08ccfe366a7a","t":"T3","s":59.66,"e":3,"x":"Balcon","n":"10306"},{"i":"2fde9b999707","t":"T3","s":59.66,"e":2,"x":"Balcon","n":"10206"},{"i":"71dc9534f99d","t":"T3","s":59.73,"e":3,"x":"Balcon","n":"10303"},{"i":"c10521ab671e","t":"T3","s":59.73,"e":2,"x":"Balcon","n":"10203"},{"i":"82acc3972ef9","t":"T3","s":67.14,"e":3,"x":"Loggia","n":"09304"},{"i":"569277862ef0","t":"T3","s":67.57,"e":2,"x":"Loggia","n":"09207"},{"i":"e25c69af061f","t":"T4","s":77.89,"e":1,"x":"Balcon","n":"10107"},{"i":"7e8dc73f3fe5","t":"T4","s":80.88,"e":3,"x":"Loggia","n":"10301"},{"i":"1b3b51018bbe","t":"T4","s":83.94,"e":null,"x":"Jardin","n":"M09"},{"i":"faea0a9f6040","t":"T4","s":83.94,"e":null,"x":"Jardin","n":"M08"},{"i":"21ffc408d489","t":"T4","s":86.22,"e":null,"x":"Jardin","n":"M04"},{"i":"ceefce3ed58e","t":"T4","s":86.22,"e":null,"x":"Jardin","n":"M03"},{"i":"45b3d20b0bb6","t":"T5+","s":95.46,"e":null,"x":"Jardin","n":"M01"},{"i":"8f9c55516bed","t":"T5+","s":95.46,"e":null,"x":"Jardin","n":"M05"},{"i":"d7a61ed15122","t":"T5+","s":95.46,"e":null,"x":"Jardin","n":"M14"},{"i":"f6f760424155","t":"T5+","s":95.46,"e":null,"x":"Jardin","n":"M17"},{"i":"fa8611367d8d","t":"T5+","s":95.46,"e":null,"x":"Jardin","n":"M15"}]</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script src="/neuf/programme.js?v=c1fd63b2d5" defer></script>
-<script src="/neuf/visite3d.js?v=c1fd63b2d5" defer></script>
+<script src="/neuf/programme.js?v=482356b207" defer></script>
+<script src="/neuf/visite3d.js?v=482356b207" defer></script>
 <script>
 (function(){var cs=document.querySelectorAll('td.prix-lot'),eu=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 var poser=function(j){j=j||{};var a=j.prix||{},b=j.prix_tva_reduite||{};window.GLR_PRIX=a;window.GLR_PRIX_R=b;var deux=false;
