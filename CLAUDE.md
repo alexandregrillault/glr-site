@@ -77,7 +77,7 @@ Alex (il parle de la dénonciation automatique des visiteurs qui remplissent le 
 
 - Champs (gabarit `fabriquer.js`, envoi dans `visite3d.js`) : Prénom, **Nom** (obligatoire, `name="nom"`), Téléphone, E-mail, case 1 (recontact par GLR), **case 2 obligatoire** « J'accepte que GLR Immobilier transmette mes coordonnées aux promoteurs des programmes neufs de cette ville, afin d'enregistrer ma demande auprès d'eux. » (`name="accord_promoteurs"`, texte à faire valider par Alex). Toujours aucun champ caché.
 - Téléphone contrôlé dans la page (`telValide`) : français, 10 chiffres commençant par 0 (ou +33), refus d'un seul chiffre répété (06 00 00 00 00), de deux chiffres répétés et des suites montantes ou descendantes (0612345678, 0123456789) : « Ce numéro ne semble pas valide. ».
-- L'envoi à `plans-3d` transmet `nom` et `accord_promoteurs` en plus. La fonction en ligne (version 10) ignore les champs en trop, mais ne les utilise pas encore : tant que la session CRM n'a pas déployé la suivante, le nom n'est pas enregistré et le contrôle du téléphone n'existe que côté page. La page ne doit pas être poussée avant ce déploiement.
+- L'envoi à `plans-3d` transmet `nom` et `accord_promoteurs` en plus. `plans-3d` version 11, en ligne depuis le 18/12/2026, enregistre le nom dans `nom_famille`, refuse un envoi sans nom ou sans la case « promoteurs », et contrôle aussi le téléphone (422 `telephone_invalide`) : le contrôle de la page n'est plus le seul.
 
 ## Vérifier avant de commiter
 
