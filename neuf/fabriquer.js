@@ -17,7 +17,10 @@ const AFFICHER = { prixAPartirDe: false, prixM2: false };
 const VERSION_JS = require('crypto').createHash('sha1').update(['carte.js', 'immeuble3d.js', 'maquette.js', 'programme.js', 'visite3d.js'].map(n => fs.readFileSync(path.join(__dirname, n), 'utf8')).join('\n')).digest('hex').slice(0, 10);
 const PRIX_URL = 'https://hydqfbxdtpmbuooexekp.supabase.co/functions/v1/neuf-prix';
 // Adresse de base des perspectives des programmes (<base>/<clé>.webp, 960 × 640) pour la liste de l'accueil. Vide = pas d'image (endroit à décider avec Alex).
-const IMAGES_BASE = '';
+const IMAGES_BASE = 'https://hydqfbxdtpmbuooexekp.supabase.co/storage/v1/object/public/perspectives/';
+// Programmes qui ont une perspective dans l'espace public : clés publiques seulement, écrites par la session Pige et robots (neuf/donnees/perspectives.json,
+// tableau de clés). Fichier absent ou vide = aucune photo : les pages restent telles qu'avant. Pas de photo = pas d'image inventée (Alex, 18/12/2026).
+const PERSPECTIVES = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(ICI, 'donnees', 'perspectives.json'), 'utf8')); return new Set((Array.isArray(j) ? j : []).filter(c => /^[0-9a-f]{12}$/.test(String(c)))); } catch (e) { return new Set(); } })();
 const CONTACT = { tel: '+33614550273', telAffiche: '06 14 55 02 73', mail: 'agl@glrimmobilier.com' };
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -495,6 +498,7 @@ function pageVille(d) {
   // Programmes « picking » (sans mandat, source picking ; les « nomandat » ne sont jamais fournis) : en fin de liste, grille sur demande.
   const progs = [...d.programmes].sort((a, b) => (a.picking ? 1 : 0) - (b.picking ? 1 : 0) || (a.livraison_cle || '').localeCompare(b.livraison_cle || '') || (b.nb_lots_libres || 0) - (a.nb_lots_libres || 0));
   const progsVente = progs.filter(p => !p.picking), progsDemande = progs.filter(p => p.picking);
+  const progsAvec = progsVente.filter(p => p.image), progsSans = progsVente.filter(p => !p.image), melange = progsAvec.length > 0 && progsSans.length > 0; // photos d'abord en grille, les autres en liste simple dessous
   const dv = donneesVille(d, true);
   const ld = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -512,9 +516,13 @@ function pageVille(d) {
   ${dv.p.length ? blocCarte(false, dv.p.some(x => x.k)) : ''}
   ${typosFiltre.length > 1 ? `<div class="filtres" role="group" aria-label="Filtrer par taille"><button type="button" aria-pressed="true" data-t="">Tous</button>${typosFiltre.map(t => `<button type="button" aria-pressed="false" data-t="${t}">${t}</button>`).join('')}</div>` : ''}
   <div class="liste">
-${progsVente.map(carteProgramme).join('\n')}
-  </div>
-  <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>${d.programmes.some(x => x.image) ? '\n  <p class="note-persp">Perspectives non contractuelles.</p>\n  <style>.note-persp{font-size:.8rem;color:var(--discret);margin:10px 0 0}.prog-i{display:block;margin:-16px -16px 4px;aspect-ratio:3/2;overflow:hidden;border-radius:8px 8px 0 0;background:var(--teinte,#DCE7EC)}.prog-i img{display:block;width:100%;height:100%;object-fit:cover}</style>' : ''}
+${(melange ? progsAvec : progsVente).map(carteProgramme).join('\n')}
+  </div>${melange ? `
+  <div class="autres-sans" id="autres-sans"><h2 class="autres-t">Autres programmes à ${esc(d.ville)}</h2>
+  <div class="liste-compacte">
+${progsSans.map(carteProgramme).join('\n')}
+  </div></div>` : ''}
+  <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>${d.programmes.some(x => x.image) ? '\n  <p class="note-persp">Perspectives non contractuelles.</p>\n  <style>.note-persp{font-size:.8rem;color:var(--discret);margin:10px 0 0}.prog-i{display:block;margin:-16px -16px 4px;aspect-ratio:3/2;overflow:hidden;border-radius:8px 8px 0 0;background:var(--teinte,#DCE7EC)}.prog-i img{display:block;width:100%;height:100%;object-fit:cover}.autres-t{font-family:var(--display);font-weight:500;font-size:1.3rem;margin:2rem 0 .8rem}.liste-compacte{display:grid;border:1px solid var(--trait);border-radius:8px;background:var(--carte);overflow:hidden}.liste-compacte .prog{border:0;border-radius:0;border-bottom:1px solid var(--trait);padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline}.liste-compacte .prog:last-child{border-bottom:0}.liste-compacte .prog h3{grid-column:1;font-size:1.1rem}.liste-compacte .prog .meta{grid-column:1;margin:0}.liste-compacte .prog .bas{grid-column:2;grid-row:1/3;border:0;padding:0;margin:0;align-self:center}.liste-compacte .prog h3 a{display:inline-block;padding:10px 0}@media(max-width:700px){.liste-compacte .prog{grid-template-columns:1fr}.liste-compacte .prog .bas{grid-column:1;grid-row:auto;padding-top:4px}}</style>' + (melange ? "\n  <script>(function(){var g=document.getElementById('autres-sans');document.querySelectorAll('.filtres button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){g.style.display=[].some.call(g.querySelectorAll('.prog'),function(c){return c.style.display!=='none'})?'':'none'})})})})();</script>" : '') : ''}
   ${progsDemande.length ? `<details class="autres"><summary>${pluriel(progsDemande.length, 'autre programme', 'autres programmes')} : grille sur demande</summary><div class="liste">
 ${progsDemande.map(carteProgramme).join('\n')}
   </div></details>` : ''}
@@ -842,7 +850,7 @@ const villes = fs.readdirSync(dossier).filter(f => f.endsWith('.json') && VILLES
   { const vrais = new Set(d.programmes.map(p => String(p.promoteur || '').trim()).filter(n => n && !COMMERCIALISATEURS.test(n)));
     for (const p of d.programmes) p.promoteur = '';
     // Perspective du programme (une par programme, <IMAGES_BASE>/<clé publique>.webp) ; absente tant que IMAGES_BASE est vide.
-    for (const p of d.programmes) p.image = IMAGES_BASE && /^[0-9a-f]{12}$/.test(String(p.pige_id || '')) ? IMAGES_BASE.replace(/\/$/, '') + '/' + p.pige_id + '.webp' : null; }
+    for (const p of d.programmes) p.image = IMAGES_BASE && PERSPECTIVES.has(String(p.pige_id || '')) ? IMAGES_BASE.replace(/\/$/, '') + '/' + p.pige_id + '.webp' : null; }
   for (const p of d.programmes) {
     if (p.picking || !(p.logements || []).length) continue;
     p.nb_lots_libres = p.logements.length;
