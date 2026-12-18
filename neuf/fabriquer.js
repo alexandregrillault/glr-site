@@ -624,7 +624,7 @@ function pageProgramme(d, p) {
   const surfaces = ss.length ? (Math.round(Math.min(...ss)) === Math.round(Math.max(...ss)) ? Math.round(ss[0]) + '\u00a0m²' : Math.round(Math.min(...ss)) + ' à ' + Math.round(Math.max(...ss)) + '\u00a0m²') : '';
   const etage = e => e == null ? 'non précisé' : e === 0 ? 'RDC' : e + (e === 1 ? 'er' : 'e');
   const plan2d = (p.logements || []).some(l => l.p2d && l.id); // au moins un logement a un plan du promoteur (jamais d'adresse : seulement ce drapeau)
-  const acces = !!p.visite_3d || plan2d || p.pm === true; // formulaire d'accès à la place de « appelez-nous »
+  const acces = (IMMEUBLE_3D && !!p.visite_3d) || plan2d || p.pm === true; // formulaire d'accès à la place de « appelez-nous »
   const idsPlan = (p.logements || []).filter(l => l.p2d && l.id).map(l => l.id).join(',');
   // Zone de l'immeuble 3D en haut de fiche (les plans et visites de logement s'ouvrent dans un volet sous leur ligne, construit par visite3d.js)
   const zoneDocs = () => `<div class="immeuble3d" id="visite3d">
@@ -633,7 +633,7 @@ function pageProgramme(d, p) {
     </div><div class="acces-hote" id="acces-imm"></div>`;
   const tableau = t => `<section class="typo"><h3>${esc(t)} · ${pluriel(groupes[t].length, 'logement', 'logements')}</h3>
   <table class="lots"><thead><tr><th>Surface</th><th>Étage</th><th>Extérieur</th><th>Prix</th><th></th></tr></thead><tbody>
-  ${groupes[t].sort((a, b) => (a.surface || 0) - (b.surface || 0)).map(l => `<tr id="l-${esc(l.id == null ? '' : l.id)}"><td>${l.surface != null ? nb(l.surface) + '\u00a0m²' : '—'}</td><td>${etage(l.etage)}</td><td>${esc(l.exterieur || '—')}</td><td class="prix-lot" data-lot="${esc(l.id == null ? '' : l.id)}" data-s="${l.surface || ''}">…</td><td class="plan"><div class="actions-lot">${(l.p2d || (p.visite_3d && l.v3d)) && l.id ? `<button type="button" class="lien-visite" data-voir="${esc(l.id)}">Voir</button>` : ''}${acces && l.id ? `<button type="button" class="lien-selection" data-sel="${esc(l.id)}" aria-pressed="false">Ajouter à ma sélection</button>` : ''}</div></td></tr>`).join('\n  ')}
+  ${groupes[t].sort((a, b) => (a.surface || 0) - (b.surface || 0)).map(l => `<tr id="l-${esc(l.id == null ? '' : l.id)}"><td>${l.surface != null ? nb(l.surface) + '\u00a0m²' : '—'}</td><td>${etage(l.etage)}</td><td>${esc(l.exterieur || '—')}</td><td class="prix-lot" data-lot="${esc(l.id == null ? '' : l.id)}" data-s="${l.surface || ''}">…</td><td class="plan"><div class="actions-lot">${(l.p2d || (IMMEUBLE_3D && p.visite_3d && l.v3d)) && l.id ? `<button type="button" class="lien-visite" data-voir="${esc(l.id)}">Voir</button>` : ''}${acces && l.id ? `<button type="button" class="lien-selection" data-sel="${esc(l.id)}" aria-pressed="false">Ajouter à ma sélection</button>` : ''}</div></td></tr>`).join('\n  ')}
   </tbody></table></section>`;
   const typosLigne = typos.length > 1 ? typos[0] + ' au ' + typos[typos.length - 1] : typos[0] || '';
   const dispo = (p.dispositifs || []).filter(x => !/LLI|LMNP/i.test(x));
@@ -663,9 +663,10 @@ function pageProgramme(d, p) {
       <p class="chapo">${p.picking ? 'Nous pouvons vous obtenir la grille de ce programme sur demande.' : `${p.promoteur ? 'Un programme ' + esc(p.promoteur) : 'Un programme neuf'}${p.quartier ? ', quartier ' + esc(p.quartier) : ''}${p.livraison ? (dejaLivre(p) ? ', déjà livré' : ', livré au ' + esc(p.livraison)) : ''}.`}</p>
     </div>
   </header>
-  ${!IMMEUBLE_3D && p.image ? `<figure class="perspective perspective-tete"><style>.perspective-tete{margin:0 0 1.2rem;max-width:860px}.perspective-tete img{aspect-ratio:3/2;object-fit:cover;max-height:520px}</style><img src="${esc(p.image)}" alt="Perspective de ${esc(p.nom)}" width="960" height="640" onerror="this.parentNode.remove()"><figcaption>Perspective du promoteur, non contractuelle.</figcaption></figure>` : ''}
   ${avantages}
-  ${typos.length ? `<section class="immeuble" id="immeuble">${!IMMEUBLE_3D && p.pm !== true ? '<style>@media(min-width:960px){.immeuble{display:block}}</style>' : ''}
+  <p class="rdv-fiche"><style>.rdv-fiche{margin:0 0 1.4rem}.rdv-fiche a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--bleu);color:#fff;font-weight:600;text-decoration:none}</style><a href="/rdv/?v=theophile&amp;p=${encodeURIComponent(p.nom + ' à ' + d.ville)}">Prendre rendez-vous avec un conseiller</a></p>
+  ${!IMMEUBLE_3D && p.image ? `<figure class="perspective perspective-tete"><style>.perspective-tete{margin:0 0 1.2rem;max-width:860px}.perspective-tete img{aspect-ratio:3/2;object-fit:cover;max-height:520px}</style><img src="${esc(p.image)}" alt="Perspective de ${esc(p.nom)}" width="960" height="640" onerror="this.parentNode.remove()"><figcaption>Perspective du promoteur, non contractuelle.</figcaption></figure>` : ''}
+  ${typos.length ? `<section class="immeuble" id="immeuble">${!IMMEUBLE_3D ? '<style>@media(min-width:960px){.immeuble{display:block}}</style>' : ''}
    ${p.pm === true ? `<div class="colonne-imm"><div class="onglets3d onglets-masse">${IMMEUBLE_3D ? `<button type="button" data-masse="vue" aria-pressed="true">${p.visite_3d ? 'Immeuble 3D' : 'Maquette'}</button>` : ''}<button type="button" data-masse="masse" aria-pressed="false">Plan de masse</button></div>
    <div class="vue vue-masse"><div class="immeuble3d volet3d"><p class="etat3d" hidden></p><iframe title="Plan de masse de ${esc(p.nom)}" allow="fullscreen"></iframe><div class="planbox" hidden><div class="pagesplan" hidden><button type="button" data-page="prec">Page précédente</button><span></span><button type="button" data-page="suiv">Page suivante</button></div><img alt="Plan de masse"><p class="astuce-plan">Touchez le plan pour l’agrandir.</p><a class="ouvrir-plan" target="_blank" rel="noopener" hidden>Ouvrir le plan de masse</a></div></div><div class="acces-hote" id="acces-masse"></div></div>` : ''}
    ${IMMEUBLE_3D ? `
@@ -719,7 +720,7 @@ function pageProgramme(d, p) {
   </section>
   ${IMMEUBLE_3D && p.image ? `<figure class="perspective"><img src="${esc(p.image)}" alt="Perspective de ${esc(p.nom)}" loading="lazy"><figcaption>Perspective du promoteur, non contractuelle.</figcaption></figure>` : ''}` : `<h2>Les logements</h2><p>La grille de ce programme est envoyée sur demande.</p>`}
 ${acces ? '<div class="barre-sel" id="barre-sel" hidden><button type="button">Ma sélection <b id="barre-n"></b></button></div>' : ''}
-${acces ? `<section class="contact-bas" id="compte" data-p="${esc(p.pige_id || '')}" data-lots="${esc((p.logements || []).filter(l => l.v3d && l.id).map(l => l.id).join(','))}" data-plans="${esc(idsPlan)}">
+${acces ? `<section class="contact-bas" id="compte" data-p="${esc(p.pige_id || '')}" data-lots="${esc((p.logements || []).filter(l => IMMEUBLE_3D && l.v3d && l.id).map(l => l.id).join(','))}" data-plans="${esc(idsPlan)}">
     <p>Une question sur ce programme ? <a href="tel:${CONTACT.tel}">Appeler le ${CONTACT.telAffiche}</a> · <a href="mailto:${CONTACT.mail}?subject=${encodeURIComponent('Plans de ' + p.nom + ' à ' + d.ville)}">Écrire</a></p>
     <div class="acces" id="acces" hidden>
       <h3 id="acces-titre">Voir le plan</h3>

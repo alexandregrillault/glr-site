@@ -440,7 +440,7 @@
     if (t.closest('#sel-parler')) { attente = { conseiller: true }; versFormulaire('', document.getElementById('acces-sel'), 'selection'); return; }
     if (t.closest('#barre-sel')) { var zs = document.getElementById('selection'); if (zs) zs.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var b = t.closest('[data-masse]');
-    if (b) { ev.preventDefault(); if (b.getAttribute('data-masse') === 'masse') ouvrirMasse(); else fermerMasse(); return; }
+    if (b) { ev.preventDefault(); if (bloc && bloc.classList.contains('masse-on')) { cacherAcces(); fermerMasse(); } else ouvrirMasse(); return; } // un seul bouton « Plan de masse » : un appui ouvre, le suivant ferme (plus d'onglet immeuble depuis le 18/12/2026)
     b = t.closest('[data-voir]');
     if (b) { ev.preventDefault(); var lv = b.getAttribute('data-voir'); choisiLot = lv; survolLot = null; majPastille(); montrerDansImmeuble(lv); ouvrirLot(lv, bas && bas.ouvert && bas.ouvert.indexOf('plan:') === 0 ? 'plan' : 'visite'); if (!lireJeton() && attente && attente.lot === lv) attente.dedansAussi = true; return; } // un volet est déjà ouvert : on reste sur le même onglet
     b = t.closest('[data-3d]');
