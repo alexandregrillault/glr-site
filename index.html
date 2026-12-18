@@ -444,23 +444,9 @@ footer{padding-block:clamp(52px,6vw,76px);font-size:.9rem;color:var(--muted);bac
 #vsug{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;z-index:5;background:var(--surface);border:1px solid var(--line);border-top:0;max-height:264px;overflow:auto}
 #vsug li{min-height:44px;display:flex;align-items:center;padding:.5rem 1rem;cursor:pointer}
 #vsug li:hover,#vsug li.on{background:var(--glr-wash)}
-#vres{margin-top:2.6rem}
-.vhead h3{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);margin:0;line-height:1.1}
-.vhead h3 small{font-family:var(--body);font-size:.5em;color:var(--muted)}
-.vhead p{color:var(--muted);margin:.3rem 0 0}
-.pgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:1.6rem}
-.pg{background:var(--surface);border:1px solid var(--line);padding:1.3rem 1.3rem 1.2rem;display:flex;flex-direction:column}
-.pg-i{margin:-1.3rem -1.3rem 1.1rem;aspect-ratio:3/2;overflow:hidden;background:var(--glr-wash)}
-.pg-i img{display:block;width:100%;height:100%;object-fit:cover}
-.pg h3{font-family:var(--display);font-weight:500;font-size:1.35rem;line-height:1.15;margin:0 0 .5rem;color:var(--glr)}
-.pg p{margin:0;font-size:.93rem}
-.pg-t{color:var(--muted);margin-top:.15rem!important}
-.pg-b{margin-top:auto;padding-top:1rem;display:flex;flex-direction:column;gap:.7rem}
-.pg-d{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze)}
-.pg .btn,.vvide .btn{min-height:44px;justify-content:center;text-align:center;font-size:.7rem;padding:.8rem 1rem}
-.vvide{background:var(--surface);border:1px solid var(--line);padding:1.4rem;max-width:640px;margin-top:1.6rem}
-.vvide p{margin:0 0 1rem}
-.prog-ville .vnote{color:var(--muted);font-size:.88rem;margin:1.6rem 0 0;max-width:62ch}
+.vmsg{margin:.8rem 0 0;color:var(--muted);font-size:.95rem}
+.vtous{margin:1.6rem 0 0}
+.vtous .btn{min-height:44px}
 </style>
 </head>
 <body>
@@ -470,6 +456,7 @@ footer{padding-block:clamp(52px,6vw,76px);font-size:.9rem;color:var(--muted);bac
   <div class="wrap nav-in">
     <a class="brand" href="#top"><b>GLR</b><span>Immobilier</span></a>
     <nav class="nav-links" id="navlinks">
+      <a href="/neuf/">Programmes neufs</a>
       <a href="#pourquoi">Pourquoi GLR</a>
       <a href="#methode">Notre méthode</a>
       <a href="#services">Nos services</a>
@@ -515,52 +502,27 @@ footer{padding-block:clamp(52px,6vw,76px);font-size:.9rem;color:var(--muted);bac
 <section class="prog-ville" id="programmes"><div class="wrap">
 <p class="eyebrow">Nos programmes</p>
 <h2 class="display">Tous les programmes neufs<br>de <em class="gold">votre ville</em>.</h2>
-<p class="lede">Tapez votre ville : nous vous montrons les programmes que nous commercialisons, avec leurs livraisons et leurs disponibilités.</p>
-<div class="vsearch"><label for="vq">Quelle ville ?</label><input id="vq" type="text" autocomplete="off" placeholder="Ex. : Colombes, Asnières-sur-Seine, Annecy…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vsug">
-<ul id="vsug" role="listbox" aria-label="Villes proposées" hidden></ul></div>
-<div id="vres" aria-live="polite"></div>
+<p class="lede">Tapez votre ville : vous accédez à la page de votre ville, avec tous les programmes que nous commercialisons, leurs perspectives, leurs livraisons et leurs disponibilités.</p>
+<form class="vsearch" action="/neuf/" onsubmit="return false"><label for="vq">Quelle ville ?</label><input id="vq" type="text" autocomplete="off" placeholder="Ex. : Colombes, Asnières-sur-Seine, Annecy…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vsug">
+<ul id="vsug" role="listbox" aria-label="Villes proposées" hidden></ul>
+<p class="vmsg" id="vmsg" role="status"></p></form>
+<p class="vtous"><a class="btn ghost" href="/neuf/">Voir toutes les villes</a></p>
 </div></section>
 <script>
 (function(){
-var q=document.getElementById("vq"),u=document.getElementById("vsug"),r=document.getElementById("vres");
+var q=document.getElementById("vq"),u=document.getElementById("vsug"),m=document.getElementById("vmsg");
 if(!q||!window.fetch)return;
-var V=null,IMG="",cur=-1,RDV="/rdv/?v=theophile";
+var V=null,cur=-1;
 function n(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function charger(f){if(V)return f();fetch("/neuf/villes.json").then(function(x){return x.json()}).then(function(j){V=j.villes||[];IMG=j.images||"";f()}).catch(function(){V=[];f()})}
+function charger(f){if(V)return f();fetch("/neuf/villes.json").then(function(x){return x.json()}).then(function(j){V=j.villes||[];f()}).catch(function(){V=[];f()})}
 function fermer(){u.hidden=true;q.setAttribute("aria-expanded","false");q.removeAttribute("aria-activedescendant");cur=-1}
+function aller(v){location.href="/neuf/"+v[1]+"/"}
 function proposer(){
-  var k=n(q.value);u.innerHTML="";r.innerHTML="";if(!k){fermer();return}
-  var m=V.filter(function(v){return n(v[0]).indexOf(k)===0}).concat(V.filter(function(v){var a=n(v[0]);return a.indexOf(k)>0})).slice(0,8);
-  if(!m.length){fermer();vide(q.value.trim());return}
-  m.forEach(function(v,i){var li=el("li",null,v[0]);li.id="vs"+i;li.setAttribute("role","option");li.onmousedown=function(e){e.preventDefault();choisir(v)};u.appendChild(li)});
+  var k=n(q.value);u.innerHTML="";m.textContent="";if(!k){fermer();return}
+  var r=V.filter(function(v){return n(v[0]).indexOf(k)===0}).concat(V.filter(function(v){return n(v[0]).indexOf(k)>0})).slice(0,8);
+  if(!r.length){fermer();m.textContent="Pas encore de page pour cette ville. Un conseiller peut vous renseigner : ";var l=document.createElement("a");l.href="/rdv/?v=theophile";l.textContent="prendre rendez-vous";l.style.cssText="color:var(--glr);text-decoration:underline;display:inline-block;min-height:44px;line-height:44px";m.appendChild(l);return}
+  r.forEach(function(v,i){var li=document.createElement("li");li.textContent=v[0];li.id="vs"+i;li.setAttribute("role","option");li.onmousedown=function(e){e.preventDefault();aller(v)};u.appendChild(li)});
   u.hidden=false;q.setAttribute("aria-expanded","true");cur=-1;
-}
-function vide(nom){
-  r.innerHTML="";var b=el("div","vvide");
-  b.appendChild(el("p",null,"Nous n'avons pas encore de programme neuf à vous montrer"+(nom?" pour « "+nom+" »":"")+". Dites-nous ce que vous cherchez : un conseiller vous répond."));
-  var a=el("a","btn",nom?"Prendre rendez-vous avec un conseiller":"Prendre rendez-vous");a.href=RDV;b.appendChild(a);r.appendChild(b);
-}
-function carte(p){
-  var c=el("article","pg");
-  if(IMG&&p.i){var w=el("div","pg-i"),im=new Image();im.alt="Perspective de "+p.n;im.width=960;im.height=640;im.loading="lazy";
-    im.onerror=function(){if(w.parentNode)w.parentNode.removeChild(w);var x=r.querySelectorAll(".pg-i").length;var nt=r.querySelector(".vnote span");if(nt)nt.hidden=!x};
-    im.src=IMG.replace(/\/$/,"")+"/"+p.i+".webp";w.appendChild(im);c.appendChild(w)}
-  c.appendChild(el("h3",null,p.n));
-  if(p.m)c.appendChild(el("p","pg-m",p.m));
-  if(p.g)c.appendChild(el("p","pg-t",p.g));
-  var b=el("div","pg-b");if(p.d)b.appendChild(el("span","pg-d",p.d));
-  var a=el("a","btn","Recevoir les plans et les prix");a.href=RDV+"&p="+encodeURIComponent(p.n);b.appendChild(a);c.appendChild(b);return c}
-function choisir(v){
-  q.value=v[0];fermer();r.innerHTML="";
-  fetch("/neuf/liste/"+encodeURIComponent(v[1])+".json").then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(d){
-    r.innerHTML="";var h=el("div","vhead"),t=el("h3",null,d.ville+" ");t.appendChild(el("small",null,"("+d.cp+")"));h.appendChild(t);
-    h.appendChild(el("p",null,d.nb_programmes+(d.nb_programmes>1?" programmes neufs":" programme neuf")+" · "+d.nb_logements+(d.nb_logements>1?" logements disponibles":" logement disponible")));r.appendChild(h);
-    if(!d.programmes.length){vide(d.ville);return}
-    var g=el("div","pgl");d.programmes.forEach(function(p){g.appendChild(carte(p))});r.appendChild(g);
-    var nt=el("p","vnote","Les plans, les surfaces et les prix détaillés sont envoyés par votre conseiller après un court échange.");
-    if(IMG){nt.appendChild(document.createElement("br"));nt.appendChild(el("span",null,"Perspectives non contractuelles."))}r.appendChild(nt);
-  }).catch(function(){vide(v[0])});
 }
 q.addEventListener("input",function(){charger(proposer)});
 q.addEventListener("focus",function(){charger(function(){})});
@@ -569,9 +531,8 @@ q.addEventListener("keydown",function(e){
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(u.hidden||!li.length)return;e.preventDefault();
     cur=e.key==="ArrowDown"?(cur+1)%li.length:(cur<=0?li.length-1:cur-1);
     li.forEach(function(x,i){x.classList.toggle("on",i===cur);x.setAttribute("aria-selected",i===cur)});q.setAttribute("aria-activedescendant",li[cur].id)}
-  else if(e.key==="Enter"){e.preventDefault();var k=n(q.value);var m=V&&V.filter(function(v){return n(v[0])===k})[0];
-    if(cur>=0&&li[cur]){var t=li[cur].textContent;choisir(V.filter(function(v){return v[0]===t})[0])}
-    else if(m)choisir(m);else if(li.length===1){var t1=li[0].textContent;choisir(V.filter(function(v){return v[0]===t1})[0])}}
+  else if(e.key==="Enter"){e.preventDefault();if(!V)return;var t=li.length?li[cur>=0?cur:0].textContent:"";var k=n(q.value);
+    var v=V.filter(function(x){return x[0]===t})[0]||V.filter(function(x){return n(x[0])===k})[0];if(v&&(cur>=0||li.length===1||n(v[0])===k))aller(v)}
   else if(e.key==="Escape")fermer();
 });
 q.addEventListener("blur",function(){setTimeout(fermer,150)});

@@ -477,8 +477,9 @@ function carteProgramme(p) {
     p.gare ? (p.gare_minutes_a_pied ? p.gare_minutes_a_pied + '\u00a0min ' : '') + deGare(p.gare) : ''].filter(Boolean).join(' · ');
   const prix = AFFICHER.prixAPartirDe && p.prix_a_partir_de != null && !p.picking ? `<span class="prix"><small>à partir de</small>${euros(p.prix_a_partir_de)}</span>` : '';
   const dispo = p.picking ? '<span class="dispo">Grille sur demande</span>' : (p.nb_lots_libres ? `<span class="dispo">${pluriel(p.nb_lots_libres, 'logement disponible', 'logements disponibles')}</span>` : '');
+  const photo = p.image ? `<a class="prog-i" href="${esc(p.slug)}/" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" width="960" height="640" loading="lazy" onerror="this.parentNode.remove()"></a>` : '';
   return `<article class="prog" data-typos="${esc((p.typologies || []).join(' '))}">
-  <h3><a href="${esc(p.slug)}/">${esc(p.nom)}</a></h3>
+  ${photo}<h3><a href="${esc(p.slug)}/">${esc(p.nom)}</a></h3>
   ${meta ? `<p class="meta">${esc(meta)}</p>` : ''}
   ${prix || dispo ? `<div class="bas">${prix}${dispo}</div>` : ''}
 </article>`;
@@ -513,7 +514,7 @@ function pageVille(d) {
   <div class="liste">
 ${progsVente.map(carteProgramme).join('\n')}
   </div>
-  <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>
+  <p class="vide">Aucun programme avec cette taille de logement en ce moment.</p>${d.programmes.some(x => x.image) ? '\n  <p class="note-persp">Perspectives non contractuelles.</p>\n  <style>.note-persp{font-size:.8rem;color:var(--discret);margin:10px 0 0}.prog-i{display:block;margin:-16px -16px 4px;aspect-ratio:3/2;overflow:hidden;border-radius:8px 8px 0 0;background:var(--teinte,#DCE7EC)}.prog-i img{display:block;width:100%;height:100%;object-fit:cover}</style>' : ''}
   ${progsDemande.length ? `<details class="autres"><summary>${pluriel(progsDemande.length, 'autre programme', 'autres programmes')} : grille sur demande</summary><div class="liste">
 ${progsDemande.map(carteProgramme).join('\n')}
   </div></details>` : ''}
@@ -836,7 +837,9 @@ const villes = fs.readdirSync(dossier).filter(f => f.endsWith('.json') && VILLES
   // Jamais de nom de promoteur ni de commercialisateur sur les pages (décision d'Alex du 25/11/2026). On garde seulement le nombre de
   // vrais promoteurs (commercialisateurs exclus), compté avant d'effacer les noms, ou celui déjà écrit dans le fichier.
   { const vrais = new Set(d.programmes.map(p => String(p.promoteur || '').trim()).filter(n => n && !COMMERCIALISATEURS.test(n)));
-    for (const p of d.programmes) p.promoteur = ''; }
+    for (const p of d.programmes) p.promoteur = '';
+    // Perspective du programme (une par programme, <IMAGES_BASE>/<clé publique>.webp) ; absente tant que IMAGES_BASE est vide.
+    for (const p of d.programmes) p.image = IMAGES_BASE && /^[0-9a-f]{12}$/.test(String(p.pige_id || '')) ? IMAGES_BASE.replace(/\/$/, '') + '/' + p.pige_id + '.webp' : null; }
   for (const p of d.programmes) {
     if (p.picking || !(p.logements || []).length) continue;
     p.nb_lots_libres = p.logements.length;
@@ -873,30 +876,16 @@ villes.sort((a, b) => a.ville.localeCompare(b.ville, 'fr'));
   fs.writeFileSync(path.join(ICI, 'contours.json'), texte);
   versionContours = require('crypto').createHash('sha1').update(texte).digest('hex').slice(0, 10);
 }
-{ // Liste des programmes de l'accueil (décision d'Alex du 18/12/2026) : « Quelle ville ? » puis les programmes un par un,
-  // sans carte, sans lien vers la fiche, sans plan, sans lot, sans prix. Un index léger + un petit fichier par ville, chargé à la demande.
-  // Seuls des textes déjà prêts à afficher sortent d'ici : aucun champ interdit ne peut passer (même contrôle que les pages ville).
-  const dirListe = path.join(ICI, 'liste');
-  fs.mkdirSync(dirListe, { recursive: true });
-  const cleImage = x => /^[0-9a-f]{12}$/.test(String(x || '')) ? String(x) : '';
-  for (const d of villes) {
-    const progs = [...d.programmes].sort((a, b) => (a.livraison_cle || '').localeCompare(b.livraison_cle || '') || (b.nb_lots_libres || 0) - (a.nb_lots_libres || 0));
-    const sortie = { ville: d.ville, cp: d.cp, nb_programmes: progs.length, nb_logements: progs.reduce((n, p) => n + (p.nb_lots_libres || 0), 0),
-      programmes: progs.map(p => {
-        const t = p.typologies || [];
-        const typos = t.length > 1 ? t[0] + ' au ' + t[t.length - 1] : (t[0] || '');
-        const liv = p.livraison ? (dejaLivre(p) ? 'déjà livré' : 'livraison ' + p.livraison.replace(/ trimestre /, ' trim. ')) : '';
-        return { n: p.nom, i: cleImage(p.pige_id), m: [typos, liv].filter(Boolean).join(' · '),
-          g: p.gare ? (p.gare_minutes_a_pied ? p.gare_minutes_a_pied + '\u00a0min à pied ' : 'à proximité ') + deGare(p.gare) : '',
-          d: p.nb_lots_libres ? pluriel(p.nb_lots_libres, 'logement disponible', 'logements disponibles') : '' };
-      }) };
-    const vus = JSON.stringify(sortie).match(/"(prix|prix_lot|lots|plan|plans|plan_url|plan_masse|commission|commission_pct|extranet|lat|lng|promoteur)"/g);
-    if (vus) throw new Error(d.slug + ' : champs interdits dans la liste de l\'accueil ' + [...new Set(vus)].join(', '));
-    fs.writeFileSync(path.join(dirListe, d.slug + '.json'), JSON.stringify(sortie));
-  }
-  // Index des villes (nom + clé), dans l'ordre alphabétique. « images » : adresse de base des perspectives (une seule constante,
-  // vide tant que l'endroit en ligne n'est pas décidé : les cartes s'affichent alors sans image).
-  fs.writeFileSync(path.join(ICI, 'villes.json'), JSON.stringify({ images: IMAGES_BASE, villes: villes.map(d => [d.ville, d.slug]) }));
+{ // Index des villes pour le champ « Quelle ville ? » de l'accueil (décision d'Alex du 18/12/2026) : nom + clé, ordre alphabétique.
+  // Le champ mène à la page /neuf/<ville>/ ; aucune donnée de programme ici.
+  fs.writeFileSync(path.join(ICI, 'villes.json'), JSON.stringify({ villes: villes.map(d => [d.ville, d.slug]) }));
+}
+{ // sitemap.xml : pages fixes + /neuf/ + les pages ville fabriquées (les fiches de programme n'y sont pas).
+  const fixes = [['', '2026-10-07'], ['parrainage/', '2026-11-12'], ['mentions-legales/', '2026-10-07']];
+  const lignes = [...fixes.map(([u, m]) => `  <url><loc>${SITE}/${u}</loc><lastmod>${m}</lastmod></url>`),
+    `  <url><loc>${SITE}/neuf/</loc><lastmod>${villes.map(d => d.maj).sort().pop()}</lastmod></url>`,
+    ...villes.map(d => `  <url><loc>${SITE}/neuf/${d.slug}/</loc><lastmod>${d.maj}</lastmod></url>`)];
+  fs.writeFileSync(path.join(ICI, '..', 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + lignes.join('\n') + '\n</urlset>\n');
 }
 fs.writeFileSync(path.join(ICI, 'index.html'), pageIndex(villes));
 console.log(villes.length + ' pages ville fabriquées : ' + villes.map(d => d.slug).join(', '));
