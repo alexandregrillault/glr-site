@@ -209,37 +209,125 @@ footer.bas a{color:var(--discret)}
 @media(min-width:760px){.vs{grid-template-columns:1fr 1fr}.vs .cell:nth-last-child(-n+2){border-bottom:0}.vs .a{border-right:1px solid var(--trait)}.zero{grid-template-columns:auto 1fr;padding:22px 26px}.pied-grille{grid-template-columns:1.4fr 1fr 1fr}}
 @media(max-width:759px){.vs .hd{display:none}.vs .cell.a small::before{content:"En direct · ";color:var(--discret)}.vs .cell.b small::before{content:"Avec GLR · ";color:var(--bleu)}.vs .cell.b{border-bottom:3px solid var(--trait)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ck{transition:none}}
+
+header.haut{position:sticky;top:0;z-index:50;background:rgba(244,240,232,.94);backdrop-filter:blur(8px)}
+header.haut nav a.lien[aria-current]{color:var(--bleu);font-weight:600}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vu{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}.js .rv.d4{transition-delay:.32s}
+.ouv{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden;background:var(--teinte)}
+.ouv .diapo{position:absolute;inset:0}
+.ouv .diapo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 7s linear}
+.ouv .diapo img.on{opacity:1;transform:scale(1)}
+.ouv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,240,232,0) 0%,rgba(244,240,232,.5) 34%,rgba(244,240,232,.95) 62%,var(--fond) 100%)}
+.ouv .wrap{position:relative;z-index:2;width:100%;padding-top:190px;padding-bottom:36px}
+.ouv h1{max-width:17ch}
+.ouv .legende-photo{position:absolute;z-index:3;top:14px;right:16px;background:rgba(251,248,241,.92);border:1px solid var(--trait);border-radius:999px;padding:5px 12px;font-size:.8rem;color:var(--texte);text-decoration:none}
+.ouv .actions{display:flex;gap:10px;flex-wrap:wrap;margin:1rem 0 0}
+.ouv .recherche{max-width:620px}
+.bande-titre{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:1.6rem 0 .6rem}
+.bande-titre h3{font-size:1.35rem;margin:0}
+.bande{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
+.bande .photo{flex:0 0 min(78vw,300px);scroll-snap-align:start;transition:transform .25s ease,box-shadow .25s ease}
+.bande .photo:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(22,26,30,.12)}
+.bref{display:grid;gap:0;counter-reset:b;margin:0;padding:0;list-style:none;position:relative}
+.bref li{position:relative;padding:0 0 22px 46px}
+.bref li::before{counter-increment:b;content:counter(b);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem}
+.bref li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--trait)}
+.bref li:last-child::after{display:none}
+.bref b{display:block;font-family:var(--display);font-weight:500;font-size:1.12rem}
+.bref span{color:var(--discret);font-size:.95rem}
+.faq details{border-top:1px solid var(--trait)}
+.faq details:last-child{border-bottom:1px solid var(--trait)}
+.faq summary{cursor:pointer;padding:16px 0;font-family:var(--display);font-weight:500;font-size:1.15rem;min-height:44px}
+.faq p{margin:0 0 16px;color:var(--discret);max-width:70ch}
+.pc-tete{padding:46px 0 10px}
+.pc{position:relative;padding:20px 0 30px}
+.pc-rail{position:absolute;left:19px;top:0;bottom:0;width:3px;background:var(--trait);border-radius:3px}
+.pc-rail i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--bleu);border-radius:3px}
+.pc-etape{position:relative;padding:0 0 64px 58px;scroll-margin-top:140px}
+.pc-etape .num{position:absolute;left:0;top:0;width:41px;height:41px;border-radius:50%;background:var(--fond);border:2px solid var(--trait);color:var(--discret);display:flex;align-items:center;justify-content:center;font-weight:600;transition:background .4s,border-color .4s,color .4s,transform .4s}
+.pc-etape.vu .num{background:var(--bleu);border-color:var(--bleu);color:#fff;transform:scale(1.08)}
+.pc-etape .quand{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:6px 0 4px}
+.pc-etape h2{margin:0 0 .5rem}
+.pc-etape p{max-width:60ch;color:var(--discret);margin:0 0 .9rem}
+.pc-etape ul{margin:0 0 1rem;padding-left:1.1rem;color:var(--texte);max-width:60ch}
+.pc-etape li{margin:.25rem 0}
+.pc-carte{border:1px solid var(--trait);border-radius:12px;background:var(--carte);padding:12px;margin-top:8px}
+.pc-nav{position:sticky;top:69px;z-index:40;background:rgba(244,240,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+.pc-nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.pc-nav a{flex:none;text-decoration:none;font-size:.86rem;font-weight:500;color:var(--discret);padding:8px 12px;border-radius:999px;border:1px solid transparent;min-height:40px;display:inline-flex;align-items:center}
+.pc-nav a.ici{color:var(--bleu);border-color:var(--bleu);background:var(--carte)}
+.exemple{border:1px solid var(--trait);border-radius:10px;background:#fff;max-width:520px;overflow:hidden}
+.exemple div{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 14px;border-top:1px solid var(--trait);font-size:.95rem;align-items:center}
+.exemple div:first-child{border-top:0;background:var(--carte);font-weight:600}
+.exemple small{color:var(--discret);display:block}
+.exemple b{font-weight:500;color:var(--bleu);font-size:.85rem}
+@media(min-width:760px){
+  .bref{grid-template-columns:repeat(5,1fr);gap:18px}
+  .bref li{padding:44px 0 0}
+  .bref li::after{left:40px;right:-14px;top:15px;bottom:auto;width:auto;height:2px}
+  .pc-rail{left:27px}.pc-etape{padding-left:86px;padding-bottom:90px}.pc-etape .num{left:6px;width:45px;height:45px}
+  .ouv .wrap{padding-bottom:56px}
+}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.ouv .diapo img{transition:none;transform:none}}
+@media(min-width:760px){.ouv::after{background:linear-gradient(90deg,rgba(244,240,232,.97) 0%,rgba(244,240,232,.92) 36%,rgba(244,240,232,.3) 68%,rgba(244,240,232,0) 100%),linear-gradient(180deg,rgba(244,240,232,0) 72%,var(--fond) 100%)}}
 </style>
+<script>document.documentElement.className='js'</script>
 </head>
 <body id="top">
 <header class="haut"><div class="wrap">
   <a href="/" aria-label="GLR Immobilier — accueil"><img src="/logo-glr.png" alt="GLR Immobilier" width="85" height="68"></a>
-  <nav><a class="lien" href="/neuf/">Programmes neufs</a><a class="lien" href="#pourquoi">Pourquoi GLR</a><a class="lien" href="#methode">Notre accompagnement</a><a class="lien" href="/parrainage/">Parrainage</a><a class="btn petit" href="/rdv/?v=theophile">Prendre rendez-vous</a></nav>
+  <nav><a class="lien" href="/neuf/">Programmes neufs</a><a class="lien garde" href="/parcours/">Votre parcours</a><a class="lien" href="/#pourquoi">Pourquoi GLR</a><a class="lien" href="/parrainage/">Parrainage</a><a class="btn petit" href="/rdv/?v=theophile">Prendre rendez-vous</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
-  <p class="eyebrow">Immobilier neuf · Île-de-France</p>
-  <h1>Tous les programmes neufs d'Île-de-France. Sur une seule carte.</h1>
-  <p class="chapo"><b><span data-nb="p">876</span> programmes</b> dans <b><span data-nb="v">278</span> villes</b>. Chaque point bleu est un programme que nous pouvons vous présenter, au même prix qu'en direct chez le promoteur.</p>
-  <div id="carte-idf" data-points="/neuf/points.json"></div>
-  <p class="sous-carte"><a class="btn creux" href="/neuf/">Voir toutes les villes</a><a class="btn" href="/rdv/?v=theophile">Prendre rendez-vous avec un conseiller</a></p>
-</div></section>
+<section class="ouv" style="padding:0">
+  <div class="diapo" id="diapo"></div>
+  <a class="legende-photo" id="diapo-leg" href="/neuf/" hidden></a>
+  <div class="wrap">
+    <p class="eyebrow">Immobilier neuf · Île-de-France</p>
+    <h1>Tous les programmes neufs d'Île-de-France, un seul interlocuteur.</h1>
+    <p class="chapo"><b><span data-nb="p">876</span> programmes</b> dans <b><span data-nb="v">278</span> villes</b>, au même prix qu'en direct chez le promoteur.</p>
+    <div class="recherche">
+      <label for="vq">Quelle ville ?</label>
+      <div class="champ"><input id="vq" type="search" autocomplete="off" placeholder="Colombes, Massy, Saint-Denis…" role="combobox" aria-expanded="false" aria-controls="vsugg" aria-autocomplete="list"><button class="btn" type="button" id="vgo">Voir les programmes</button></div>
+      <ul class="sugg" id="vsugg" role="listbox" hidden></ul>
+    </div>
+    <p class="actions"><a class="btn creux" href="#carte">Voir la carte</a><a class="btn creux" href="/parcours/">Comment ça se passe</a></p>
+  </div>
+</section>
 
 <section class="clair"><div class="wrap">
-  <div class="chiffres">
-    <div><b data-nb="p">876</b><span>programmes neufs</span></div>
-    <div><b data-nb="v">278</b><span>villes d'Île-de-France</span></div>
-    <div><b data-nb="l">16 049</b><span>logements disponibles</span></div>
+  <div class="chiffres rv">
+    <div><b data-compte="p">876</b><span>programmes neufs</span></div>
+    <div><b data-compte="v">278</b><span>villes d'Île-de-France</span></div>
+    <div><b data-compte="l">16 049</b><span>logements disponibles</span></div>
     <div><b>0 €</b><span>d'honoraires à votre charge</span></div>
   </div>
 </div></section>
 
+<section id="carte"><div class="wrap">
+  <p class="eyebrow rv">La carte</p>
+  <h2 class="rv">Chaque point bleu est un programme que nous pouvons vous présenter.</h2>
+  <div class="filet rv"></div>
+  <div id="carte-idf" data-points="/neuf/points.json"></div>
+  <p class="sous-carte"><a class="btn creux" href="/neuf/">Voir toutes les villes</a></p>
+</div></section>
+
+<section class="clair"><div class="wrap">
+  <p class="eyebrow rv">En ce moment</p>
+  <h2 class="rv">Des programmes dans toute l'Île-de-France.</h2>
+  <div class="filet rv"></div>
+  <div id="bandes"></div>
+  <p class="note-persp">Perspectives non contractuelles.</p>
+</div></section>
+
 <section id="pourquoi"><div class="wrap">
-  <p class="eyebrow">Le comparatif</p>
-  <h2>En direct chez le promoteur, ou avec nous ?</h2>
-  <div class="filet"></div>
-  <p class="chapo">Le vendeur d'un promoteur a un catalogue à écouler : le sien. Nous n'avons aucun stock à défendre, seulement un projet à faire aboutir : le vôtre.</p>
-  <div class="vs">
+  <p class="eyebrow rv">Le comparatif</p>
+  <h2 class="rv">En direct chez le promoteur, ou avec nous ?</h2>
+  <div class="filet rv"></div>
+  <p class="chapo rv">Le vendeur d'un promoteur a un catalogue à écouler : le sien. Nous n'avons aucun stock à défendre, seulement un projet à faire aboutir : le vôtre.</p>
+  <div class="vs rv">
       <div class="hd a"><small>Sans nous</small>En direct chez le promoteur</div>
       <div class="hd b"><small>Avec nous</small>GLR Immobilier</div>
       <div class="cell a"><small>Le choix</small><p>Un seul catalogue : celui du promoteur que vous avez contacté.</p></div>
@@ -253,24 +341,51 @@ footer.bas a{color:var(--discret)}
       <div class="cell a"><small>Le coût</small><p>Aucun : la commission de commercialisation est déjà comprise dans le prix.</p></div>
       <div class="cell b"><small>Le coût</small><p>Aucun non plus : notre rémunération est payée par le promoteur, jamais par vous.</p></div>
   </div>
-  <div class="zero">
+  <div class="zero rv">
     <b>0 €</b>
     <p>En VEFA, le prix de vente est fixé par le promoteur et reste identique que vous passiez par lui ou par nous : la commission de commercialisation est déjà dans le prix. Passer par GLR ne l'augmente pas ; cela change simplement qui la reçoit, et ce que vous obtenez en échange.</p>
   </div>
 </div></section>
 
 <section class="clair" id="methode"><div class="wrap">
-  <p class="eyebrow">Notre accompagnement</p>
-  <h2>Un seul interlocuteur, de la première question à la remise des clés.</h2>
-  <div class="filet"></div>
-  <ol class="etapes">
-    <li><h3>On part de votre projet</h3><p>Trente minutes au téléphone ou en visio : budget, financement, ville, calendrier.</p></li>
-    <li><h3>On compare pour vous</h3><p>Une sélection de logements parmi tous les programmes, avec les plans présentés en rendez-vous.</p></li>
-    <li><h3>On vous suit jusqu'aux clés</h3><p>Réservation, prêt, notaire, chantier, livraison : le même interlocuteur du début à la fin.</p></li>
+  <p class="eyebrow rv">Votre parcours</p>
+  <h2 class="rv">De la première question à la remise des clés.</h2>
+  <div class="filet rv"></div>
+  <ol class="bref">
+    <li class="rv"><b>Vous regardez</b><span>La carte, les villes, les programmes.</span></li>
+    <li class="rv d1"><b>On s'appelle</b><span>Trente minutes pour cadrer le projet.</span></li>
+    <li class="rv d2"><b>Votre sélection</b><span>Des logements comparés, plans à l'appui.</span></li>
+    <li class="rv d3"><b>La réservation</b><span>Conditions négociées, dossier monté.</span></li>
+    <li class="rv d4"><b>Les clés</b><span>Prêt, notaire, chantier : on vous suit.</span></li>
   </ol>
+  <p style="margin:1rem 0 0"><a class="btn" href="/parcours/">Voir le parcours en détail</a></p>
 </div></section>
 
-<section id="contact"><div class="wrap"><div class="rdv">
+<section><div class="wrap">
+  <p class="eyebrow rv">L'équipe</p>
+  <h2 class="rv">Deux associés, joignables directement.</h2>
+  <div class="filet rv"></div>
+  <p class="chapo rv">Pas de standard. Vous parlez à la personne qui suivra votre dossier jusqu'à la livraison.</p>
+  <div class="equipe">
+    <div class="rv"><small>Co-fondateur et co-gérant</small><h3>Théophile Rouyer</h3><a href="tel:+33611518553">06 11 51 85 53</a><a href="mailto:trouyer@glrimmobilier.com">trouyer@glrimmobilier.com</a></div>
+    <div class="rv d1"><small>Co-fondateur et co-gérant</small><h3>Alexandre Grillault Laroche</h3><a href="tel:+33614550273">06 14 55 02 73</a><a href="mailto:agl@glrimmobilier.com">agl@glrimmobilier.com</a></div>
+  </div>
+</div></section>
+
+<section class="clair" id="faq"><div class="wrap">
+  <p class="eyebrow rv">Questions fréquentes</p>
+  <h2 class="rv">Ce qu'on nous demande le plus souvent.</h2>
+  <div class="filet rv"></div>
+  <div class="faq rv">
+    <details><summary>Est-ce que ça me coûte plus cher que d'acheter en direct ?</summary><p>Non. En VEFA, le prix est fixé par le promoteur dans une grille unique : il est identique que vous passiez par son service commercial ou par nous. La commission de commercialisation existe dans les deux cas et elle est déjà comprise dans le prix.</p></details>
+    <details><summary>Vous êtes agents immobiliers ou vendeurs du promoteur ?</summary><p>Ni l'un ni l'autre. Nous sommes commercialisateur indépendant : nous avons des mandats de plusieurs promoteurs, sans être salariés d'aucun. C'est ce qui nous permet de comparer des programmes concurrents et, le cas échéant, de vous déconseiller une opération.</p></details>
+    <details><summary>Qu'est-ce que la VEFA, concrètement ?</summary><p>La Vente en l'État Futur d'Achèvement : vous achetez sur plans un logement qui n'est pas encore construit. Vous payez au fil de l'avancement du chantier, selon un échéancier légal, et vous bénéficiez des garanties du constructeur. Entre la réservation et la livraison, comptez généralement 18 à 30 mois.</p></details>
+    <details><summary>Et si le chantier prend du retard ?</summary><p>Le contrat prévoit une date de livraison prévisionnelle et des causes légitimes de suspension. Nous suivons l'avancement avec vous, relançons le promoteur et vous aidons à faire valoir vos droits en cas de retard non justifié.</p></details>
+    <details><summary>Puis-je visiter avant d'acheter ?</summary><p>Sur un programme en construction, on ne visite pas le logement, mais on visite le quartier et on lit ensemble le plan de masse, l'exposition et les prestations. Sur les programmes livrés ou en fin de chantier, la visite est possible et nous l'organisons.</p></details>
+    <details><summary>Vous travaillez uniquement avec des investisseurs ?</summary><p>Non. Résidence principale, premier achat et investissement locatif : le raisonnement diffère, l'accompagnement est le même.</p></details>
+  </div>
+</div></section>
+<section id="contact"><div class="wrap"><div class="rdv rv">
   <div><h2>Parlons de votre projet.</h2><p>Théophile vous rappelle ou vous reçoit en visio. Les plans vous sont présentés en rendez-vous.</p></div>
   <a class="btn" href="/rdv/?v=theophile">Prendre rendez-vous avec un conseiller</a>
 </div></div></section>
@@ -290,7 +405,7 @@ footer.bas a{color:var(--discret)}
   <div class="pied-grille">
     <div><b>GLR Immobilier</b>Commercialisateur indépendant en immobilier neuf. Tous les programmes neufs d'Île-de-France.</div>
     <div><b>Contact</b><a href="tel:+33611518553">06 11 51 85 53</a><a href="mailto:trouyer@glrimmobilier.com">trouyer@glrimmobilier.com</a>3 rue Charcot, 92200 Neuilly-sur-Seine</div>
-    <div><b>Le site</b><a href="/neuf/">Programmes neufs</a><a href="#pourquoi">Pourquoi GLR</a><a href="#methode">Notre accompagnement</a><a href="/parrainage/">Parrainage</a></div>
+    <div><b>Le site</b><a href="/neuf/">Programmes neufs</a><a href="/parcours/">Votre parcours</a><a href="/#pourquoi">Pourquoi GLR</a><a href="/#faq">Questions fréquentes</a><a href="/parrainage/">Parrainage</a></div>
   </div>
   <div class="pied-bas">
     <span>© 2026 GLR Immobilier</span>
@@ -300,15 +415,10 @@ footer.bas a{color:var(--discret)}
 </div></footer>
 
 <script src="/neuf/carte-idf.js?v=1" defer></script>
+<script src="/accueil.js?v=1" defer></script>
 <script>
 (function(){
 "use strict";
-/* Chiffres vrais, lus dans le fichier des points de la carte (refait à chaque fabrication des pages). */
-fetch("/neuf/points.json").then(function(r){return r.json()}).then(function(d){
-  var n={p:d.points.length,v:d.villes.length,l:d.lots};
-  document.querySelectorAll("[data-nb]").forEach(function(e){var x=n[e.getAttribute("data-nb")];if(x)e.textContent=Number(x).toLocaleString("fr-FR")});
-}).catch(function(){});
-
 /* ---------------- mesure d'audience ----------------
    Aucun script Google n'est chargé tant que le visiteur n'a pas accepté.
    Le choix est mémorisé dans le navigateur du visiteur et révocable en pied de page. */

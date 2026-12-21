@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre parcours d'achat dans le neuf, étape par étape | GLR Immobilier</title>
+<meta name="description" content="De la première question à la remise des clés : les sept étapes d'un achat sur plan avec GLR Immobilier. Un seul interlocuteur, au même prix qu'en direct chez le promoteur.">
+<meta name="theme-color" content="#F4F0E8">
+<meta property="og:title" content="Votre parcours d'achat dans le neuf, étape par étape | GLR Immobilier">
+<meta property="og:description" content="De la première question à la remise des clés : les sept étapes d'un achat sur plan avec GLR Immobilier. Un seul interlocuteur, au même prix qu'en direct chez le promoteur.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.glrimmobilier.com/parcours/">
+<meta property="og:url" content="https://www.glrimmobilier.com/parcours/">
+<meta property="og:site_name" content="GLR Immobilier">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://www.glrimmobilier.com/logo-glr.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="192x192" href="/icone-glr.png">
+<link rel="apple-touch-icon" href="/icone-glr.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Archivo:wght@400;500;600&display=swap">
+<link rel="preload" href="/neuf/points.json" as="fetch" crossorigin>
+<style>
+:root{color-scheme:light;--bleu:#005875;--laiton:#B0894C;--laiton-texte:#8A6A2F;--fond:#F4F0E8;--carte:#FBF8F1;--texte:#161A1E;--discret:#616B75;--trait:#D8D2C5;--teinte:#DCE7EC;
+  --display:"Bodoni Moda","Didot","Times New Roman",serif;--body:"Archivo","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--bleu)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.haut{border-bottom:1px solid var(--trait);background:var(--fond)}
+header.haut .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+header.haut img{display:block;width:64px;height:auto}
+header.haut nav{display:flex;align-items:center;gap:22px;font-size:.95rem}
+header.haut nav a.lien{text-decoration:none;font-weight:500;color:var(--texte)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--bleu);color:#fff;font-weight:600;text-decoration:none;border:1px solid var(--bleu);font-family:inherit;font-size:1rem;cursor:pointer}
+.btn.creux{background:transparent;color:var(--bleu)}
+.btn.petit{min-height:44px;padding:0 16px;font-size:.95rem}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:0 0 .5rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,6.4vw,3.6rem);line-height:1.06;margin:0 0 .8rem;letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.55rem,4.4vw,2.3rem);line-height:1.12;margin:0 0 .7rem}
+h3{font-family:var(--display);font-weight:500;font-size:1.2rem;line-height:1.2;margin:0 0 .3rem}
+.chapo{font-size:1.08rem;color:var(--discret);max-width:58ch;margin:0 0 1.3rem}
+.chapo b{color:var(--texte);font-weight:600}
+section{padding:54px 0}
+section.clair{background:var(--carte);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.filet{width:56px;height:2px;background:var(--laiton);margin:0 0 1.1rem}
+/* recherche */
+.recherche{position:relative;max-width:560px}
+.recherche label{display:block;font-weight:600;font-size:.95rem;margin:0 0 6px}
+.recherche .champ{display:flex;gap:8px}
+.recherche input{flex:1;min-width:0;min-height:54px;padding:0 16px;border:1px solid var(--trait);border-radius:8px;background:#fff;font:inherit;font-size:1.05rem;color:var(--texte)}
+.recherche input:focus{outline:2px solid var(--bleu);outline-offset:1px}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid var(--trait);border-radius:8px;box-shadow:0 8px 24px rgba(22,26,30,.12);max-height:300px;overflow:auto}
+.sugg[hidden]{display:none}
+.sugg li{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:6px;cursor:pointer;min-height:44px;align-items:center}
+.sugg li[aria-selected=true],.sugg li:hover{background:var(--teinte)}
+.sugg small{color:var(--discret)}
+.sous-recherche{margin:.7rem 0 0;font-size:.92rem;color:var(--discret)}
+/* chiffres */
+.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--trait);border-left:1px solid var(--trait);margin:0}
+.chiffres div{padding:18px 16px;border-right:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.chiffres b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1;color:var(--bleu)}
+.chiffres span{display:block;margin-top:6px;font-size:.9rem;color:var(--discret)}
+/* photos */
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo{position:relative;display:block;border-radius:8px;overflow:hidden;background:var(--teinte);text-decoration:none;color:var(--texte);border:1px solid var(--trait)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo div{padding:10px 12px 12px;background:var(--carte)}
+.photo b{display:block;font-family:var(--display);font-weight:500;font-size:1.05rem;line-height:1.2}
+.photo span{font-size:.85rem;color:var(--discret)}
+.note-persp{font-size:.8rem;color:var(--discret);margin:.7rem 0 0}
+/* villes */
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.puces a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--trait);border-radius:999px;background:var(--carte);text-decoration:none;color:var(--texte);font-weight:500}
+.puces a small{color:var(--discret);font-weight:400}
+/* étapes */
+.etapes{display:grid;gap:14px;counter-reset:e;margin:0;padding:0;list-style:none}
+.etapes li{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:18px}
+.etapes li::before{counter-increment:e;content:"0" counter(e);display:block;font-size:.8rem;letter-spacing:.16em;color:var(--laiton-texte);font-weight:600;margin-bottom:6px}
+.etapes p{margin:0;color:var(--discret);font-size:.96rem}
+/* deux colonnes / comparatif */
+.compar{display:grid;gap:14px}
+.compar div{border:1px solid var(--trait);border-radius:10px;padding:18px;background:var(--carte)}
+.compar div.nous{border-color:var(--bleu);border-width:2px}
+.compar ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--discret)}
+.compar .nous ul{color:var(--texte)}
+/* vidéo */
+.video{aspect-ratio:16/9;border:1px dashed var(--laiton);border-radius:10px;background:var(--carte);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--discret)}
+.video b{display:block;color:var(--texte);font-family:var(--display);font-weight:500;font-size:1.2rem}
+/* rendez-vous */
+.rdv{background:var(--bleu);color:#fff;border-radius:12px;padding:28px 22px;display:grid;gap:16px;align-items:center}
+.rdv h2{color:#fff;margin:0 0 .3rem}
+.rdv p{margin:0;color:#DCE7EC}
+.rdv .btn{background:#fff;color:var(--bleu);border-color:#fff}
+.equipe{display:grid;gap:12px}
+.equipe div{border:1px solid var(--trait);border-radius:10px;padding:16px;background:var(--carte)}
+.equipe small{display:block;color:var(--laiton-texte);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.equipe a{display:block}
+footer.bas{border-top:1px solid var(--trait);padding:26px 0 40px;font-size:.9rem;color:var(--discret)}
+footer.bas a{color:var(--discret)}
+.cadre-carte{border:1px solid var(--trait);border-radius:12px;overflow:hidden;background:var(--carte);padding:10px}
+
+.hero{padding:38px 0 46px}
+.deux{display:grid;gap:26px;align-items:center}
+@media(min-width:760px){
+  .chiffres{grid-template-columns:repeat(4,1fr)}
+  .photos{grid-template-columns:repeat(3,1fr)}
+  .photos.quatre{grid-template-columns:repeat(4,1fr)}
+  .etapes{grid-template-columns:repeat(3,1fr)}
+  .etapes.cinq{grid-template-columns:repeat(5,1fr)}
+  .compar{grid-template-columns:1fr 1fr}
+  .rdv{grid-template-columns:1fr auto;padding:36px 40px}
+  .equipe{grid-template-columns:1fr 1fr}
+  .deux{grid-template-columns:1.05fr .95fr}
+  
+  section{padding:72px 0}
+  .hero{padding:56px 0 64px}
+}
+@media(max-width:759px){header.haut nav a.lien{display:none}.recherche .champ{flex-direction:column}.recherche .champ .btn{width:100%}}
+
+.vs{display:grid;gap:0;border:1px solid var(--trait);border-radius:10px;overflow:hidden;background:var(--carte)}
+.vs .hd{padding:14px 16px;font-family:var(--display);font-size:1.15rem;border-bottom:1px solid var(--trait)}
+.vs .hd small{display:block;font-family:var(--body);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--discret);font-weight:600}
+.vs .hd.b{background:var(--bleu);color:#fff}.vs .hd.b small{color:#DCE7EC}
+.vs .cell{padding:14px 16px;border-bottom:1px solid var(--trait)}
+.vs .cell.b{background:#fff}
+.vs .cell small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin-bottom:2px}
+.vs .cell p{margin:0}.vs .cell.a p{color:var(--discret)}
+.vs .cell:nth-last-child(-n+1){border-bottom:0}
+.zero{display:grid;gap:8px 22px;align-items:center;margin-top:18px;padding:18px;border:1px solid var(--trait);border-radius:10px;background:var(--carte)}
+.zero b{font-family:var(--display);font-weight:400;font-size:2.6rem;line-height:1;color:var(--bleu)}
+.zero p{margin:0;color:var(--discret)}
+.sous-carte{margin:1rem 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.pied-grille{display:grid;gap:18px;margin-bottom:18px}
+.pied-grille a{display:block;text-decoration:none}
+.pied-grille b{display:block;color:var(--texte);margin-bottom:4px}
+.pied-bas{display:grid;gap:6px;font-size:.8rem;border-top:1px solid var(--trait);padding-top:14px}
+.ck-lien{background:none;border:0;padding:0;font:inherit;color:var(--discret);cursor:pointer;text-decoration:underline}
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--carte);border-top:3px solid var(--bleu);transform:translateY(110%);transition:transform .4s;box-shadow:0 -8px 24px rgba(22,26,30,.1)}
+.ck.show{transform:none}
+.ck-in{max-width:1180px;margin:0 auto;padding:16px 18px;display:flex;gap:16px 32px;align-items:center;flex-wrap:wrap}
+.ck p{margin:0;font-size:.9rem;color:var(--discret);flex:1 1 34ch;min-width:0}
+.ck p b{display:block;color:var(--bleu);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.ck-act{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:620px){.ck-act{width:100%}.ck-act .btn{flex:1}}
+@media(min-width:760px){.vs{grid-template-columns:1fr 1fr}.vs .cell:nth-last-child(-n+2){border-bottom:0}.vs .a{border-right:1px solid var(--trait)}.zero{grid-template-columns:auto 1fr;padding:22px 26px}.pied-grille{grid-template-columns:1.4fr 1fr 1fr}}
+@media(max-width:759px){.vs .hd{display:none}.vs .cell.a small::before{content:"En direct · ";color:var(--discret)}.vs .cell.b small::before{content:"Avec GLR · ";color:var(--bleu)}.vs .cell.b{border-bottom:3px solid var(--trait)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ck{transition:none}}
+
+header.haut{position:sticky;top:0;z-index:50;background:rgba(244,240,232,.94);backdrop-filter:blur(8px)}
+header.haut nav a.lien[aria-current]{color:var(--bleu);font-weight:600}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vu{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}.js .rv.d4{transition-delay:.32s}
+.ouv{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden;background:var(--teinte)}
+.ouv .diapo{position:absolute;inset:0}
+.ouv .diapo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 7s linear}
+.ouv .diapo img.on{opacity:1;transform:scale(1)}
+.ouv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,240,232,0) 0%,rgba(244,240,232,.5) 34%,rgba(244,240,232,.95) 62%,var(--fond) 100%)}
+.ouv .wrap{position:relative;z-index:2;width:100%;padding-top:190px;padding-bottom:36px}
+.ouv h1{max-width:17ch}
+.ouv .legende-photo{position:absolute;z-index:3;top:14px;right:16px;background:rgba(251,248,241,.92);border:1px solid var(--trait);border-radius:999px;padding:5px 12px;font-size:.8rem;color:var(--texte);text-decoration:none}
+.ouv .actions{display:flex;gap:10px;flex-wrap:wrap;margin:1rem 0 0}
+.ouv .recherche{max-width:620px}
+.bande-titre{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:1.6rem 0 .6rem}
+.bande-titre h3{font-size:1.35rem;margin:0}
+.bande{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
+.bande .photo{flex:0 0 min(78vw,300px);scroll-snap-align:start;transition:transform .25s ease,box-shadow .25s ease}
+.bande .photo:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(22,26,30,.12)}
+.bref{display:grid;gap:0;counter-reset:b;margin:0;padding:0;list-style:none;position:relative}
+.bref li{position:relative;padding:0 0 22px 46px}
+.bref li::before{counter-increment:b;content:counter(b);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem}
+.bref li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--trait)}
+.bref li:last-child::after{display:none}
+.bref b{display:block;font-family:var(--display);font-weight:500;font-size:1.12rem}
+.bref span{color:var(--discret);font-size:.95rem}
+.faq details{border-top:1px solid var(--trait)}
+.faq details:last-child{border-bottom:1px solid var(--trait)}
+.faq summary{cursor:pointer;padding:16px 0;font-family:var(--display);font-weight:500;font-size:1.15rem;min-height:44px}
+.faq p{margin:0 0 16px;color:var(--discret);max-width:70ch}
+.pc-tete{padding:46px 0 10px}
+.pc{position:relative;padding:20px 0 30px}
+.pc-rail{position:absolute;left:19px;top:0;bottom:0;width:3px;background:var(--trait);border-radius:3px}
+.pc-rail i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--bleu);border-radius:3px}
+.pc-etape{position:relative;padding:0 0 64px 58px;scroll-margin-top:140px}
+.pc-etape .num{position:absolute;left:0;top:0;width:41px;height:41px;border-radius:50%;background:var(--fond);border:2px solid var(--trait);color:var(--discret);display:flex;align-items:center;justify-content:center;font-weight:600;transition:background .4s,border-color .4s,color .4s,transform .4s}
+.pc-etape.vu .num{background:var(--bleu);border-color:var(--bleu);color:#fff;transform:scale(1.08)}
+.pc-etape .quand{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--laiton-texte);font-weight:600;margin:6px 0 4px}
+.pc-etape h2{margin:0 0 .5rem}
+.pc-etape p{max-width:60ch;color:var(--discret);margin:0 0 .9rem}
+.pc-etape ul{margin:0 0 1rem;padding-left:1.1rem;color:var(--texte);max-width:60ch}
+.pc-etape li{margin:.25rem 0}
+.pc-carte{border:1px solid var(--trait);border-radius:12px;background:var(--carte);padding:12px;margin-top:8px}
+.pc-nav{position:sticky;top:69px;z-index:40;background:rgba(244,240,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+.pc-nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.pc-nav a{flex:none;text-decoration:none;font-size:.86rem;font-weight:500;color:var(--discret);padding:8px 12px;border-radius:999px;border:1px solid transparent;min-height:40px;display:inline-flex;align-items:center}
+.pc-nav a.ici{color:var(--bleu);border-color:var(--bleu);background:var(--carte)}
+.exemple{border:1px solid var(--trait);border-radius:10px;background:#fff;max-width:520px;overflow:hidden}
+.exemple div{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 14px;border-top:1px solid var(--trait);font-size:.95rem;align-items:center}
+.exemple div:first-child{border-top:0;background:var(--carte);font-weight:600}
+.exemple small{color:var(--discret);display:block}
+.exemple b{font-weight:500;color:var(--bleu);font-size:.85rem}
+@media(min-width:760px){
+  .bref{grid-template-columns:repeat(5,1fr);gap:18px}
+  .bref li{padding:44px 0 0}
+  .bref li::after{left:40px;right:-14px;top:15px;bottom:auto;width:auto;height:2px}
+  .pc-rail{left:27px}.pc-etape{padding-left:86px;padding-bottom:90px}.pc-etape .num{left:6px;width:45px;height:45px}
+  .ouv .wrap{padding-bottom:56px}
+}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.ouv .diapo img{transition:none;transform:none}}
+@media(min-width:760px){.ouv::after{background:linear-gradient(90deg,rgba(244,240,232,.97) 0%,rgba(244,240,232,.92) 36%,rgba(244,240,232,.3) 68%,rgba(244,240,232,0) 100%),linear-gradient(180deg,rgba(244,240,232,0) 72%,var(--fond) 100%)}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body id="top">
+<header class="haut"><div class="wrap">
+  <a href="/" aria-label="GLR Immobilier — accueil"><img src="/logo-glr.png" alt="GLR Immobilier" width="85" height="68"></a>
+  <nav><a class="lien" href="/neuf/">Programmes neufs</a><a class="lien garde" href="/parcours/" aria-current="page">Votre parcours</a><a class="lien" href="/#pourquoi">Pourquoi GLR</a><a class="lien" href="/parrainage/">Parrainage</a><a class="btn petit" href="/rdv/?v=theophile">Prendre rendez-vous</a></nav>
+</div></header>
+<main>
+<section class="pc-tete"><div class="wrap">
+  <p class="eyebrow">Votre parcours</p>
+  <h1>De la première question à la remise des clés.</h1>
+  <p class="chapo">Sept étapes, un seul interlocuteur, et rien à payer de plus qu'en direct chez le promoteur.</p>
+</div></section>
+<nav class="pc-nav" aria-label="Étapes du parcours"><div class="wrap"><a href="#regarder">1. Vous regardez</a><a href="#appel">2. On s'appelle</a><a href="#budget">3. Votre budget</a><a href="#selection">4. Votre sélection</a><a href="#reservation">5. La réservation</a><a href="#pret">6. Le prêt et le notaire</a><a href="#cles">7. Le chantier et les clés</a></div></nav>
+<section style="padding-top:30px"><div class="wrap"><div class="pc" id="pc">
+  <div class="pc-rail"><i id="pc-jauge"></i></div>
+  <article class="pc-etape" id="regarder" data-etape>
+    <span class="num">1</span>
+    <p class="quand">Vous regardez · Quand vous voulez</p>
+    <h2 class="rv">Tous les programmes sont sur la carte.</h2>
+    <p class="rv">Chaque point bleu est un programme neuf que nous pouvons vous présenter. Zoomez sur votre ville, touchez un point : la photo, la livraison, les logements disponibles et leurs prix sont visibles par tous, sans rien remplir.</p>
+    
+    <div class="rv"><div class="pc-carte"><div id="carte-idf" data-points="/neuf/points.json"></div></div></div>
+  </article>
+  <article class="pc-etape" id="appel" data-etape>
+    <span class="num">2</span>
+    <p class="quand">On s'appelle · Jour 1 · 30 minutes</p>
+    <h2 class="rv">On part de vous, pas d'un logement.</h2>
+    <p class="rv">Un appel ou une visio avec Théophile pour comprendre votre projet avant de regarder quoi que ce soit.</p>
+    <ul class="rv"><li>Résidence principale ou investissement</li><li>La ville, le quartier, le calendrier</li><li>Ce qui compte pour vous : étage, extérieur, transports</li></ul>
+    <div class="rv"><a class="btn" href="/rdv/?v=theophile">Prendre rendez-vous avec un conseiller</a></div>
+  </article>
+  <article class="pc-etape" id="budget" data-etape>
+    <span class="num">3</span>
+    <p class="quand">Votre budget · La même semaine</p>
+    <h2 class="rv">Le financement avant la recherche.</h2>
+    <p class="rv">On calcule ensemble ce que vous pouvez emprunter au taux du jour, les aides auxquelles vous avez droit (prêt à taux zéro, TVA réduite selon la ville et vos revenus) et la mensualité qui en découle.</p>
+    
+    <div class="rv"><p style="font-size:.92rem">Après votre rendez-vous, vous recevez un lien « Mon budget en 2 minutes » pour le faire vous-même.</p></div>
+  </article>
+  <article class="pc-etape" id="selection" data-etape>
+    <span class="num">4</span>
+    <p class="quand">Votre sélection · Sous quelques jours</p>
+    <h2 class="rv">Des logements comparés, plans à l'appui.</h2>
+    <p class="rv">Vous recevez une sélection personnelle : quelques logements choisis parmi tous les programmes de votre secteur, avec la mensualité de chacun. Les plans vous sont présentés en rendez-vous, et vous donnez votre avis logement par logement.</p>
+    
+    <div class="rv"><div class="exemple"><div>Votre sélection <span>3 logements</span></div><div><span>T3 · 63 m² · 4e étage, balcon<small>Livraison 2e trimestre 2028</small></span><b>mensualité calculée</b></div><div><span>T3 · 66 m² · 2e étage, terrasse<small>Livraison 4e trimestre 2027</small></span><b>mensualité calculée</b></div><div><span>T2 · 47 m² · 5e étage, balcon<small>Déjà livré</small></span><b>mensualité calculée</b></div></div><p style="font-size:.85rem;margin-top:.6rem">Exemple de présentation, sans valeur d'offre.</p></div>
+  </article>
+  <article class="pc-etape" id="reservation" data-etape>
+    <span class="num">5</span>
+    <p class="quand">La réservation · Quand vous êtes décidé</p>
+    <h2 class="rv">On négocie, on monte le dossier avec vous.</h2>
+    <p class="rv">Nous posons une option sur le logement, obtenons les conditions du moment auprès du promoteur et préparons le contrat de réservation avec vous.</p>
+    <ul class="rv"><li>Option posée le temps de la décision</li><li>Contrat de réservation relu ensemble</li><li>Dix jours de rétractation après la signature</li></ul>
+    <div class="rv"></div>
+  </article>
+  <article class="pc-etape" id="pret" data-etape>
+    <span class="num">6</span>
+    <p class="quand">Le prêt et le notaire · Dans les 2 à 3 mois</p>
+    <h2 class="rv">On vous accompagne jusqu'à la signature.</h2>
+    <p class="rv">Nous vous mettons en relation avec un courtier si vous le souhaitez, suivons l'accord de prêt et préparons le rendez-vous chez le notaire.</p>
+    
+    <div class="rv"></div>
+  </article>
+  <article class="pc-etape" id="cles" data-etape>
+    <span class="num">7</span>
+    <p class="quand">Le chantier et les clés · Jusqu'à la livraison</p>
+    <h2 class="rv">Le même interlocuteur du début à la fin.</h2>
+    <p class="rv">Appels de fonds, avancement du chantier, choix des finitions, visite avant livraison, levée des réserves : vous n'êtes jamais seul face au promoteur.</p>
+    
+    <div class="rv"><a class="btn" href="/rdv/?v=theophile">Commencer par un rendez-vous</a></div>
+  </article>
+</div></div></section>
+<section id="contact"><div class="wrap"><div class="rdv rv">
+  <div><h2>Parlons de votre projet.</h2><p>Théophile vous rappelle ou vous reçoit en visio. Les plans vous sont présentés en rendez-vous.</p></div>
+  <a class="btn" href="/rdv/?v=theophile">Prendre rendez-vous avec un conseiller</a>
+</div></div></section>
+</main>
+
+<div class="ck" id="cookieBar" role="dialog" aria-live="polite" aria-label="Mesure d'audience">
+  <div class="ck-in">
+    <p><b>Mesure d'audience</b>Nous aimerions savoir combien de personnes visitent ce site et par quel chemin elles arrivent, à l'aide de Google Analytics. Rien n'est mesuré tant que vous n'avez pas accepté, et vous pouvez changer d'avis à tout moment en bas de page.</p>
+    <div class="ck-act">
+      <button class="btn creux" type="button" id="ckNon">Refuser</button>
+      <button class="btn" type="button" id="ckOui">Accepter</button>
+    </div>
+  </div>
+</div>
+
+<footer class="bas"><div class="wrap">
+  <div class="pied-grille">
+    <div><b>GLR Immobilier</b>Commercialisateur indépendant en immobilier neuf. Tous les programmes neufs d'Île-de-France.</div>
+    <div><b>Contact</b><a href="tel:+33611518553">06 11 51 85 53</a><a href="mailto:trouyer@glrimmobilier.com">trouyer@glrimmobilier.com</a>3 rue Charcot, 92200 Neuilly-sur-Seine</div>
+    <div><b>Le site</b><a href="/neuf/">Programmes neufs</a><a href="/parcours/">Votre parcours</a><a href="/#pourquoi">Pourquoi GLR</a><a href="/#faq">Questions fréquentes</a><a href="/parrainage/">Parrainage</a></div>
+  </div>
+  <div class="pied-bas">
+    <span>© 2026 GLR Immobilier</span>
+    <span>SARL au capital de 1 000 € · RCS Paris 933 789 612 · Carte professionnelle Transaction CPI 7501 2025 000 000 211 (CCI Paris Île-de-France), sans maniement de fonds</span>
+    <span><a href="/mentions-legales/">Mentions légales et données personnelles</a> · <button class="ck-lien" type="button" id="ckRevoir">Cookies</button></span>
+  </div>
+</div></footer>
+
+<script src="/neuf/carte-idf.js?v=1" defer></script>
+<script src="/accueil.js?v=1" defer></script>
+<script>
+(function(){
+"use strict";
+/* ---------------- mesure d'audience ----------------
+   Aucun script Google n'est chargé tant que le visiteur n'a pas accepté.
+   Le choix est mémorisé dans le navigateur du visiteur et révocable en pied de page. */
+var GA_ID = "G-X3PYL7VDVR";
+var CK_CLE = "glr-consentement-mesure";
+var ckBar = document.getElementById("cookieBar");
+
+function ckLire(){ try { return localStorage.getItem(CK_CLE); } catch(e){ return null; } }
+function ckEcrire(v){ try { localStorage.setItem(CK_CLE, v); } catch(e){} }
+
+var gaCharge = false;
+function chargerGA(){
+  if(gaCharge) return; gaCharge = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("consent", "default", {
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  gtag("config", GA_ID, { anonymize_ip: true });
+  var sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(sc);
+}
+
+function ckAfficher(){ if(ckBar) setTimeout(function(){ ckBar.classList.add("show"); }, 900); }
+function ckMasquer(){ if(ckBar) ckBar.classList.remove("show"); }
+
+(function initConsentement(){
+  var choix = ckLire();
+  if(choix === "oui"){ chargerGA(); }
+  else if(choix !== "non"){ ckAfficher(); }
+  var oui=document.getElementById("ckOui"), non=document.getElementById("ckNon"), revoir=document.getElementById("ckRevoir");
+  if(oui) oui.addEventListener("click", function(){ ckEcrire("oui"); ckMasquer(); chargerGA(); });
+  if(non) non.addEventListener("click", function(){ ckEcrire("non"); ckMasquer(); });
+  if(revoir) revoir.addEventListener("click", function(e){
+    e.preventDefault();
+    try { localStorage.removeItem(CK_CLE); } catch(err){}
+    if(ckBar) ckBar.classList.add("show");
+  });
+})();
+})();
+</script>
+</body>
+</html>

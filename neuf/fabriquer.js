@@ -885,7 +885,7 @@ villes.sort((a, b) => a.ville.localeCompare(b.ville, 'fr'));
   fs.writeFileSync(path.join(ICI, 'villes.json'), JSON.stringify({ villes: villes.map(d => [d.ville, d.slug]) }));
 }
 { // sitemap.xml : pages fixes + /neuf/ + les pages ville fabriquées (les fiches de programme n'y sont pas).
-  const fixes = [['', '2026-10-07'], ['parrainage/', '2026-11-12'], ['mentions-legales/', '2026-10-07']];
+  const fixes = [['', '2026-12-21'], ['parcours/', '2026-12-21'], ['parrainage/', '2026-11-12'], ['mentions-legales/', '2026-10-07']];
   const lignes = [...fixes.map(([u, m]) => `  <url><loc>${SITE}/${u}</loc><lastmod>${m}</lastmod></url>`),
     `  <url><loc>${SITE}/neuf/</loc><lastmod>${villes.map(d => d.maj).sort().pop()}</lastmod></url>`,
     ...villes.map(d => `  <url><loc>${SITE}/neuf/${d.slug}/</loc><lastmod>${d.maj}</lastmod></url>`)];
