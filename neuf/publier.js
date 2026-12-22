@@ -104,6 +104,10 @@ async function lireVilles() {
   return out;
 }
 
+const F_AUTORISES = path.join(DONNEES, 'autorises.json');
+const AUTORISES = fs.existsSync(F_AUTORISES) ? new Set(JSON.parse(fs.readFileSync(F_AUTORISES, 'utf8')).programmes) : null;
+function trier(d) { if (AUTORISES && d && Array.isArray(d.programmes)) d.programmes = d.programmes.filter(p => AUTORISES.has(String(p.pige_id || ''))); return d; }
+
 function lire(f) { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return null; } }
 
 (async () => {
@@ -112,6 +116,8 @@ function lire(f) { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return
   for (const v of villes) {
     const d = v.json;
     if (Array.isArray(d.programmes)) d.programmes = d.programmes.filter(p => !p.picking); // décision d'Alex du 30/11/2026 : plus de programmes « picking » (sans mandat) sur le site
+    // Décision d'Alex du 22/12/2026 : seuls les programmes de donnees/autorises.json (clés publiques) sont écrits ; fichier absent = pas de tri.
+    if (AUTORISES && Array.isArray(d.programmes)) d.programmes = d.programmes.filter(p => AUTORISES.has(String(p.pige_id || '')));
     for (const p of d.programmes || []) delete p.rue; // décision d'Alex du 30/11/2026 : plus de vue de la rue, le point précis n'est jamais écrit
     if (!/^[a-z0-9-]+$/.test(v.slug || '')) arret('slug invalide ' + v.slug);
     if (d.slug !== v.slug) arret(v.slug + ' : le JSON porte un autre slug (' + d.slug + ')');
@@ -120,7 +126,7 @@ function lire(f) { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return
     const avant = lire(f);
     // Une ville qui chute trop d'un coup garde ses données d'hier (rien n'est publié pour elle) ; les autres villes se mettent à jour.
     // Avant : le robot s'arrêtait pour TOUTES les villes (27/11/2026 : Bourg-la-Reine, 3 programmes → 2, a bloqué la mise à jour du jour).
-    try { controlerChute(d, v.ville || v.slug, avant ? JSON.parse(avant) : null); }
+    try { controlerChute(d, v.ville || v.slug, avant ? trier(JSON.parse(avant)) : null); } // comparaison à tri égal : le tri lui-même n'est pas une chute
     catch (e) {
       if (!(e instanceof Arret)) throw e;
       console.log('Ville gardée telle qu\'hier, à vérifier par Alex : ' + e.message);

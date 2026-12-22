@@ -22,7 +22,9 @@
     // ouverture : photos de programmes qui se succèdent
     var dia = document.getElementById('diapo'), leg = document.getElementById('diapo-leg');
     if (dia) {
-      var vus = {}, choix = avecPhoto.filter(function (p) { if (vus[p[3]] || D.villes[p[3]].n < 8) return false; vus[p[3]] = 1; return true; }).slice(0, 6), k = -1, imgs = [];
+      var unParVille = function (min) { var vus = {}; return avecPhoto.filter(function (p) { if (vus[p[3]] || D.villes[p[3]].n < min) return false; vus[p[3]] = 1; return true; }).slice(0, 6); };
+      var choix = unParVille(8); if (choix.length < 4) choix = unParVille(1); // peu de programmes en ligne : toutes les villes comptent
+      var k = -1, imgs = [];
       function montrer() { k = (k + 1) % choix.length; var p = choix[k]; if (!imgs[k]) { imgs[k] = new Image(); imgs[k].alt = ''; imgs[k].src = IMG + p[7] + '.webp'; dia.appendChild(imgs[k]); }
         var go = function () { imgs.forEach(function (i, n) { if (i) i.classList.toggle('on', n === k); }); leg.hidden = false; leg.textContent = p[2] + ' · ' + D.villes[p[3]].v; leg.href = '/neuf/' + p[4]; };
         if (imgs[k].complete) requestAnimationFrame(go); else imgs[k].onload = go; }

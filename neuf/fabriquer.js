@@ -820,9 +820,23 @@ const COMMERCIALISATEURS = /^(iselection|accueil immobilier|valority|wemo)\b|agr
 // sans ce fichier, Colombes seule.
 const LISTE_PUBLIEES = path.join(dossier, 'villes-publiees.json');
 const VILLES_ACTIVES = fs.existsSync(LISTE_PUBLIEES) ? JSON.parse(fs.readFileSync(LISTE_PUBLIEES, 'utf8')).villes : ['colombes'];
+// Programmes autorisés (décision d'Alex du 22/12/2026 : « on garde bien cette version, juste avec les promoteurs qui sont OK ») :
+// donnees/autorises.json liste les clés publiques des programmes dont le mandat permet la publication ; les autres ne sont pas fabriqués.
+// Fichier absent = aucun tri (tous les programmes). Aucun nom de promoteur dans ce fichier (dépôt public).
+const F_AUTORISES = path.join(dossier, 'autorises.json');
+const AUTORISES = fs.existsSync(F_AUTORISES) ? new Set(JSON.parse(fs.readFileSync(F_AUTORISES, 'utf8')).programmes) : null;
 const villes = fs.readdirSync(dossier).filter(f => f.endsWith('.json') && VILLES_ACTIVES.includes(f.replace(/\.json$/, ''))).sort().map(f => {
   const d = JSON.parse(fs.readFileSync(path.join(dossier, f), 'utf8'));
   verifier(d, f);
+  if (AUTORISES) {
+    d.programmes = d.programmes.filter(p => AUTORISES.has(String(p.pige_id || '')));
+    // Les chiffres de la ville suivent les programmes gardés.
+    const lots = d.programmes.flatMap(p => p.picking ? [] : (p.logements || []));
+    d.chiffres.nb_programmes = d.programmes.filter(p => !p.picking).length;
+    d.chiffres.typologies = {}; for (const l of lots) if (l.typo) d.chiffres.typologies[l.typo] = (d.chiffres.typologies[l.typo] || 0) + 1;
+    d.chiffres.livraisons = {}; for (const p of d.programmes) { const an = String(p.livraison_cle || '').slice(0, 4); if (/^20\d\d$/.test(an)) d.chiffres.livraisons[an] = (d.chiffres.livraisons[an] || 0) + 1; }
+    d.chiffres.nb_lots_libres = lots.length;
+  }
   // « Logements disponibles » = libres + optionnés (décision d'Alex du 25/11/2026). La base compte les libres seuls dans nb_lots_libres :
   // on recalcule ici, programme par programme, à partir de la liste des logements, pour que le chiffre et la liste disent la même chose.
   // Jamais de nom de promoteur ni de commercialisateur sur les pages (décision d'Alex du 25/11/2026). On garde seulement le nombre de
@@ -858,6 +872,15 @@ for (const d of villes) {
     if (!e.isDirectory() || gardes.has(e.name)) continue;
     const dir = path.join(ICI, d.slug, e.name);
     if (fs.readdirSync(dir).join() === 'index.html') fs.rmSync(dir, { recursive: true });
+  }
+}
+{ // Une ville qui n'a plus de page (plus aucun programme autorisé ou à montrer) ne reste pas en ligne : on retire son dossier fabriqué.
+  // Seuls les dossiers qui portent le nom d'un fichier de données sont concernés (jamais donnees/ ni un autre dossier).
+  const gardees = new Set(villes.map(d => d.slug));
+  for (const f of fs.readdirSync(dossier)) {
+    const s = f.replace(/\.json$/, ''); if (!f.endsWith('.json') || gardees.has(s) || !/^[a-z0-9-]+$/.test(s)) continue;
+    const dir = path.join(ICI, s);
+    if (fs.existsSync(path.join(dir, 'index.html'))) { fs.rmSync(dir, { recursive: true }); console.log('Page ville retirée : ' + s); }
   }
 }
 villes.sort((a, b) => a.ville.localeCompare(b.ville, 'fr'));
